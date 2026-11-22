@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+<title>Pharmacology QBank</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg1:#0a0f1f;--bg2:#0a0f1f;--bg3:#0a0f1f;--primary:#4fc3f7;--primary-dark:#0288d1;--accent:#ffd54f;--danger:#ef5350;--success:#66bb6a;--text:#e2e8f0;--muted:#a0aec0;--radius:16px;--shadow:0 10px 30px rgba(0,0,0,0.4);--glow:0 0 25px rgba(79,195,247,0.12);--max-width:600px;--bg-card:rgba(255,255,255,0.06);--border-card:rgba(255,255,255,0.06)}
+body.light{--bg1:#fff;--bg2:#fff;--bg3:#fff;--bg-card:#fff;--border-card:#ccc;--text:#000;--muted:#555;--primary:#1565c0;--primary-dark:#0d47a1;--accent:#f9a825;--danger:#c62828;--success:#2e7d32;--shadow:0 2px 8px rgba(0,0,0,0.08);--glow:none;background:#fff!important;background-image:none!important;animation:none!important}
+body{font-family:"Tahoma","Segoe UI","Cairo",sans-serif;background:var(--bg1);min-height:100vh;color:var(--text);display:flex;flex-direction:column;align-items:center;padding:12px 10px;transition:background .4s,color .3s}
+.app{width:100%;max-width:var(--max-width);position:relative;z-index:1}
+.top-header{text-align:center;padding:8px 0 4px}
+.top-header h1{font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--primary-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+body.light .top-header h1{background:none;-webkit-background-clip:unset;-webkit-text-fill-color:unset;color:#000;text-shadow:none}
+.top-header .sub{font-size:.9rem;color:var(--primary);font-weight:600}
+.top-header .creator{font-size:.7rem;color:var(--muted);margin-top:4px}
+.top-header .creator .name{color:var(--text);font-weight:700}
+body.light .top-header .creator .name{color:#000}
+.theme-toggle-wrap{display:flex;justify-content:flex-end;margin-bottom:6px}
+.theme-toggle{display:flex;background:var(--bg-card);border:1px solid var(--border-card);border-radius:30px;padding:3px;gap:2px}
+.theme-toggle button{background:transparent;border:none;padding:4px 14px;border-radius:30px;font-size:.8rem;color:var(--muted);cursor:pointer;transition:.3s}
+.theme-toggle button.active{background:var(--primary);color:#fff;font-weight:700}
+body.light .theme-toggle button.active{background:#1565c0;color:#fff}
+.card{background:var(--bg-card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--border-card);border-radius:var(--radius);box-shadow:var(--shadow),var(--glow);padding:16px 14px;margin-bottom:14px;transition:transform .2s,background .3s,border .3s;color:var(--text)}
+body.light .card{background:#fff;border:1px solid #ccc;backdrop-filter:none}
+.card-title{margin:0 0 12px;font-size:1rem;border-inline-start:3px solid var(--primary);padding-inline-start:10px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.card-title i{color:var(--accent);margin-left:6px}
+.card-title .select-all-btn{background:rgba(255,255,255,0.06);border:1px solid var(--border-card);color:var(--muted);border-radius:12px;padding:2px 12px;font-size:.7rem;cursor:pointer;transition:.2s;font-weight:600}
+body.light .card-title .select-all-btn{background:#f0f0f0;border-color:#ccc;color:#333}
+.card-title .select-all-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.action-icons{display:flex;justify-content:space-around;gap:6px;flex-wrap:wrap}
+.action-icon{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:6px 14px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--muted);font-size:.7rem;font-weight:600;min-width:56px}
+.action-icon .icon{font-size:1.5rem}
+.action-icon .label{font-size:.55rem}
+.action-icon.active{border-color:var(--primary);background:rgba(79,195,247,0.08)}
+body.light .action-icon.active{border-color:#1565c0;background:#e3f2fd}
+.sub-options{display:none;padding:8px 10px;margin-top:6px;background:rgba(0,0,0,0.15);border-radius:12px;border:1px solid var(--border-card);flex-wrap:wrap;gap:6px;justify-content:center}
+body.light .sub-options{background:#f5f5f5;border-color:#ccc}
+.sub-options.show{display:flex}
+.sub-options .action-btn{border:1px solid var(--border-card);background:rgba(255,255,255,0.03);border-radius:12px;padding:5px 16px;font-size:.75rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+body.light .sub-options .action-btn{background:#fff;border-color:#ccc;color:#333}
+.sub-options .action-btn.active{border-color:var(--primary);background:rgba(79,195,247,0.12);color:var(--text)}
+body.light .sub-options .action-btn.active{border-color:#1565c0;background:#bbdefb;color:#000}
+.section-list{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow-y:auto}
+.section-item{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border-card);border-radius:10px;padding:10px 12px;cursor:pointer;transition:all .15s;font-size:.85rem;color:var(--text);gap:8px}
+body.light .section-item{border-color:#ccc}
+.section-item.active{border-color:var(--primary);background:rgba(79,195,247,0.08)}
+body.light .section-item.active{border-color:#1565c0;background:#e3f2fd}
+.section-item .sec-title{flex:1;text-align:right;font-weight:600;line-height:1.4}
+.section-item .cnt{background:rgba(255,255,255,0.06);border-radius:30px;padding:2px 10px;font-size:.72rem;color:var(--muted);font-weight:700;min-width:36px;text-align:center}
+body.light .section-item .cnt{background:#ddd;color:#333}
+.section-item .info-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 4px}
+.section-item .info-btn:hover{color:var(--primary)}
+#section-explanation{margin-top:12px;padding:16px;background:rgba(0,0,0,0.15);border-radius:var(--radius);border:1px solid var(--border-card);display:none}
+body.light #section-explanation{background:#f5f5f5;border-color:#ccc}
+#section-explanation.show{display:block}
+.explain-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.explain-controls{display:flex;gap:6px;align-items:center}
+.explain-controls .lang-btn{background:rgba(255,255,255,0.06);border:1px solid var(--border-card);color:var(--muted);padding:4px 10px;border-radius:20px;font-size:.7rem;cursor:pointer;font-weight:600}
+body.light .explain-controls .lang-btn{background:#fff;border-color:#ccc;color:#333}
+.explain-controls .lang-btn.active{border-color:var(--primary);background:rgba(79,195,247,0.12);color:var(--text)}
+body.light .explain-controls .lang-btn.active{border-color:#1565c0;background:#bbdefb;color:#000}
+.explain-controls .close-explain{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer}
+.explain-controls .close-explain:hover{color:var(--danger)}
+#explain-text{font-size:.9rem;line-height:2;color:var(--text);background:rgba(0,0,0,0.1);padding:12px;border-radius:10px;min-height:60px;white-space:pre-wrap}
+#explain-text.en{direction:ltr;text-align:left}
+#explain-text.ar{direction:rtl;text-align:right}
+body.light #explain-text{background:#fff;color:#000;border:1px solid #ccc}
+.big-btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(79,195,247,0.25);transition:all .15s;position:relative;overflow:hidden;margin-bottom:14px}
+body.light .big-btn{background:#1565c0;color:#fff;box-shadow:0 2px 8px rgba(21,101,192,0.3)}
+.big-btn.secondary{background:linear-gradient(135deg,#4a5568,#2d3748)}
+body.light .big-btn.secondary{background:#757575}
+.big-btn.warn{background:linear-gradient(135deg,var(--accent),#f57f17)}
+body.light .big-btn.warn{background:#f9a825;color:#000}
+.big-btn:disabled{opacity:.5;cursor:not-allowed}
+.stats-row{display:flex;justify-content:space-around;gap:8px;text-align:center;margin:6px 0}
+.stats-row .stat .num{font-size:1.4rem;font-weight:800;background:linear-gradient(135deg,var(--primary),#81d4fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+body.light .stats-row .stat .num{background:none;-webkit-background-clip:unset;-webkit-text-fill-color:unset;color:#000}
+.stats-row .stat .lbl{font-size:.7rem;color:var(--muted)}
+.progress-stats{display:flex;align-items:center;gap:16px}
+.progress-ring{position:relative;width:70px;height:70px;flex-shrink:0}
+.progress-ring svg{transform:rotate(-90deg);width:70px;height:70px}
+.progress-ring .bg{fill:none;stroke:var(--border-card);stroke-width:6}
+body.light .progress-ring .bg{stroke:#ccc}
+.progress-ring .fg{fill:none;stroke:var(--primary);stroke-width:6;stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176;transition:stroke-dashoffset .6s}
+body.light .progress-ring .fg{stroke:#1565c0}
+.progress-ring .center-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;color:var(--text)}
+.weak-link{margin-top:10px;font-size:.75rem;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:6px}
+.weak-link i{color:var(--accent)}
+.action-row-bottom{display:flex;gap:8px;margin-top:10px}
+.action-row-bottom .big-btn{flex:1;font-size:.75rem;padding:8px;margin-top:0;margin-bottom:0}
+#screen-quiz,#screen-results{display:none}
+#screen-quiz.active,#screen-results.active{display:block}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:var(--muted);margin-bottom:8px}
+#timer-badge{font-weight:600;font-size:.8rem;background:rgba(255,255,255,0.05);padding:2px 12px;border-radius:30px;border:1px solid var(--border-card)}
+body.light #timer-badge{background:#f0f0f0;border-color:#ccc}
+#timer-badge.warn{background:rgba(255,213,79,0.15);border-color:var(--accent);color:var(--accent)}
+#timer-badge.danger{background:rgba(239,83,80,0.2);border-color:var(--danger);color:var(--danger);animation:pulse .7s infinite alternate}
+@keyframes pulse{0%{opacity:1}100%{opacity:.5}}
+.progress-wrap{background:rgba(255,255,255,0.06);border-radius:30px;height:4px;overflow:hidden;margin-bottom:12px}
+body.light .progress-wrap{background:#ddd}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));width:0%;transition:width .3s}
+body.light .progress-bar{background:linear-gradient(90deg,#1565c0,#f9a825)}
+.grid-toggle-btn{background:rgba(255,255,255,0.06);border:1px solid var(--border-card);color:var(--primary);padding:3px 10px;border-radius:20px;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:600;transition:.2s}
+body.light .grid-toggle-btn{background:#e0f7fa;border-color:#b2ebf2;color:#0077a3}
+.grid-toggle-btn:hover{background:rgba(0,212,255,0.15)}
+#questions-grid-container{margin-bottom:12px;padding:12px;background:rgba(0,0,0,0.2);border-radius:12px;border:1px solid var(--border-card);display:none}
+body.light #questions-grid-container{background:#f8fafc;border-color:#ddd}
+#questions-grid-container.show{display:block}
+.grid-title{font-size:.75rem;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;max-height:160px;overflow-y:auto;padding-right:2px}
+.grid-btn{width:100%;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:.8rem;font-weight:700;border:1px solid var(--border-card);background:rgba(255,255,255,0.03);color:var(--muted);cursor:pointer;transition:all .15s}
+body.light .grid-btn{background:#fff;border-color:#ccc;color:#333}
+.grid-btn:hover{border-color:var(--primary);color:var(--primary)}
+.grid-btn.current{border:2px solid var(--primary)!important;box-shadow:0 0 10px rgba(0,212,255,0.4);font-weight:900}
+.grid-btn.answered-correct{background:rgba(52,211,153,0.15)!important;border-color:var(--success)!important;color:var(--success)!important}
+body.light .grid-btn.answered-correct{background:#e8f5e9!important;border-color:#2e7d32!important;color:#2e7d32!important}
+.grid-btn.answered-wrong{background:rgba(239,83,80,0.15)!important;border-color:var(--danger)!important;color:var(--danger)!important}
+body.light .grid-btn.answered-wrong{background:#ffebee!important;border-color:#c62828!important;color:#c62828!important}
+.q-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.q-tag{display:inline-block;background:rgba(79,195,247,0.10);color:var(--primary);font-size:.65rem;font-weight:700;padding:2px 12px;border-radius:30px;border:1px solid rgba(79,195,247,0.06)}
+body.light .q-tag{background:#e3f2fd;color:#1565c0;border-color:#bbdefb}
+.q-en{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:4px;line-height:1.6;direction:ltr;text-align:left;word-wrap:break-word}
+.q-ar{font-size:.9rem;color:var(--muted);margin-bottom:14px;line-height:1.7;direction:rtl;text-align:right;word-wrap:break-word}
+.options{display:flex;flex-direction:column;gap:8px}
+.option{display:flex;align-items:center;gap:8px;border:1px solid var(--border-card);border-radius:12px;padding:10px 14px;cursor:pointer;transition:all .15s;background:rgba(255,255,255,0.02);direction:ltr}
+body.light .option{background:#fff;border-color:#ccc}
+.option .opt-en{font-weight:600;color:var(--text);font-size:.9rem;flex:1;direction:ltr;text-align:left}
+.option .opt-ar{color:var(--muted);font-size:.8rem;direction:rtl;text-align:right;flex:1}
+.option .mark{font-size:1.1rem;width:24px;text-align:center;flex-shrink:0}
+.option.selected{border-color:var(--primary);background:rgba(79,195,247,0.06)}
+body.light .option.selected{border-color:#1565c0;background:#e3f2fd}
+.option.correct{border-color:var(--success);background:rgba(102,187,106,0.08)}
+body.light .option.correct{border-color:#2e7d32;background:#e8f5e9}
+.option.wrong{border-color:var(--danger);background:rgba(239,83,80,0.08)}
+body.light .option.wrong{border-color:#c62828;background:#ffebee}
+.option.disabled{cursor:default;opacity:.8}
+.feedback-box{margin-top:12px;padding:12px;border-radius:12px;font-size:.85rem;line-height:1.6}
+.feedback-box.correct{background:rgba(102,187,106,0.08);border:1px solid rgba(102,187,106,0.15);color:#a7f3d0}
+body.light .feedback-box.correct{background:#e8f5e9;border-color:#2e7d32;color:#000}
+.feedback-box.wrong{background:rgba(239,83,80,0.08);border:1px solid rgba(239,83,80,0.15);color:#fecaca}
+body.light .feedback-box.wrong{background:#ffebee;border-color:#c62828;color:#000}
+.feedback-box .fb-title{font-weight:700;margin-bottom:4px}
+.nav-row{display:flex;gap:8px;margin-top:12px}
+.nav-row .big-btn{flex:1;margin-top:0;margin-bottom:0;font-size:.85rem;padding:10px}
+.score-circle{width:120px;height:120px;border-radius:50%;margin:8px auto 14px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:conic-gradient(var(--primary) calc(var(--pct)*1%),rgba(255,255,255,0.04) 0);position:relative}
+body.light .score-circle{background:conic-gradient(#1565c0 calc(var(--pct)*1%),#e0e0e0 0)}
+.score-circle::before{content:"";position:absolute;width:90px;height:90px;background:var(--bg1);backdrop-filter:blur(4px);border-radius:50%;opacity:.85}
+body.light .score-circle::before{background:#fff;opacity:.9}
+.score-circle .pct{position:relative;font-size:1.8rem;font-weight:900;color:#fff}
+body.light .score-circle .pct{color:#000}
+.score-circle .lbl{position:relative;font-size:.7rem;color:var(--muted)}
+.mistake-item{border:1px solid var(--border-card);border-radius:12px;padding:12px;margin-bottom:10px;background:rgba(255,255,255,0.02)}
+body.light .mistake-item{background:#fff;border-color:#ccc}
+.mistake-item .m-q{font-weight:700;margin-bottom:2px;direction:ltr;text-align:left}
+.mistake-item .m-you{color:var(--danger);font-size:.8rem}
+body.light .mistake-item .m-you{color:#c62828}
+.mistake-item .m-correct{color:var(--success);font-size:.8rem}
+body.light .mistake-item .m-correct{color:#2e7d32}
+.mistake-toggle{background:none;border:1px solid var(--border-card);border-radius:8px;padding:4px 12px;cursor:pointer;color:var(--text);font-size:.75rem;margin-top:6px}
+body.light .mistake-toggle{border-color:#ccc;color:#000}
+.mistake-detail{margin-top:10px;border:1px solid var(--border-card);border-radius:10px;padding:12px;background:rgba(255,255,255,0.03);direction:ltr;text-align:left}
+body.light .mistake-detail{background:#f9f9f9;border-color:#ccc}
+.mistake-detail .opt-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border-card)}
+body.light .mistake-detail .opt-row{border-color:#ddd}
+.mistake-detail .opt-row:last-child{border-bottom:none}
+.mistake-detail .opt-label{flex:1}
+.mistake-detail .opt-status{font-size:1rem;margin-left:8px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.7rem;margin-top:20px;margin-bottom:8px;opacity:.6}
+footer .name{color:var(--primary);font-weight:700}
+body.light footer .name{color:#1565c0}
+.word-en{display:inline-block;cursor:default;transition:background .15s,transform .1s;padding:1px 2px;border-radius:4px;direction:ltr}
+.word-en:active{background:rgba(79,195,247,0.15);transform:scale(.97)}
+body.light .word-en:active{background:#bbdefb}
+.word-en.speaking{background:rgba(255,213,79,0.25);box-shadow:0 0 10px rgba(255,213,79,0.2)}
+body.light .word-en.speaking{background:#fff9c4}
+.speech-hint{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);color:#fff;padding:6px 18px;border-radius:30px;font-size:.8rem;pointer-events:none;opacity:0;transition:opacity .3s;z-index:999;border:1px solid rgba(255,255,255,0.1)}
+body.light .speech-hint{background:#f0f0f0;color:#000;border-color:#ccc}
+.speech-hint.show{opacity:1}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,0.25);transform:scale(0);animation:rippleAnim .5s linear;pointer-events:none}
+body.light .ripple{background:rgba(0,0,0,0.1)}
+@keyframes rippleAnim{to{transform:scale(3);opacity:0}}
+@media(max-width:480px){body{padding:8px 6px}.app{max-width:100%}.top-header h1{font-size:1.5rem}.card{padding:12px 10px}.action-icon{padding:4px 8px;min-width:44px}.action-icon .icon{font-size:1.2rem}.q-en{font-size:.9rem}.q-ar{font-size:.8rem}.option{padding:8px 10px}.big-btn{font-size:.85rem;padding:10px}.score-circle{width:100px;height:100px}.score-circle::before{width:75px;height:75px}.score-circle .pct{font-size:1.5rem}.progress-ring{width:56px;height:56px}.progress-ring svg{width:56px;height:56px}}
+.tf-badge{display:inline-block;font-size:.6rem;font-weight:700;padding:1px 8px;border-radius:12px;margin-right:6px;background:rgba(79,195,247,0.15);color:var(--primary)}
+body.light .tf-badge{background:#e3f2fd;color:#1565c0}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top-header"><h1> استعِن باللَّهِ ولا تعجِزْ ♥️ </h1><div class="sub">Pharmacology QBank</div><div class="creator"><i class="fas fa-user-nurse"></i> Created by <span class="name">MR. YASSIN THARWAT</span></div></div>
+<div class="theme-toggle-wrap"><div class="theme-toggle" id="themeToggle"><button class="active" data-theme="dark" onclick="setTheme('dark')"><i class="fas fa-moon"></i></button><button data-theme="light" onclick="setTheme('light')"><i class="fas fa-sun"></i></button></div></div>
+
+<div id="main-screen">
+<div class="card"><div class="card-title"><i class="fas fa-sliders-h"></i> الإجراءات</div>
+<div class="action-icons">
+<div class="action-icon active" data-target="modeOptions" onclick="toggleOptions('modeOptions')"><span class="icon">🎯</span><span class="label">المذاكرة</span></div>
+<div class="action-icon" data-target="orderOptions" onclick="toggleOptions('orderOptions')"><span class="icon">🔀</span><span class="label">الترتيب</span></div>
+<div class="action-icon" data-target="langOptions" onclick="toggleOptions('langOptions')"><span class="icon">🌐</span><span class="label">اللغة</span></div>
+<div class="action-icon" data-target="timerOptions" onclick="toggleOptions('timerOptions')"><span class="icon">⏱️</span><span class="label">المؤقت</span></div>
+</div>
+<div id="modeOptions" class="sub-options show"><button class="action-btn active" data-mode="practice" onclick="selectMode('practice')">تدريب</button><button class="action-btn" data-mode="test" onclick="selectMode('test')">اختبار</button></div>
+<div id="orderOptions" class="sub-options"><button class="action-btn active" data-order="device" onclick="selectOrder('device')">بالترتيب</button><button class="action-btn" data-order="random" onclick="selectOrder('random')">عشوائي</button></div>
+<div id="langOptions" class="sub-options"><button class="action-btn active" data-translate="yes" onclick="selectTranslate('yes')">ترجمة</button><button class="action-btn" data-translate="no" onclick="selectTranslate('no')">EN</button></div>
+<div id="timerOptions" class="sub-options"><button class="action-btn active" data-timer="0" onclick="selectTimer(0)">تثبيت</button><button class="action-btn" data-timer="5" onclick="selectTimer(5)">5s</button><button class="action-btn" data-timer="10" onclick="selectTimer(10)">10s</button></div>
+</div>
+
+<div class="card"><div class="card-title"><span><i class="fas fa-layer-group"></i> المحاضرات المختارة</span><button class="select-all-btn" id="selectAllBtn" onclick="toggleAllSections()">إلغاء الكل</button></div><div id="section-list" class="section-list"></div>
+<div id="section-explanation"><div class="explain-header"><h3 id="explain-title"></h3><div class="explain-controls"><button class="lang-btn active" data-lang="ar" onclick="setExplainLang('ar')">🇪🇬 عربي</button><button class="lang-btn" data-lang="en" onclick="setExplainLang('en')">🇬🇧 English</button><button class="close-explain" onclick="closeExplanation()"><i class="fas fa-times"></i></button></div></div><div id="explain-text" class="ar"></div></div></div>
+
+<button class="big-btn" onclick="startQuiz()"><i class="fas fa-play"></i> ابدأ المذاكرة</button>
+
+<div class="card" id="progressCard"><div class="card-title"><i class="fas fa-chart-line"></i> تقدمك</div>
+<div class="progress-stats"><div class="progress-ring"><svg viewBox="0 0 70 70"><circle class="bg" cx="35" cy="35" r="28"/><circle class="fg" id="progressCircle" cx="35" cy="35" r="28" stroke-dashoffset="176"/></svg><div class="center-text" id="progressPercent">0<small>%</small></div></div>
+<div class="stats-row" style="flex:1;margin:0;"><div class="stat"><div class="num" id="statAttempted">0</div><div class="lbl">تم حله</div></div><div class="stat"><div class="num" id="statCorrect">0</div><div class="lbl">صح</div></div><div class="stat"><div class="num" id="statWrong">0</div><div class="lbl">غلط</div></div></div></div>
+<div class="weak-link" id="weakLink" onclick="startWeakSectionQuiz()"><i class="fas fa-lightbulb"></i> أضعف نقطة: <span id="weakSectionName">-</span> (<span id="weakSectionRate">0%</span>)</div>
+<div class="action-row-bottom"><button class="big-btn warn" onclick="reviewMistakes()"><i class="fas fa-undo-alt"></i> راجع أخطائي</button><button class="big-btn secondary" onclick="resetProgress()"><i class="fas fa-trash-alt"></i> تصفير</button></div></div>
+</div>
+
+<div id="screen-quiz">
+<div class="quiz-meta">
+  <span id="quiz-position"><i class="fas fa-question-circle"></i> 1 / 10</span>
+  <span id="timer-badge" class="hidden"><i class="fas fa-hourglass-half"></i> 30</span>
+  <span id="quiz-score"><i class="fas fa-check-circle" style="color:var(--success);"></i> 0 <i class="fas fa-times-circle" style="color:var(--danger);margin-right:6px;"></i> 0</span>
+</div>
+<div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+<div id="questions-grid-container">
+  <div class="grid-title">
+    <span><i class="fas fa-th"></i> انتقل مباشرة لأي سؤال:</span>
+    <span style="font-size:0.65rem; color:var(--muted);"><span style="color:var(--success);">صح</span> | <span style="color:var(--danger);">غلط</span></span>
+  </div>
+  <div class="q-grid" id="q-grid-buttons"></div>
+</div>
+
+<div class="card">
+  <div class="q-header">
+    <div class="q-tag" id="q-section-tag"><i class="fas fa-tag"></i> المحاضرة</div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button class="grid-toggle-btn" id="btn-toggle-trans" onclick="toggleQuizTranslation()"><i class="fas fa-language"></i> ترجمة</button>
+      <button class="grid-toggle-btn" id="btn-toggle-grid" onclick="toggleQuestionsGrid()"><i class="fas fa-th-large"></i> شبكة الأسئلة</button>
+    </div>
+  </div>
+  <div class="q-en" id="q-en"></div>
+  <div class="q-ar" id="q-ar"></div>
+  <div class="options" id="options"></div>
+  <div id="feedback" class="feedback-box hidden"></div>
+  <div class="nav-row">
+    <button class="big-btn secondary" id="btn-quit" onclick="quitQuiz()" style="flex:0 0 60px;"><i class="fas fa-sign-out-alt"></i></button>
+    <button class="big-btn secondary" id="btn-prev" onclick="previousQuestion()" disabled><i class="fas fa-arrow-right"></i></button>
+    <button class="big-btn" id="btn-next" onclick="nextQuestion()" disabled><i class="fas fa-arrow-left"></i> التالي</button>
+  </div>
+</div>
+</div>
+
+<div id="screen-results"><div class="card" style="text-align:center;"><div class="card-title" style="border:none;text-align:center;padding:0;"><i class="fas fa-trophy" style="color:var(--accent);"></i> نتيجتك</div><div class="score-circle" id="score-circle" style="--pct:0;"><div class="pct" id="result-pct">0%</div><div class="lbl">النسبة</div></div><div class="stats-row"><div class="stat"><div class="num" id="res-total">0</div><div class="lbl">إجمالي</div></div><div class="stat"><div class="num" id="res-correct" style="color:var(--success);">0</div><div class="lbl">صح</div></div><div class="stat"><div class="num" id="res-wrong" style="color:var(--danger);">0</div><div class="lbl">غلط</div></div></div><button class="big-btn" onclick="goHome()"><i class="fas fa-home"></i> الرئيسية</button><button class="big-btn warn hidden" id="btn-show-mistakes" onclick="showMistakesList()"><i class="fas fa-list-ul"></i> الأخطاء</button></div><div id="mistakes-list-wrap" class="card hidden"><div class="card-title"><i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i> أخطائك</div><div id="mistakes-list"></div></div></div>
+
+<div id="speech-hint" class="speech-hint"><i class="fas fa-volume-up"></i> جارٍ النطق...</div>
+<footer>Created by <span class="name">MR. YASSIN THARWAT</span></footer>
+</div>
+
+<script>
+var L_PFX=["A) ","B) ","C) ","D) "];
+function M(en,opts,c,ex){return{en:en,options:opts.map(function(t,i){return{en:L_PFX[i]+t,correct:i===c}}),explain_ar:ex}}
+
+const ORIGINAL_BANK=[
+  {
+    name:"Pharmacokinetics",
+    nameEn:"Pharmacokinetics",
+    questions:[
+      M("Water soluble drugs are absorbed mainly by:",["Passive diffusion","Pinocytosis","Active transport","Filtration"],3,"الأدوية الذائبة في الماء تُمتص أساساً بالترشيح (Filtration) عبر القنوات المائية."),
+      M("Vit B12 is absorbed mainly by:",["Active transport","Filtration","Passive diffusion","Pinocytosis"],3,"فيتامين B12 ذو وزن جزيئي كبير يُمتص بواسطة البلعمة الخلوية (Pinocytosis)."),
+      M("The most common mechanism of transfer of drugs:",["Active transport","Filtration","Passive diffusion","Pinocytosis"],2,"الانتشار السلبي (Passive diffusion) هو أكثر آليات انتقال الأدوية شيوعاً."),
+      M("Which of the following is not a factor affecting absorption:",["Lipid solubility","Pinocytosis","First-pass metabolism","Molecular size"],1,"البلعمة الخلوية (Pinocytosis) آلية امتصاص وليست عاملاً مؤثراً على الامتصاص."),
+      M("Characteristics of active transport of drugs include the following:",["Need carrier","Non-selective","Non-saturable","Not need energy"],0,"النقل النشط يحتاج إلى نواقل (Carriers) وطاقة وينقل عكس تدرج التركيز."),
+      M("Factor that affects both absorption & distribution is:",["Presence of food","Plasma protein binding of the drug","First-pass metabolism","Ionization of the drug"],3,"تأين الدواء (Ionization) يؤثر على كل من الامتصاص والتوزيع."),
+      M("The main organ which is responsible for drug metabolism is:",["GIT","Lung","Kidney","Liver"],3,"الكبد (Liver) هو العضو الرئيسي المسؤول عن أيض الأدوية."),
+      M("Enterohepatic circulation occurs with:",["Drugs excreted in bile","Water-soluble drugs","Drugs excreted in urine","All of the above drugs"],0,"الدورة المعوية الكبدية تحدث مع الأدوية التي تُفرز في العصارة الصفراوية (Bile)."),
+      M("Biotransformation usually leads to:",["Increase in the lipid solubility of the drug","Decrease in water solubility of the drug","Increase in the activity of all drugs","Decrease in the lipid solubility of the drug"],3,"الأيض يقلل الذوبان في الدهون ويزيد الذوبان في الماء ليسهل إخراج الدواء."),
+      M("One is true regarding drug excretion:",["Vit C increases ionization of morphine, so it increases its excretion","NaHCO3 decreases ionization of atropine, so increase its excretion","Vitamin C increases ionization of aspirin, so increase its excretion","NaHCO3 decreases ionization of aspirin, so increase its excretion"],0,"فيتامين C يحمّض البول فيزيد تأين المورفين (القاعدي) ويزيد إخراجه."),
+      M("Phase I reaction includes all the following types of reactions except:",["Oxidation","Hydrolysis","Conjugation","Reduction"],2,"الاقتران (Conjugation) يتبع تفاعلات المرحلة الثانية (Phase II) وليس الأولى."),
+      M("Slow metabolizers are more liable to:",["Renal failure","Failure to reach to the therapeutic effective levels","Drug accumulation","Therapeutic failure"],2,"بطيئو الأيض تتراكم لديهم الأدوية في الجسم ويزداد خطر السمية."),
+      M("The fraction of a given dose that reaches systemic circulation is:",["The clearance","The half-life","The bioavailability","Volume of distribution"],2,"التوافر الحيوي (Bioavailability) هو نسبة الدواء التي تصل للدورة الدموية الجهازية."),
+      M("Absorption is affected by all the following factors EXCEPT:",["Presence of food","Blood supply","Lipid solubility","Plasma protein binding"],3,"الارتباط ببروتينات البلازما يؤثر على التوزيع والإخراج وليس الامتصاص."),
+      M("Distribution is affected by all the following factors EXCEPT:",["First-pass metabolism","Lipid solubility of the drug","Plasma protein binding of the drug","Ionization of the drug"],0,"الأيض الأولي (First-pass metabolism) يؤثر على الامتصاص والتوافر الحيوي وليس التوزيع."),
+      M("The following is an example of a liver microsomal enzyme inducer:",["ketoconazole","grapefruit juice","Carbamazepine","erythromycin"],2,"كاربامازيبين محفز للإنزيمات الكبدية، بينما الباقي مثبطات."),
+      M("In cases of aspirin toxicity:",["Do hemodialysis & give oral and IV Sodium bicarbonate","Do not do hemodialysis & Give oral Ammonium chloride","Do hemodialysis & Give oral Ammonium chloride","Do not do hemodialysis & Give oral and IV Sodium bicarbonate"],0,"الأسبرين له Vd منخفض فينفع الغسيل الكلوي، وبيكربونات الصوديوم تقلون البول وتزيد إخراجه."),
+      M("Drug with low Vd is:",["Digoxin","Quinidine","Chloroquine","Aspirin"],3,"الأسبرين له حجم توزيع (Vd) منخفض لأنه يرتبط ببروتينات البلازما."),
+      M("Hemodialysis is not useful in treatment of toxicity of the following:",["Aspirin","Warfarin","Digoxin","Paracetamol"],2,"الديجوكسين له Vd مرتفع جداً ويتركز في الأنسجة لذا لا يفيد معه الغسيل الكلوي."),
+      M("The following is an example of a liver microsomal enzyme inhibitor:",["Rifampin","Phenobarbital","Carbamazepine","Erythromycin"],3,"الإريثروميسين مثبط للإنزيمات الكبدية، بينما الباقي محفزات."),
+      M("Iron is absorbed mainly by:",["Active transport","Passive diffusion","Filtration","Pinocytosis"],3,"الحديد يُمتص بواسطة Pinocytosis (وفقاً لبنك أسئلة القسم)."),
+      M("lipid soluble drugs are absorbed mainly by:",["Active transport","Passive diffusion","Filtration","Pinocytosis"],1,"الأدوية الذائبة في الدهون تُمتص بالانتشار السلبي (Passive diffusion)."),
+      M("Iodide has selective accumulation to:",["Bone","Liver","Brain","Thyroid gland"],3,"اليود يتراكم انتقائياً في الغدة الدرقية (Thyroid gland)."),
+      M("Failure of oral contraceptive pills may occur due to all the following EXCEPT:",["The use of broad spectrum antibiotics as ampicillin","The use of phenytoin","The use of cimetidine","Malabsorption"],2,"السيميتيدين مثبط إنزيمي لا يسبب فشل حبوب منع الحمل."),
+      M("A drug has been classified under “X” in FDA pregnancy categories? What would be the consequences of using that drug?",["Fetal risk has been demonstrated, in certain circumstances benefits could outweighs the risk.","Fetal risk has been demonstrated, the risk outweighs any possible benefit to the mother.","No risk to the fetus","Animal studies have demonstrated no adverse effects."],1,"الفئة X تعني ثبوت خطر على الجنين يفوق أي فائدة محتملة للأم."),
+      M("A drug has been classified under “D” in FDA pregnancy categories? What would be the consequences of using that drug?",["Fetal risk has been demonstrated, in certain circumstances benefits could outweighs the risk.","Fetal risk has been demonstrated, the risk outweighs any possible benefit to the mother.","No risk to the fetus","Animal studies have demonstrated adverse effects."],0,"الفئة D تعني ثبوت خطر على الجنين لكن قد تفوق الفائدة الخطر في ظروف معينة."),
+      M("TDM is indicated in all the following conditions EXCEPT:",["Renal failure","Drugs with low therapeutic index","Multidrug therapy","Drugs used to treat hypertension"],3,"مراقبة مستوى الدواء العلاجي (TDM) لا تُطلب لأدوية علاج ارتفاع الضغط."),
+      M("TDM is not indicated in patients using:",["Digoxin","Insulin","Carbamazepine","Phenytoin"],1,"لا تُستخدم TDM مع مرضى الأنسولين."),
+      M("Regarding routes of drug administration one of the following statements is incorrect:",["Irritant drug is injected I.V","Oily drugs are used S.C.","Suspensions are injected I.M.","Anticoagulants are used I.V. or I.M"],3,"مضادات التجلط لا تُعطى عضلياً (I.M)."),
+      M("Sublingual drug administration is characterized by all the following except:",["Drug diffuses directly to portal circulation.","Drug is protected from first pass metabolism.","Drug can be effective in much lower doses.","Drug produces a rapid effect."],0,"الدواء تحت اللسان لا ينتقل للدورة البابية بل للدورة الجهازية مباشرة متجنباً الأيض الأولي.")
+    ]
+  },
+  {
+    name:"Autonomic Pharmacology",
+    nameEn:"Autonomic Pharmacology",
+    questions:[
+      M("All the following drugs are useful in the treatment of organophosphorus poisoning EXCEPT:",["Diazepam","Pralidoxime","D-tubocurarine.","Atropine"],2,"D-tubocurarine مرخي عضلي وليس من أدوية علاج التسمم بالفوسفات العضوي."),
+      M("Indicate the location of M2 cholinoreceptor type:",["Smooth muscle","Glands","Endothelium","Heart"],3,"مستقبلات M2 توجد في القلب (Heart)."),
+      M("Gastric ulcer is treated by:",["Atropine","Pirenzepine","Ipratropium","Homatropine"],1,"بايرينزيبين (Pirenzepine) يُستخدم في علاج قرحة المعدة."),
+      M("Parasympathomimetic drugs cause:",["Mydriasis","Bradycardia","Constipation","Bronchodilation"],1,"محاكيات الباراسمبثاوي تسبب بطء القلب (Bradycardia)."),
+      M("Which of the following drug can be used in treatment of xerostomia:",["Bethanechol","Pilocarpine","Cevimeline","All of the above"],3,"جميعها (Bethanechol و Pilocarpine و Cevimeline) تُستخدم لعلاج جفاف الفم."),
+      M("Following gastrointestinal surgery, your patient remains severely constipated. Bowel sounds are absent. Patient suffer from paralytic ileus. The drug you are most likely to prescribe to treat this problem is:",["Acetylcholine","pilocarpine","Bethanechol","atropine"],2,"البيثانيكول (Bethanechol) هو المفضل لعلاج الشلل المعوي بعد الجراحة."),
+      M("What type of drug is rivastigmine?",["Adrenergic agonists","Reversible acetylcholinesterase inhibitors","Muscarinic antagonists","Irreversible acetylcholinesterase inhibitors"],1,"ريفاستيجمين مثبط عكسي لإنزيم الأسيتيل كولين إستيريز."),
+      M("Which of the following reversible cholinesterase inhibitors is used for Alzheimer disease?",["Neostigmine","Rivastigmine","Endrophonium","Pyridostigmine"],1,"الريفاستيجمين (Rivastigmine) يعبر BBB ويُستخدم في مرض ألزهايمر."),
+      M("In case of organophosphate insecticide poisoning, which of the following drug combination is the most effective treatment?",["Atropine and propranolol","Physostigmine and propranolol","Atropine and pralidoxime","Physostigmine and pralidoxime"],2,"الأتروبين والبراليدوكسيم هما العلاج الأكثر فعالية لتسمم المبيدات الفوسفورية العضوية."),
+      M("Which of the following drugs would be most useful in diagnosis of myasthenia gravis?",["Physostigmine.","Edrophonium.","Pyridostigmine.","Tacrine."],1,"الإدروفونيوم (Edrophonium) يُستخدم لتشخيص الوهن العضلي الوبيل."),
+      M("Which of the following drugs would be most useful in treatment of myasthenia gravis?",["Physostigmine.","Edrophonium.","Pyridostigmine.","Tacrine."],2,"البيريدوستيجمين (Pyridostigmine) يُستخدم لعلاج الوهن العضلي الوبيل."),
+      M("Which of the following drugs is hepatotoxic?",["Physostigmine.","Edrophonium.","Pyridostigmine.","Tacrine."],3,"التاكرين (Tacrine) يسبب سمية كبدية (Hepatotoxic)."),
+      M("What type of drugs is scopolamine?",["Nicotinic agonists","Nicotinic antagonists","Muscarinic agonists","Muscarinic antagonists"],3,"السكوبولامين من مضادات المسكارين (Muscarinic antagonists)."),
+      M("One of the following can produces acetylcholine reversal:",["Large dose Atropine","Propranolol","Neostigmine","Prazosin"],0,"جرعة كبيرة من الأتروبين (تليها جرعة كبيرة من ACh) تنتج انعكاس الأسيتيل كولين.")
+    ]
+  },
+  {
+    name:"Pharmacodynamics",
+    nameEn:"Pharmacodynamics",
+    questions:[
+      M("Antagonist has:",["High affinity and high intrinsic activity","Low affinity and low intrinsic activity","High affinity and no intrinsic activity","Low affinity and high intrinsic activity"],2,"المضاد (Antagonist) له ألفة عالية ولا يملك نشاطاً ذاتياً."),
+      M("All the following hormones act by binding to nuclear receptors except:",["Estrogen","Thyroid hormone","Vitamin C","Cortisone"],2,"فيتامين C لا يعمل عبر المستقبلات النووية."),
+      M("Receptor up regulation may occur due to:",["Destruction of the receptors","Relocalization of the receptors","Increase in receptor synthesis","Decrease in receptor synthesis"],2,"زيادة تنظيم المستقبلات تحدث بسبب زيادة تصنيع المستقبلات."),
+      M("Partial agonist has:",["High affinity and high intrinsic activity","Low affinity and low intrinsic activity","Low affinity and high intrinsic activity","High affinity and low intrinsic activity"],3,"المناهض الجزئي له ألفة عالية ونشاط ذاتي منخفض."),
+      M("Epinephrine is ………………antagonist to histamine",["Physical","Chemical","Physiological","Pharmacological"],2,"الإبينفرين مضاد فسيولوجي (Physiological) للهستامين."),
+      M("Pharmacodynamic tolerance is due to:",["Change in the distribution of the drug","Change in drug metabolism","Change in drug excretion","Adaptation of the body cells to the presence of the drug"],3,"التحمل الديناميكي الدوائي ينتج عن تكيف خلايا الجسم مع وجود الدواء."),
+      M("Up-regulation is caused by a prolong contact of receptors with:",["Antagonist","Agonist","Inverse agonist","Partial agonist"],0,"التعرض المطول للمضاد (Antagonist) يسبب Up-regulation."),
+      M("Second messengers include all the following EXCEPT:",["cAMP","cGMP","Calcium","Phospholipase C"],3,"Phospholipase C إنزيم وليس رسولاً ثانوياً."),
+      M("Right shift of the dose response curve of the agonist is caused by:",["Any antagonist","Competitive antagonist","Irreversible Antagonist","Partial agonist"],1,"المضاد التنافسي يزيح منحنى الجرعة والاستجابة لليمين."),
+      M("Resistant to the action of warfarin is an example for:",["Toxic reaction","Tolerance","Idiosyncrasy","Hypersensitivity"],2,"مقاومة الوارفارين مثال على التفاعل الفردي الشاذ (Idiosyncrasy)."),
+      M("Receptor down regulation may occur due to all the following except:",["Destruction of the receptors","Relocalization of the receptors","Increase in thyroid hormone secretion","Decrease in receptor synthesis"],2,"زيادة هرمون الغدة الدرقية لا تسبب Down-regulation للمستقبلات."),
+      M("Pharmacodynamic study include all the followings except",["Mechanism of drug action.","Physiological effect of drugs.","Biochemical effect of drugs.","Factors affecting drug absorption."],3,"العوامل المؤثرة على الامتصاص تتبع حركية الدواء (Pharmacokinetics).")
+    ]
+  },
+  {
+    name:"CVS",
+    nameEn:"CVS",
+    questions:[
+      M("The main antianginal effect of organic nitrates is:",["Reduction of the preload","Reduction of the afterload","Reduction in the force of contraction","Reduction in the heart rate"],0,"التأثير الأساسي للنترات العضوية في الذبحة الصدرية هو تقليل الحمل المسبق (Preload)."),
+      M("Ca++ channel blockers do NOT cause:",["Hypotension","Reflex tachycardia","Diarrhea","Bradycardia"],2,"حاصرات قنوات الكالسيوم لا تسبب إسهالاً (Diarrhea)."),
+      M("The drug of choice in treatment of acute pulmonary edema is:",["Furosemide","Indapamide","Spironolactone","Mannitol"],0,"فيوروسيميد (Furosemide) هو الدواء المختار للوذمة الرئوية الحادة."),
+      M("One of the followings is not a manifestation of excessive vasodilation:",["Headache","Myalgia","Dizziness","Flushing"],1,"آلام العضلات (Myalgia) ليست من أعراض توسع الأوعية المفرط."),
+      M("Hypertrichosis is caused by:",["Hydralazine","Sodium nitroprusside","Diazoxide","Minoxidil"],3,"المينوكسيديل (Minoxidil) يسبب فرط نمو الشعر (Hypertrichosis)."),
+      M("Early manifestation of digoxin toxicity is:",["Nausea and vomiting","Gynecomastia","Bradycardia","Blurring of vision"],0,"الغثيان والقيء من المظاهر المبكرة لتسمم الديجوكسين."),
+      M("The first choice in the treatment of heart failure is:",["Digoxin","Captopril + Losartan","Propranolol + Valsartan","Furosemide + Enalapril"],3,"فيوروسيميد + إنالابريل (Furosemide + Enalapril) هو الخيار الأول لفشل القلب.")
+    ]
+  },
+  {
+    name:"CNS",
+    nameEn:"CNS",
+    questions:[
+      M("All the following drugs are used in the treatment of Parkinsonism EXCEPT:",["Levodopa","Bromocriptine","Chlorpromazine","Amantadine"],2,"الكلوربرومازين لا يُستخدم لعلاج الباركنسون بل قد يسبب أعراضه."),
+      M("One of the followings is not a side effect for Levodopa:",["On-off phenomenon","Bradykinesia","Dyskinesia","Nausea and vomiting"],1,"بطء الحركة (Bradykinesia) ليس من الآثار الجانبية لليفودوبا."),
+      M("Bromocriptine is used in the treatment of all the following conditions EXCEPT:",["Acromegaly","Epilepsy","Infertility","Parkinsonism"],1,"البروموكريبتين لا يُستخدم في علاج الصرع (Epilepsy)."),
+      M("The drug of choice in the treatment of petit mal epilepsy is:",["Carbamazepine","Phenytoin","Valproic acid","Ethosuximide"],3,"الإيثوسوكسيميد هو الدواء المختار لنوبات الصرع الصغرى (Petit mal)."),
+      M("Gingival hyperplasia is caused by:",["Phenytoin","Carbamazepine","Ethosuximide","Valproic acid"],0,"تضخم اللثة يسببه الفينيتوين (Phenytoin)."),
+      M("All the following drugs are used in the treatment of grand mal epilepsy EXCEPT:",["Diazepam","Carbamazepine","Phenytoin","Valproic acid"],0,"الديازيبام لا يُستخدم في العلاج المزمن لصرع Grand mal."),
+      M("The drug of choice in the treatment of trigeminal neuralgia is:",["Phenytoin","Carbamazepine","Paracetamol","Diazepam"],1,"الكاربامازيبين هو الدواء المختار لألم العصب ثلاثي التوائم."),
+      M("Status epilepticus is treated by:",["Diazepam","Phenytoin","Phenobarbital","All of the above drugs"],3,"تُعالج الحالة الصرعية بالديازيبام والفينيتوين والفينوباربيتال."),
+      M("All the following drugs are opioid analgesics EXCEPT:",["Morphine","Codeine","Ibuprofen","Tramadol"],2,"الإيبوبروفين ليس من المسكنات الأفيونية."),
+      M("Morphine is used in:",["Severe biliary colic","Undiagnosed acute abdominal pain","Bronchial asthma","Cardiac asthma"],3,"يُستخدم المورفين في الربو القلبي (Cardiac asthma)."),
+      M("The diagnostic sign (s) of acute morphine poisoning is:",["Coma","Respiratory depression","Pin-point pupil","All of the above"],3,"الغيبوبة وتثبيط التنفس والحدقة الدبوسية كلها علامات لتسمم المورفين الحاد."),
+      M("To avoid Reye’s syndrome, we use:",["Aspirin","Morphine","Paracetamol","Codeine"],2,"لتجنب متلازمة راي نستخدم الباراسيتامول."),
+      M("Paracetamol has:",["Analgesic effect only","Antiinflammatory & analgesic effects","Antipyretic & analgesic effects","Antiplatelet & analgesic effects"],2,"الباراسيتامول له تأثير خافض للحرارة ومسكن للألم."),
+      M("Aspirin may cause all the following side effects EXCEPT:",["GIT ulceration","Coronary artery thrombosis","Encephalitis in some children","Hypersensitivity reactions"],1,"الأسبرين لا يسبب جلطة الشريان التاجي."),
+      M("One of the following drugs causes irreversible inhibition of COX:",["Paracetamol","Celecoxib","Aspirin","Ketoprofen"],2,"الأسبرين يثبط إنزيم COX بشكل غير عكسي."),
+      M("All the following drugs are selective COX-2 inhibitors EXCEPT:",["Rofecoxib","Piroxicam","Meloxicam","Celecoxib"],1,"البيروكسيكام (Piroxicam) ليس مثبطاً انتقائياً لـ COX-2."),
+      M("All the followings are contraindications for aspirin EXCEPT:",["Children with viral infection","Rheumatic fever","Peptic ulcer","Hemophilia"],1,"الحمى الروماتيزمية ليست مانع استعمال للأسبرين."),
+      M("Selective COX-2 inhibitors have the following characters EXCEPT:",["They are used mainly as antiinflammatory agents","May cause peptic ulcer","May increase the risk of myocardial infarction","Do not affect the physiological PG"],1,"مثبطات COX-2 الانتقائية لا تسبب قرحة المعدة كسمة مميزة لها."),
+      M("Benzodiazepines act by:",["Stimulation of GABA action","Inhibition of GABA action","Stimulation of 5-HT receptors","Inhibition of 5-HT receptors"],0,"البنزوديازيبينات تعمل بتحفيز عمل GABA."),
+      M("Antidepressant drugs are used in all the following diseases EXCEPT:",["Psychosis","Endogenous depression","ADHD","Bulimia nervosa"],0,"مضادات الاكتئاب لا تُستخدم لعلاج الذهان (Psychosis)."),
+      M("Precautions during the use of morphine include all the followings except:",["Hypothyroidism","Addison’s disease","Hemorrhage","Pulmonary embolism"],3,"الانسداد الرئوي (Pulmonary embolism) ليس ضمن محاذير القائمة المذكورة.")
+    ]
+  },
+  {
+    name:"ANS",
+    nameEn:"ANS",
+    questions:[
+      M("One of the following statements is TRUE regarding adrenergic receptors:",["The bronchus contains α1 and β 2","The pancreas contains α1 and β 2","The intestine contains α2 and β 2","The blood vessels contains α1, α2 and β 2"],3,"الأوعية الدموية تحتوي على مستقبلات α1 و α2 و β2."),
+      M("Epinephrine is used in the treatment of:",["Angina pectoris","Heart failure","Hypertension","Cardiac arrest"],3,"الإبينفرين يُستخدم في علاج السكتة القلبية (Cardiac arrest)."),
+      M("Ritodrine is used in:",["Hypotension","Delayed labor","Postpartum hemorrhage","Premature delivery"],3,"الريتودرين يُستخدم في حالات الولادة المبكرة (Premature delivery)."),
+      M("Phenylephrine is used in treatment of:",["Hypertension","Nasal ischemia","Nasal congestion","Glaucoma"],2,"الفينيليفرين يُستخدم في علاج احتقان الأنف (Nasal congestion)."),
+      M("Amphetamine is used in:",["Narcolepsy","Hypotension","Hypertension","Heart failure"],0,"الأمفيتامين يُستخدم في علاج النوم القهري (Narcolepsy)."),
+      M("Hypertension with pregnancy is treated by",["Clonidine","Furosemide","α-methyldopa","Captopril"],2,"ارتفاع الضغط مع الحمل يُعالج بـ α-methyldopa."),
+      M("Dobutamine activates:",["α1 receptors","β1 receptors","α2 receptors","β2 receptors"],1,"الدوبوتامين ينشط مستقبلات β1."),
+      M("……... is preferred in the treatment of benign prostatic hyperplasia:",["Prazosin","Tamsulosin","Tolazoline","Phentolamine"],1,"التامسولوسين (Tamsulosin) مفضل في علاج تضخم البروستاتا الحميد."),
+      M("Ergotamine is usually combined with ………. in migraine treatment:",["Paracetamol","Aspirin","Epinephrine","Caffeine"],3,"الإرجوتامين يُدمج عادة مع الكافيين في علاج الصداع النصفي."),
+      M("……….is safe to use in cases of bronchial asthma and diabetes mellitus:",["Propranolol","Pindolol","Timolol","Metoprolol"],3,"الميتوبرولول (Metoprolol) آمن في حالات الربو الشعبي والسكري."),
+      M("All of the following are used in treatment of organophosphorus poisoning except:",["Oximes","Atropine","Diazepam","Edrophonium"],3,"الإدروفونيوم لا يُستخدم في علاج التسمم بالفوسفات العضوي."),
+      M("…………. can be used for prophylaxis against motion sickness:",["Procyclidine","Scopolamine","Telenzepine","Homatropine"],1,"السكوبولامين يُستخدم للوقاية من دوار الحركة."),
+      M("………….is preferred in the treatment of peptic ulcer:",["Telenzepine","Atropine","Procyclidine","Homatropine"],0,"تيلينزيبين (Telenzepine) مفضل في علاج قرحة المعدة."),
+      M("………can be used in preanesthetic medication to decrease secretions:",["Epinephrine","Atropine","Morphine","Procaine"],1,"الأتروبين يُستخدم قبل التخدير لتقليل الإفرازات."),
+      M("…….has short duration of action and used during fundus examination:",["Atropine","Tropicamide","Scopolamine","Pirenzepine"],1,"تروبيكاميد قصير المفعول ويُستخدم لفحص قاع العين."),
+      M("All of the following are included in atropine adverse effects except:",["Constipation","Dry mouth","Tachycardia","Cyclospasm"],3,"تشنج التكيف (Cyclospasm) ليس من الآثار الجانبية للأتروبين بل يسبب Cycloplegia.")
+    ]
+  }
+];
+
+const QUESTION_BANK=ORIGINAL_BANK.map(function(sec){
+  return{
+    name:sec.name,nameEn:sec.nameEn,originalName:sec.name,
+    questions:sec.questions.map(function(q,idx){return Object.assign({},q,{num:idx+1})})
+  };
+});
+
+const LS_KEY='pharma_only_pdfs_qbank_v2';
+const TRANS_CACHE_KEY='pharma_only_pdfs_trans_cache_v2';
+let transCache={};
+let state={mode:'practice',order:'device',showTranslation:true,timerSeconds:0,quizQuestions:[],currentIndex:0,correctCount:0,wrongCount:0,answered:false,selectedOptionIdx:null,sessionMistakes:[],timerInterval:null,timeLeft:0,questionStates:[]};
+let maleEnglishVoice=null,currentExplainLang='ar',currentExplainName='';
+
+function safeGetLS(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function safeSetLS(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function safeRemoveLS(k){try{localStorage.removeItem(k)}catch(e){}}
+try{transCache=JSON.parse(safeGetLS(TRANS_CACHE_KEY)||'{}')||{};}catch(e){transCache={};}
+
+function saveTransCache(){
+  try{
+    const keys=Object.keys(transCache);
+    if(keys.length>2500)keys.slice(0,500).forEach(k=>delete transCache[k]);
+    safeSetLS(TRANS_CACHE_KEY,JSON.stringify(transCache));
+  }catch(e){}
+}
+
+async function translateEnToAr(text){
+  if(!text)return '';
+  const clean=text.replace(/_{3,}/g,'...').trim();
+  if(transCache[clean])return transCache[clean];
+  try{
+    const res=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q='+encodeURIComponent(clean));
+    if(res.ok){
+      const data=await res.json();
+      if(data&&Array.isArray(data[0])){
+        const out=data[0].map(x=>(x&&x[0])?x[0]:'').join('').trim();
+        if(out){transCache[clean]=out;return out;}
+      }
+    }
+  }catch(e){}
+  try{
+    const res2=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(clean)+'&langpair=en|ar');
+    if(res2.ok){
+      const d2=await res2.json();
+      const out2=d2&&d2.responseData&&d2.responseData.translatedText;
+      if(out2&&out2.trim()){transCache[clean]=out2.trim();return out2.trim();}
+    }
+  }catch(e){}
+  return '';
+}
+
+const AR_LETTERS=['أ) ','ب) ','ج) ','د) '];
+async function ensureQuestionTranslated(q){
+  if(!q||q._transDone)return;
+  let changed=false;
+  const tasks=[];
+  if(!q.ar){tasks.push(translateEnToAr(q.en).then(ar=>{if(ar){q.ar=ar;changed=true;}}));}
+  q.options.forEach((opt,i)=>{
+    if(!opt.ar){
+      const m=opt.en.match(/^([A-D]\)\s*)(.*)$/i);
+      const body=m?m[2]:opt.en, prefix=m?(AR_LETTERS[i]||''):'';
+      tasks.push(translateEnToAr(body).then(ar=>{if(ar){opt.ar=prefix+ar;changed=true;}}));
+    }
+  });
+  if(tasks.length>0){await Promise.all(tasks);if(changed)saveTransCache();}
+  q._transDone=!!(q.ar&&q.options.every(o=>!!o.ar));
+}
+
+function prefetchNextQuestions(fromIdx){
+  if(!state.showTranslation)return;
+  [fromIdx+1,fromIdx+2].forEach(i=>{if(i<state.quizQuestions.length)ensureQuestionTranslated(state.quizQuestions[i]);});
+}
+
+function setTheme(t){document.body.classList.toggle('light',t==='light');document.querySelectorAll('.theme-toggle button').forEach(b=>{b.classList.toggle('active',b.dataset.theme===t)});safeSetLS('informatics_theme',t)}
+function loadProgress(){try{const r=safeGetLS(LS_KEY);if(!r)return{attempted:{},mistakes:{}};return JSON.parse(r)}catch(e){return{attempted:{},mistakes:{}}}}
+function saveProgress(p){safeSetLS(LS_KEY,JSON.stringify(p))}
+function qid(s,n){return s+'___'+n}
+
+function isTFQuestion(q){
+  if(q.options&&q.options.length===2){
+    const o0=(q.options[0].en||'').trim().toLowerCase(),o1=(q.options[1].en||'').trim().toLowerCase();
+    return(o0==='true'||o0.startsWith('true'))&&(o1==='false'||o1.startsWith('false'));
+  }
+  return false;
+}
+
+function showExplanation(name){
+  currentExplainName=name;
+  const box=document.getElementById('section-explanation'),title=document.getElementById('explain-title'),textDiv=document.getElementById('explain-text');
+  const data={
+    "Pharmacokinetics":{
+      text_ar:"يشمل أسئلة Pharmacokinetics من الملفات (30 سؤالاً):\n• طرق الامتصاص (الانتشار السلبي، الترشيح، النقل النشط، البلعمة الخلوية).\n• العوامل المؤثرة على الامتصاص والتوزيع (التأين، الذوبان في الدهون، الارتباط بالبروتينات، الأيض الأولي).\n• الأيض الكبدي (المرحلة الأولى والثانية، الدورة المعوية الكبدية، محفزات ومثبطات CYP450).\n• الإخراج وحجم التوزيع (Vd) والتوافر الحيوي وتسمم الأسبرين والديجوكسين، فئات الحمل FDA، وTDM وطرق الإعطاء.",
+      text_en:"Covers Pharmacokinetics questions from the PDFs (30 questions):\n• Absorption mechanisms, factors affecting absorption & distribution.\n• Biotransformation (Phase I & II, enterohepatic circulation, enzyme inducers/inhibitors).\n• Excretion, Vd, bioavailability, aspirin/digoxin toxicity, FDA pregnancy categories, TDM & routes."
+    },
+    "Autonomic Pharmacology":{
+      text_ar:"يشمل أسئلة Autonomic Pharmacology (14 سؤالاً):\n• مستقبلات الكولين وتأثيرات محاكيات الباراسمبثاوي.\n• استخدامات Bethanechol و Pilocarpine و Cevimeline.\n• مثبطات الكولين إستيريز (Edrophonium، Pyridostigmine، Rivastigmine، Tacrine).\n• علاج تسمم الفوسفات العضوي (Atropine + Pralidoxime) ومضادات المسكارين مثل Scopolamine و Pirenzepine.",
+      text_en:"Covers Autonomic Pharmacology lecture questions (14 questions):\n• Cholinoreceptors and parasympathomimetic effects.\n• Bethanechol, pilocarpine, cevimeline, pirenzepine, scopolamine.\n• Cholinesterase inhibitors and organophosphate poisoning treatment."
+    },
+    "Pharmacodynamics":{
+      text_ar:"يشمل أسئلة Pharmacodynamics (12 سؤالاً):\n• المناهض الجزئي والمضاد، المستقبلات النووية، التنظيم بالزيادة والنقصان (Up/Down-regulation).\n• الرسل الثانية، المضاد التنافسي والفسيولوجي، التحمل والشذوذ الدوائي.",
+      text_en:"Covers Pharmacodynamics questions (12 questions):\n• Antagonists & partial agonists, nuclear receptors, up/down-regulation, second messengers, tolerance, and idiosyncrasy."
+    },
+    "CVS":{
+      text_ar:"يشمل أسئلة CVS (7 أسئلة):\n• النترات العضوية، حاصرات الكالسيوم، الوذمة الرئوية الحادة، المينوكسيديل، تسمم الديجوكسين، وعلاج فشل القلب.",
+      text_en:"Covers CVS Pharmacology questions (7 questions):\n• Nitrates, calcium channel blockers, furosemide in pulmonary edema, minoxidil, digoxin toxicity, and heart failure."
+    },
+    "CNS":{
+      text_ar:"يشمل أسئلة CNS (21 سؤالاً):\n• أدوية الباركنسون، الصرع، ألم العصب الخامس، الحالة الصرعية.\n• المورفين والسمية الأفيونية، الباراسيتامول والأسبرين ومثبطات COX-2، البنزوديازيبينات ومضادات الاكتئاب.",
+      text_en:"Covers CNS Pharmacology questions (21 questions):\n• Parkinsonism, epilepsy, trigeminal neuralgia, opioids/morphine, paracetamol/aspirin/COX-2 inhibitors, benzodiazepines, and antidepressants."
+    },
+    "ANS":{
+      text_ar:"يشمل أسئلة ANS (16 سؤالاً):\n• المستقبلات الأدرينرجية، الإبينفرين، الريتودرين، الفينيليفرين، الأمفيتامين، ميثيل دوبا، الدوبوتامين، التامسولوسين، الميتوبرولول، والأتروبين ومشتقاته.",
+      text_en:"Covers ANS questions (16 questions):\n• Adrenergic receptors and drugs (epinephrine, ritodrine, phenylephrine, amphetamine, methyldopa, dobutamine, tamsulosin, metoprolol) and antimuscarinics."
+    }
+  };
+  const d=data[name];title.textContent=name;
+  if(!d){textDiv.textContent=currentExplainLang==='ar'?'لا يوجد شرح':'No explanation.';box.classList.add('show');updateExplainTextClass();return;}
+  textDiv.innerHTML=(currentExplainLang==='ar'?d.text_ar:d.text_en).replace(/\n/g,'<br>');updateExplainTextClass();box.classList.add('show');
+}
+function updateExplainTextClass(){const t=document.getElementById('explain-text');t.classList.remove('ar','en');t.classList.add(currentExplainLang);}
+function closeExplanation(){document.getElementById('section-explanation').classList.remove('show');}
+function setExplainLang(l){currentExplainLang=l;document.querySelectorAll('.explain-controls .lang-btn').forEach(b=>{b.classList.toggle('active',b.dataset.lang===l)});if(currentExplainName)showExplanation(currentExplainName);}
+
+function updateHomeStats(){
+  const p=loadProgress(),keys=Object.keys(p.attempted||{});let c=0,w=0;
+  keys.forEach(k=>{if(p.attempted[k]==='correct')c++;else w++});
+  const total=keys.length,pct=total?Math.round((c/total)*100):0;
+  document.getElementById('statAttempted').textContent=total;
+  document.getElementById('statCorrect').textContent=c;
+  document.getElementById('statWrong').textContent=w;
+  document.getElementById('progressPercent').innerHTML=pct+'<small>%</small>';
+  document.getElementById('progressCircle').style.strokeDashoffset=176-(pct/100)*176;
+  updateWeakSectionSuggestion(p);
+}
+
+function updateWeakSectionSuggestion(p){
+  const att=p.attempted||{};let bestIdx=-1,bestRate=0,bestName='';
+  QUESTION_BANK.forEach((sec,idx)=>{
+    let a=0,w=0;sec.questions.forEach(q=>{const k=qid(sec.name,q.num);if(att[k]!==undefined){a++;if(att[k]==='wrong')w++}});
+    if(a>=2){const rate=w/a;if(rate>bestRate){bestRate=rate;bestIdx=idx;bestName=sec.name}}
+  });
+  const link=document.getElementById('weakLink');
+  if(bestIdx>=0&&bestRate>0){
+    link.style.display='flex';document.getElementById('weakSectionName').textContent=bestName;
+    document.getElementById('weakSectionRate').textContent=Math.round(bestRate*100)+'%';link.dataset.sectionIdx=bestIdx;
+  }else link.style.display='none';
+}
+
+function buildSectionList(){
+  const wrap=document.getElementById('section-list');if(!wrap)return;wrap.innerHTML='';
+  QUESTION_BANK.forEach((sec,idx)=>{
+    const div=document.createElement('div');div.className='section-item active';div.dataset.idx=idx;
+    const nameSpan=document.createElement('span');nameSpan.className='sec-title';nameSpan.textContent=sec.nameEn;
+    const infoBtn=document.createElement('button');infoBtn.className='info-btn';infoBtn.type='button';infoBtn.innerHTML='<i class="fas fa-info-circle"></i>';infoBtn.title="شرح المحاضرة";
+    infoBtn.onclick=(e)=>{e.stopPropagation();showExplanation(sec.originalName)};
+    const cntSpan=document.createElement('span');cntSpan.className='cnt';cntSpan.textContent=sec.questions.length;
+    div.appendChild(nameSpan);div.appendChild(infoBtn);div.appendChild(cntSpan);
+    div.onclick=()=>{div.classList.toggle('active');updateToggleAllButton();};
+    wrap.appendChild(div);
+  });
+  updateToggleAllButton();
+}
+
+function toggleAllSections(){
+  const items=document.querySelectorAll('#section-list .section-item');
+  const allActive=Array.from(items).every(el=>el.classList.contains('active'));
+  items.forEach(el=>el.classList.toggle('active',!allActive));updateToggleAllButton();
+}
+function updateToggleAllButton(){
+  const items=document.querySelectorAll('#section-list .section-item');
+  const activeCount=document.querySelectorAll('#section-list .section-item.active').length;
+  const btn=document.getElementById('selectAllBtn');
+  if(btn)btn.textContent=(activeCount===items.length&&items.length>0)?'إلغاء الكل':'تحديد الكل';
+}
+
+function toggleOptions(t){
+  document.querySelectorAll('.sub-options').forEach(e=>e.classList.remove('show'));
+  const target=document.getElementById(t);if(target)target.classList.add('show');
+  document.querySelectorAll('.action-icon').forEach(e=>e.classList.remove('active'));
+  const activeIcon=document.querySelector(`.action-icon[data-target="${t}"]`);if(activeIcon)activeIcon.classList.add('active');
+}
+function closeAllOptions(){
+  document.querySelectorAll('.sub-options').forEach(e=>e.classList.remove('show'));
+  document.querySelectorAll('.action-icon').forEach(e=>e.classList.remove('active'));
+  const def=document.querySelector('.action-icon[data-target="modeOptions"]');if(def)def.classList.add('active');
+}
+function selectMode(m){state.mode=m;document.querySelectorAll('#modeOptions .action-btn').forEach(e=>{e.classList.toggle('active',e.dataset.mode===m)});closeAllOptions();}
+function selectOrder(o){state.order=o;document.querySelectorAll('#orderOptions .action-btn').forEach(e=>{e.classList.toggle('active',e.dataset.order===o)});closeAllOptions();}
+function selectTranslate(t){state.showTranslation=(t==='yes');document.querySelectorAll('#langOptions .action-btn').forEach(e=>{e.classList.toggle('active',e.dataset.translate===t)});closeAllOptions();}
+function selectTimer(s){state.timerSeconds=s;document.querySelectorAll('#timerOptions .action-btn').forEach(e=>{e.classList.toggle('active',parseInt(e.dataset.timer)===s)});closeAllOptions();}
+function toggleQuizTranslation(){
+  state.showTranslation=!state.showTranslation;
+  document.querySelectorAll('#langOptions .action-btn').forEach(e=>{e.classList.toggle('active',(e.dataset.translate==='yes')===state.showTranslation)});
+  renderQuestion();
+}
+
+function enterApp(){
+  try{
+    document.getElementById('main-screen').style.display='block';
+    buildSectionList();updateHomeStats();
+    setTheme(safeGetLS('informatics_theme')||'dark');
+    if(window.speechSynthesis){
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged=()=>{window.speechSynthesis.getVoices();maleEnglishVoice=null;};
+    }
+  }catch(err){
+    const wrap=document.getElementById('section-list');
+    if(wrap)wrap.innerHTML='<div style="color:#ef5350;padding:10px;">خطأ: '+err.message+'</div>';
+  }
+}
+function goHome(){stopTimer();document.getElementById('screen-quiz').classList.remove('active');document.getElementById('screen-results').classList.remove('active');document.getElementById('main-screen').style.display='block';updateHomeStats();}
+function quitQuiz(){if(confirm('متأكد تخرج؟')){stopTimer();goHome();}}
+function resetProgress(){if(confirm('متأكد تصفير التقدم؟')){safeRemoveLS(LS_KEY);updateHomeStats();}}
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;}
+
+function startQuiz(){
+  const activeEls=document.querySelectorAll('#section-list .section-item.active');
+  if(activeEls.length===0){alert('اختار محاضرة واحدة على الأقل!');return;}
+  const idxs=Array.from(activeEls).map(el=>parseInt(el.dataset.idx));
+  let qs=[];
+  idxs.forEach(idx=>{const sec=QUESTION_BANK[idx];sec.questions.forEach(q=>{qs.push(Object.assign({},q,{sectionName:sec.name,options:q.options.map(o=>Object.assign({},o))}));});});
+  if(qs.length===0){alert('هذه المحاضرة لا تحتوي على أسئلة!');return;}
+  if(state.order==='random')qs=shuffleArray(qs);
+  state.quizQuestions=qs;state.currentIndex=0;state.correctCount=0;state.wrongCount=0;state.sessionMistakes=[];
+  state.questionStates=qs.map(()=>({selectedOption:null,answered:false,isCorrect:false,chosenIdxs:[]}));
+  document.getElementById('main-screen').style.display='none';
+  document.getElementById('screen-quiz').classList.add('active');
+  document.getElementById('screen-results').classList.remove('active');
+  const gridContainer=document.getElementById('questions-grid-container');if(gridContainer)gridContainer.classList.remove('show');
+  renderQuestion();
+}
+
+function reviewMistakes(){
+  const p=loadProgress(),mistakeKeys=Object.keys(p.mistakes||{});
+  if(mistakeKeys.length===0){alert('مفيش أخطاء للمراجعة 🎉');return;}
+  let qs=[];
+  QUESTION_BANK.forEach(sec=>{sec.questions.forEach(q=>{if(mistakeKeys.includes(qid(sec.name,q.num)))qs.push(Object.assign({},q,{sectionName:sec.name,options:q.options.map(o=>Object.assign({},o))}));});});
+  if(qs.length===0){alert('مفيش أخطاء للمراجعة 🎉');return;}
+  state.quizQuestions=qs;state.currentIndex=0;state.correctCount=0;state.wrongCount=0;state.sessionMistakes=[];state.mode='practice';
+  state.questionStates=qs.map(()=>({selectedOption:null,answered:false,isCorrect:false,chosenIdxs:[]}));
+  document.getElementById('main-screen').style.display='none';
+  document.getElementById('screen-quiz').classList.add('active');
+  document.getElementById('screen-results').classList.remove('active');
+  const gridContainer=document.getElementById('questions-grid-container');if(gridContainer)gridContainer.classList.remove('show');
+  renderQuestion();
+}
+
+function startWeakSectionQuiz(){
+  const link=document.getElementById('weakLink'),idx=link.dataset.sectionIdx;if(idx===undefined)return;
+  document.querySelectorAll('#section-list .section-item').forEach(el=>{el.classList.toggle('active',el.dataset.idx==idx)});
+  startQuiz();
+}
+
+function toggleQuestionsGrid(){
+  const gridContainer=document.getElementById('questions-grid-container');if(!gridContainer)return;
+  gridContainer.classList.toggle('show');
+  if(gridContainer.classList.contains('show'))renderGridButtons();
+}
+function renderGridButtons(){
+  const gridDiv=document.getElementById('q-grid-buttons');if(!gridDiv)return;gridDiv.innerHTML='';
+  state.quizQuestions.forEach((_,i)=>{
+    const btn=document.createElement('button');btn.className='grid-btn';btn.textContent=i+1;
+    const st=state.questionStates[i];
+    if(i===state.currentIndex)btn.classList.add('current');
+    if(st.answered)btn.classList.add(st.isCorrect?'answered-correct':'answered-wrong');
+    btn.onclick=()=>goToSpecificQuestion(i);
+    gridDiv.appendChild(btn);
+  });
+}
+function goToSpecificQuestion(targetIndex){if(targetIndex>=0&&targetIndex<state.quizQuestions.length){state.currentIndex=targetIndex;renderQuestion();}}
+
+function renderQuestion(){
+  const idx=state.currentIndex,q=state.quizQuestions[idx],st=state.questionStates[idx];
+  state.answered=st.answered;state.selectedOptionIdx=st.selectedOption;
+  const total=state.quizQuestions.length;
+  document.getElementById('quiz-position').innerHTML=`<i class="fas fa-question-circle"></i> ${idx+1} / ${total}`;
+  document.getElementById('quiz-score').innerHTML=`<i class="fas fa-check-circle" style="color:var(--success);"></i> ${state.correctCount} <i class="fas fa-times-circle" style="color:var(--danger);margin-right:4px;"></i> ${state.wrongCount}`;
+  document.getElementById('progress-bar').style.width=(idx/total*100)+'%';
+  const qIsTF=isTFQuestion(q);
+  let tagText=`<i class="fas fa-tag"></i> ${q.sectionName}`;
+  if(qIsTF)tagText+=` <span class="tf-badge">صواب / خطأ</span>`;
+  document.getElementById('q-section-tag').innerHTML=tagText;
+  const transBtn=document.getElementById('btn-toggle-trans');
+  if(transBtn)transBtn.innerHTML=state.showTranslation?'<i class="fas fa-language"></i> ترجمة: مفعّلة':'<i class="fas fa-language"></i> EN فقط';
+  const gridToggleBtn=document.getElementById('btn-toggle-grid'),gridContainer=document.getElementById('questions-grid-container');
+  if(state.mode==='practice'){if(gridToggleBtn)gridToggleBtn.style.display='inline-flex';if(gridContainer&&gridContainer.classList.contains('show'))renderGridButtons();}
+  else{if(gridToggleBtn)gridToggleBtn.style.display='none';if(gridContainer)gridContainer.classList.remove('show');}
+
+  wrapEnglishText(`${q.num}. ${q.en}`,document.getElementById('q-en'));
+  const qAr=document.getElementById('q-ar');
+  if(state.showTranslation){qAr.textContent=q.ar||'جارٍ الترجمة...';qAr.style.display='block';}
+  else{qAr.textContent='';qAr.style.display='none';}
+
+  const opts=document.getElementById('options');opts.innerHTML='';
+  q.options.forEach((opt,i)=>{
+    const div=document.createElement('div');div.className='option';div.dataset.idx=i;div.dataset.correct=opt.correct?'true':'false';
+    const enDiv=document.createElement('div');enDiv.className='opt-en';wrapEnglishText(opt.en,enDiv);
+    const arDiv=document.createElement('div');arDiv.className='opt-ar';arDiv.textContent=opt.ar||'';arDiv.style.display=state.showTranslation&&opt.ar?'block':'none';
+    const mark=document.createElement('span');mark.className='mark';
+    div.appendChild(enDiv);div.appendChild(arDiv);div.appendChild(mark);
+    div.onclick=()=>onOptionClick(i);
+    opts.appendChild(div);
+  });
+
+  if(state.showTranslation){
+    if(!q._transDone){
+      ensureQuestionTranslated(q).then(()=>{
+        if(state.currentIndex!==idx||!state.showTranslation)return;
+        qAr.textContent=q.ar||'';qAr.style.display=q.ar?'block':'none';
+        const optEls=opts.querySelectorAll('.option');
+        q.options.forEach((opt,i)=>{
+          if(optEls[i]){const arEl=optEls[i].querySelector('.opt-ar');if(arEl){arEl.textContent=opt.ar||'';arEl.style.display=opt.ar?'block':'none';}}
+        });
+      });
+    }
+    prefetchNextQuestions(idx);
+  }
+
+  if(st.answered){
+    const chosenIdxs=st.chosenIdxs;
+    document.querySelectorAll('.option').forEach(el=>{
+      const idxOpt=parseInt(el.dataset.idx);el.classList.add('disabled');
+      if(el.dataset.correct==='true'){el.classList.add('correct');el.querySelector('.mark').textContent='✅';}
+      else if(chosenIdxs.includes(idxOpt)){el.classList.add('wrong');el.querySelector('.mark').textContent='❌';}
+      if(st.selectedOption===idxOpt)el.classList.add('selected');
+    });
+    const fb=document.getElementById('feedback');fb.classList.remove('hidden');fb.className='feedback-box '+(st.isCorrect?'correct':'wrong');
+    let correctLabels=qIsTF?((q.options.find(o=>o.correct)||{}).en==='True'?'True (صواب)':'False (خطأ)'):q.options.map(o=>o.correct?o.en:null).filter(Boolean).join('، ');
+    fb.innerHTML=`<div class="fb-title">${st.isCorrect?'✅ صحيحة!':'❌ غلط'}</div>${!st.isCorrect?`<div><b>الصح:</b> ${correctLabels}</div>`:''}<div class="fb-explain">💡 ${q.explain_ar||''}</div>`;
+  }else{
+    document.getElementById('feedback').classList.add('hidden');document.getElementById('feedback').innerHTML='';
+  }
+
+  const nextBtn=document.getElementById('btn-next'),prevBtn=document.getElementById('btn-prev');
+  prevBtn.disabled=(idx===0);const isLast=idx===total-1;
+  if(state.mode==='test'){
+    nextBtn.disabled=(state.selectedOptionIdx===null);
+    nextBtn.innerHTML=`<i class="fas fa-arrow-left"></i> ${isLast?'إنهاء ✅':'التالي ⬅️'}`;
+    nextBtn.onclick=()=>{
+      if(state.selectedOptionIdx===null)return;
+      if(!state.answered){
+        const q2=state.quizQuestions[state.currentIndex];
+        const isCorrect=isTFQuestion(q2)?((document.querySelector(`.option[data-idx="${state.selectedOptionIdx}"]`)||{}).dataset?.correct==='true'):q2.options[state.selectedOptionIdx].correct;
+        finalizeAnswer(isCorrect,[state.selectedOptionIdx]);
+      }
+      if(state.currentIndex<state.quizQuestions.length-1){state.currentIndex++;renderQuestion();}else{showResults();}
+    };
+  }else{
+    nextBtn.disabled=false;
+    nextBtn.innerHTML=isLast?`<i class="fas fa-flag-checkered"></i> إنهاء`:`<i class="fas fa-arrow-left"></i> التالي`;
+    nextBtn.onclick=()=>{
+      if(!state.answered){alert('يجب اختيار إجابة أولاً!');return;}
+      if(state.currentIndex<state.quizQuestions.length-1){state.currentIndex++;renderQuestion();}else{showResults();}
+    };
+  }
+  if(!st.answered)startTimer();else stopTimer();
+}
+
+function onOptionClick(i){
+  if(state.answered)return;state.selectedOptionIdx=i;
+  document.querySelectorAll('.option').forEach(el=>el.classList.remove('selected'));
+  document.querySelector(`.option[data-idx="${i}"]`).classList.add('selected');
+  if(state.mode==='test'){document.getElementById('btn-next').disabled=false;}else{submitSingleAnswer(i);}
+}
+function submitSingleAnswer(i){
+  const q=state.quizQuestions[state.currentIndex];
+  const isCorrect=isTFQuestion(q)?(document.querySelector(`.option[data-idx="${i}"]`).dataset.correct==='true'):!!q.options[i].correct;
+  finalizeAnswer(isCorrect,[i]);
+}
+function finalizeAnswer(isCorrect,chosenIdxs){
+  stopTimer();state.answered=true;
+  const idx=state.currentIndex,st=state.questionStates[idx],q=state.quizQuestions[idx];
+  st.selectedOption=state.selectedOptionIdx;st.answered=true;st.isCorrect=isCorrect;st.chosenIdxs=chosenIdxs;
+  if(isCorrect)state.correctCount++;else state.wrongCount++;
+  const p=loadProgress(),key=qid(q.sectionName,q.num);
+  p.attempted=p.attempted||{};p.mistakes=p.mistakes||{};p.attempted[key]=isCorrect?'correct':'wrong';
+  if(isCorrect)delete p.mistakes[key];else p.mistakes[key]=true;
+  saveProgress(p);
+  if(!isCorrect)state.sessionMistakes.push({q,chosenIdxs});
+  renderQuestion();
+}
+function previousQuestion(){if(state.currentIndex>0){state.currentIndex--;renderQuestion();}}
+
+function showResults(){
+  stopTimer();document.getElementById('screen-quiz').classList.remove('active');
+  document.getElementById('screen-results').classList.add('active');document.getElementById('mistakes-list-wrap').classList.add('hidden');
+  const total=state.quizQuestions.length,pct=total?Math.round((state.correctCount/total)*100):0;
+  document.getElementById('result-pct').textContent=pct+'%';document.getElementById('score-circle').style.setProperty('--pct',pct);
+  document.getElementById('res-total').textContent=total;document.getElementById('res-correct').textContent=state.correctCount;document.getElementById('res-wrong').textContent=state.wrongCount;
+  document.getElementById('btn-show-mistakes').classList.toggle('hidden',state.sessionMistakes.length===0);
+}
+
+function showMistakesList(){
+  const wrap=document.getElementById('mistakes-list-wrap'),list=document.getElementById('mistakes-list');list.innerHTML='';
+  state.sessionMistakes.forEach(m=>{
+    const q=m.q;let yourAnswers='',correctAnswers='';
+    if(isTFQuestion(q)){
+      yourAnswers=m.chosenIdxs.length?m.chosenIdxs.map(i=>i===0?'True (صواب)':'False (خطأ)').join('، '):'لم تُجب (انتهى الوقت)';
+      correctAnswers=(q.options.find(o=>o.correct)||{}).en==='True'?'True (صواب)':'False (خطأ)';
+    }else{
+      yourAnswers=m.chosenIdxs.length?m.chosenIdxs.map(i=>q.options[i].en).join('، '):'لم تُجب (انتهى الوقت)';
+      correctAnswers=q.options.map(o=>o.correct?o.en:null).filter(Boolean).join('، ');
+    }
+    const div=document.createElement('div');div.className='mistake-item';
+    const toggleBtn=document.createElement('button');toggleBtn.className='mistake-toggle';toggleBtn.innerHTML='<i class="fas fa-eye"></i> عرض السؤال';
+    const detailDiv=document.createElement('div');detailDiv.className='mistake-detail';detailDiv.style.display='none';
+    const qHeader=document.createElement('div');qHeader.style.fontWeight='bold';qHeader.style.marginBottom='8px';qHeader.textContent=`${q.num}. ${q.en}`;detailDiv.appendChild(qHeader);
+    if(q.ar){const qArH=document.createElement('div');qArH.style.color='var(--muted)';qArH.style.marginBottom='8px';qArH.style.direction='rtl';qArH.style.textAlign='right';qArH.textContent=q.ar;detailDiv.appendChild(qArH);}
+    const optsDiv=document.createElement('div');
+    q.options.forEach((opt,i)=>{
+      const row=document.createElement('div');row.className='opt-row';
+      const label=document.createElement('span');label.className='opt-label';label.textContent=opt.en+(opt.ar?' — '+opt.ar:'');
+      const status=document.createElement('span');status.className='opt-status';
+      if(opt.correct){status.textContent='✅';status.style.color='var(--success)';}
+      else if(m.chosenIdxs.includes(i)){status.textContent='❌';status.style.color='var(--danger)';}
+      else{status.textContent='—';status.style.color='var(--muted)';}
+      row.appendChild(label);row.appendChild(status);optsDiv.appendChild(row);
+    });
+    detailDiv.appendChild(optsDiv);
+    const explainDiv=document.createElement('div');explainDiv.style.marginTop='8px';explainDiv.style.fontStyle='italic';explainDiv.style.color='var(--muted)';explainDiv.style.direction='rtl';explainDiv.style.textAlign='right';explainDiv.textContent=`💡 ${q.explain_ar||''}`;detailDiv.appendChild(explainDiv);
+    toggleBtn.onclick=()=>{const vis=detailDiv.style.display!=='none';detailDiv.style.display=vis?'none':'block';toggleBtn.innerHTML=vis?'<i class="fas fa-eye"></i> عرض السؤال':'<i class="fas fa-eye-slash"></i> إخفاء السؤال';};
+    div.innerHTML=`<div class="m-q">${q.num}. ${q.en}</div><div class="m-you">إجابتك: ${yourAnswers}</div><div class="m-correct">الصح: ${correctAnswers}</div>`;
+    div.appendChild(toggleBtn);div.appendChild(detailDiv);list.appendChild(div);
+  });
+  wrap.classList.remove('hidden');wrap.scrollIntoView({behavior:'smooth'});
+}
+
+function stopTimer(){if(state.timerInterval){clearInterval(state.timerInterval);state.timerInterval=null;}const b=document.getElementById('timer-badge');b.classList.add('hidden');b.classList.remove('warn','danger');}
+function startTimer(){stopTimer();if(!state.timerSeconds||state.timerSeconds<=0)return;const badge=document.getElementById('timer-badge');state.timeLeft=state.timerSeconds;badge.classList.remove('hidden','warn','danger');badge.innerHTML=`<i class="fas fa-hourglass-half"></i> ${state.timeLeft}`;state.timerInterval=setInterval(()=>{state.timeLeft--;if(state.timeLeft<=0){badge.innerHTML=`<i class="fas fa-hourglass-end"></i> 0`;stopTimer();onTimeUp();return;}badge.innerHTML=`<i class="fas fa-hourglass-half"></i> ${state.timeLeft}`;badge.classList.toggle('warn',state.timeLeft<=3&&state.timeLeft>1);badge.classList.toggle('danger',state.timeLeft<=1);},1000);}
+function onTimeUp(){if(state.answered)return;finalizeAnswer(false,state.selectedOptionIdx!==null?[state.selectedOptionIdx]:[]);}
+
+function getMaleEnglishVoice(){if(maleEnglishVoice)return maleEnglishVoice;const voices=window.speechSynthesis.getVoices();let v=voices.find(v=>v.lang==='en-US'&&v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang==='en-GB'&&v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang.startsWith('en')&&v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang.startsWith('en'));maleEnglishVoice=v;return v;}
+function speakWord(word){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang='en-US';u.rate=.7;u.pitch=1;u.volume=1;const v=getMaleEnglishVoice();if(v)u.voice=v;window.speechSynthesis.speak(u);}
+
+function wrapEnglishText(text,container){
+  if(!container)return;container.innerHTML='';if(!text)return;
+  const tempDiv=document.createElement('div');tempDiv.innerHTML=text;
+  function processNodes(node,target){
+    node.childNodes.forEach(child=>{
+      if(child.nodeType===Node.TEXT_NODE){
+        const words=child.textContent.split(' ');
+        words.forEach((word,idx)=>{
+          if(word.trim()===''){target.appendChild(document.createTextNode(' '));return;}
+          const span=document.createElement('span');span.className='word-en';span.textContent=word;
+          let pressTimer=null;
+          const startPress=()=>{pressTimer=setTimeout(()=>{speakWord(word.replace(/[^a-zA-Z]/g,''));span.classList.add('speaking');setTimeout(()=>span.classList.remove('speaking'),600);const hint=document.getElementById('speech-hint');hint.textContent=`🔊 ${word}`;hint.classList.add('show');setTimeout(()=>hint.classList.remove('show'),900);},800);};
+          const endPress=()=>{if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}};
+          span.addEventListener('pointerdown',startPress);span.addEventListener('pointerup',endPress);span.addEventListener('pointerleave',endPress);
+          span.addEventListener('touchstart',startPress,{passive:true});span.addEventListener('touchend',endPress,{passive:true});
+          target.appendChild(span);
+          if(idx<words.length-1)target.appendChild(document.createTextNode(' '));
+        });
+      }else if(child.nodeType===Node.ELEMENT_NODE){
+        const clone=child.cloneNode(false);target.appendChild(clone);processNodes(child,clone);
+      }
+    });
+  }
+  processNodes(tempDiv,container);
+}
+
+document.addEventListener('click',function(e){const btn=e.target.closest('.big-btn');if(!btn)return;const rect=btn.getBoundingClientRect();const ripple=document.createElement('span');ripple.className='ripple';const size=Math.max(rect.width,rect.height);ripple.style.width=ripple.style.height=size+'px';ripple.style.left=(e.clientX-rect.left-size/2)+'px';ripple.style.top=(e.clientY-rect.top-size/2)+'px';btn.appendChild(ripple);setTimeout(()=>ripple.remove(),500);});
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',enterApp);}else{enterApp();}
+</script>
+</body>
+</html>
