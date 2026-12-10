@@ -1,0 +1,1927 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+<title>Pharmacology QBank</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg1:#16191f;--bg2:#16191f;--bg3:#16191f;
+  --bg-card:#1f242d;--bg-surface:#252b36;--border-card:#323946;
+  --primary:#6c92b8;--primary-dark:#54779c;--accent:#b89c5e;
+  --danger:#b86565;--success:#5c946b;--text:#d5dbe3;--muted:#9aa4b2;
+  --radius:16px;--shadow:0 4px 14px rgba(0,0,0,0.28);--glow:none;--max-width:600px;
+}
+body.light{
+  --bg1:#d8dde3;--bg2:#d8dde3;--bg3:#d8dde3;
+  --bg-card:#e5e8ec;--bg-surface:#eceef1;--border-card:#c2c9d2;
+  --primary:#456888;--primary-dark:#375470;--accent:#9a7b3e;
+  --danger:#9a4b4b;--success:#3f6e49;--text:#2c323b;--muted:#4e5764;
+  --shadow:0 2px 10px rgba(30,41,59,0.08);--glow:none;
+  background:#d8dde3!important;background-image:none!important;animation:none!important;
+}
+body{font-family:"Segoe UI","Cairo","Tahoma",sans-serif;background:var(--bg1);min-height:100vh;color:var(--text);display:flex;flex-direction:column;align-items:center;padding:12px 10px;transition:background .4s,color .3s}
+.app{width:100%;max-width:var(--max-width);position:relative;z-index:1}
+.top-header{text-align:center;padding:8px 0 4px}
+.top-header h1{font-size:1.8rem;font-weight:800;color:var(--text)}
+.top-header .sub{font-size:.9rem;color:var(--primary);font-weight:600}
+.top-header .creator{font-size:.7rem;color:var(--muted);margin-top:4px}
+.top-header .creator .name{color:var(--text);font-weight:700}
+.theme-toggle-wrap{display:flex;justify-content:flex-end;margin-bottom:6px}
+.theme-toggle{display:flex;background:var(--bg-card);border:1px solid var(--border-card);border-radius:30px;padding:3px;gap:2px}
+.theme-toggle button{background:transparent;border:none;padding:4px 14px;border-radius:30px;font-size:.8rem;color:var(--muted);cursor:pointer;transition:.3s}
+.theme-toggle button.active{background:var(--primary);color:#eceef1;font-weight:700}
+.card{background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 14px;margin-bottom:14px;transition:transform .2s,background .3s,border .3s;color:var(--text)}
+.card-title{margin:0 0 12px;font-size:1rem;border-inline-start:3px solid var(--primary);padding-inline-start:10px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card-title i{color:var(--accent);margin-left:6px}
+.card-title .select-all-btn{background:var(--bg-surface);border:1px solid var(--border-card);color:var(--text);border-radius:10px;padding:3px 10px;font-size:.7rem;cursor:pointer;transition:.2s;font-weight:600}
+.card-title .select-all-btn:hover{background:var(--primary);color:#eceef1;border-color:var(--primary)}
+.action-icons{display:flex;justify-content:space-around;gap:6px;flex-wrap:wrap}
+.action-icon{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:6px 14px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--muted);font-size:.7rem;font-weight:600;min-width:56px}
+.action-icon .icon{font-size:1.5rem}
+.action-icon .label{font-size:.55rem}
+.action-icon.active{border-color:var(--primary);background:var(--bg-surface);color:var(--text)}
+.sub-options{display:none;padding:8px 10px;margin-top:6px;background:var(--bg-surface);border-radius:12px;border:1px solid var(--border-card);flex-wrap:wrap;gap:6px;justify-content:center}
+.sub-options.show{display:flex}
+.sub-options .action-btn{border:1px solid var(--border-card);background:var(--bg-card);border-radius:12px;padding:5px 16px;font-size:.75rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.sub-options .action-btn.active{border-color:var(--primary);background:var(--primary);color:#eceef1}
+
+.section-list{display:flex;flex-direction:column;gap:10px;max-height:none;overflow:visible}
+.lecture-group{border:1px solid var(--border-card);border-radius:12px;background:var(--bg-surface);overflow:hidden}
+.lecture-header{display:flex;align-items:center;justify-content:space-between;padding:10px;gap:8px;cursor:pointer;background:var(--bg-surface);border-bottom:1px solid transparent}
+.lecture-group.expanded .lecture-header{border-bottom-color:var(--border-card)}
+.lec-check-wrap{display:inline-flex;align-items:center;justify-content:center;padding:3px;cursor:pointer;flex-shrink:0}
+.lec-check{width:19px;height:19px;border-radius:5px;border:1.5px solid var(--muted);display:inline-flex;align-items:center;justify-content:center;font-size:.68rem;color:#eceef1;background:var(--bg-card)}
+.lecture-header.active .lec-check{background:var(--primary);border-color:var(--primary)}
+.lecture-header.partial .lec-check{background:var(--accent);border-color:var(--accent)}
+.lec-title-wrap{flex:1;min-width:0;text-align:right}
+.lec-title{font-size:.88rem;font-weight:700;line-height:1.4;color:var(--text);display:block}
+.lec-sub-meta{font-size:.72rem;color:var(--muted);margin-top:2px;display:block}
+.lec-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.lec-expand-icon{color:var(--muted);font-size:.82rem;transition:transform .2s;margin-inline-start:2px}
+.lecture-group.expanded .lec-expand-icon{transform:rotate(180deg)}
+.lecture-parts{display:none;flex-direction:column;gap:6px;padding:8px;background:var(--bg-card)}
+.lecture-group.expanded .lecture-parts{display:flex}
+.section-item{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border-card);border-radius:10px;padding:8px 10px;cursor:pointer;transition:all .15s;font-size:.85rem;color:var(--text);gap:7px;background:var(--bg-surface)}
+.section-item.active{border-color:var(--primary);background:var(--bg-surface)}
+.part-check-btn{width:19px;height:19px;border-radius:5px;border:1.5px solid var(--muted);background:var(--bg-card);color:transparent;display:inline-flex;align-items:center;justify-content:center;font-size:.65rem;cursor:pointer;flex-shrink:0}
+.section-item.active .part-check-btn{background:var(--primary);border-color:var(--primary);color:#eceef1}
+.section-item .sec-title{flex:1;min-width:0;text-align:right;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.section-item .part-ar{direction:rtl;text-align:right;font-size:.84rem;font-weight:700;color:var(--text)}
+.section-item .part-en{direction:ltr;text-align:left;font-size:.74rem;color:var(--muted);font-weight:600}
+.part-btns{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.play-part-btn{background:var(--primary);border:none;color:#eceef1;cursor:pointer;font-size:.72rem;padding:4px 8px;border-radius:8px;display:inline-flex;align-items:center;gap:3px;font-weight:700}
+.section-item .cnt,.lecture-header .cnt{background:var(--bg-card);border:1px solid var(--border-card);color:var(--text);border-radius:20px;padding:2px 8px;font-size:.7rem;font-weight:700;min-width:32px;text-align:center}
+.lecture-header .info-btn,.section-item .info-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 4px}
+.lecture-header .info-btn:hover,.section-item .info-btn:hover{color:var(--primary)}
+
+#section-explanation{margin-top:12px;padding:16px;background:var(--bg-surface);border-radius:var(--radius);border:1px solid var(--border-card);display:none}
+#section-explanation.show{display:block}
+.explain-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.explain-controls{display:flex;gap:6px;align-items:center}
+.explain-controls .lang-btn{background:var(--bg-card);border:1px solid var(--border-card);color:var(--muted);padding:4px 10px;border-radius:20px;font-size:.7rem;cursor:pointer;font-weight:600}
+.explain-controls .lang-btn.active{border-color:var(--primary);background:var(--primary);color:#eceef1}
+.explain-controls .close-explain{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer}
+.explain-controls .close-explain:hover{color:var(--danger)}
+#explain-text{font-size:.9rem;line-height:2;color:var(--text);background:var(--bg-card);border:1px solid var(--border-card);padding:12px;border-radius:10px;min-height:60px;white-space:pre-wrap}
+#explain-text.en{direction:ltr;text-align:left}
+#explain-text.ar{direction:rtl;text-align:right}
+
+.big-btn{width:100%;padding:14px;border:none;border-radius:12px;background:var(--primary);color:#eceef1;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:var(--shadow);transition:all .15s;position:relative;overflow:hidden;margin-bottom:14px}
+.big-btn.secondary{background:var(--bg-surface);color:var(--text);border:1px solid var(--border-card)}
+.big-btn.warn{background:var(--accent);color:#eceef1}
+.big-btn.danger{background:var(--danger);color:#eceef1}
+.big-btn:disabled{opacity:.5;cursor:not-allowed}
+.stats-row{display:flex;justify-content:space-around;gap:8px;text-align:center;margin:6px 0}
+.stats-row .stat .num{font-size:1.4rem;font-weight:800;color:var(--text)}
+.stats-row .stat .lbl{font-size:.7rem;color:var(--muted)}
+.progress-stats{display:flex;align-items:center;gap:16px}
+.progress-ring{position:relative;width:70px;height:70px;flex-shrink:0}
+.progress-ring svg{transform:rotate(-90deg);width:70px;height:70px}
+.progress-ring .bg{fill:none;stroke:var(--border-card);stroke-width:6}
+.progress-ring .fg{fill:none;stroke:var(--primary);stroke-width:6;stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176;transition:stroke-dashoffset .6s}
+.progress-ring .center-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;color:var(--text)}
+.weak-link{margin-top:10px;font-size:.75rem;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:6px}
+.weak-link i{color:var(--accent)}
+.action-row-bottom{display:flex;gap:8px;margin-top:10px}
+.action-row-bottom .big-btn{flex:1;font-size:.75rem;padding:8px;margin-top:0;margin-bottom:0}
+
+#screen-quiz,#screen-results{display:none}
+#screen-quiz.active,#screen-results.active{display:block}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:var(--muted);margin-bottom:8px}
+#timer-badge{font-weight:600;font-size:.8rem;background:var(--bg-card);padding:2px 12px;border-radius:30px;border:1px solid var(--border-card);color:var(--text)}
+#timer-badge.warn{background:rgba(184,156,94,0.18);border-color:var(--accent);color:var(--accent)}
+#timer-badge.danger{background:rgba(184,101,101,0.2);border-color:var(--danger);color:var(--danger);animation:pulse .7s infinite alternate}
+@keyframes pulse{0%{opacity:1}100%{opacity:.5}}
+.progress-wrap{background:var(--border-card);border-radius:30px;height:4px;overflow:hidden;margin-bottom:12px}
+.progress-bar{height:100%;background:var(--primary);width:0%;transition:width .3s}
+
+.quiz-part-nav{display:flex;align-items:center;gap:6px;margin-bottom:10px;background:var(--bg-card);border:1px solid var(--border-card);padding:6px 8px;border-radius:12px}
+.part-nav-btn{background:var(--bg-surface);border:1px solid var(--border-card);color:var(--text);border-radius:8px;padding:6px 9px;font-size:.76rem;font-weight:700;cursor:pointer;flex-shrink:0}
+.part-nav-btn:disabled{opacity:.4;cursor:not-allowed}
+.part-select{flex:1;min-width:0;background:var(--bg-surface);color:var(--text);border:1px solid var(--border-card);border-radius:8px;padding:6px 8px;font-size:.8rem;font-weight:600;font-family:inherit}
+
+.grid-toggle-btn{background:var(--bg-surface);border:1px solid var(--border-card);color:var(--text);padding:3px 10px;border-radius:20px;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:600;transition:.2s}
+.grid-toggle-btn:hover{border-color:var(--primary)}
+#questions-grid-container{margin-bottom:12px;padding:12px;background:var(--bg-card);border-radius:12px;border:1px solid var(--border-card);display:none}
+#questions-grid-container.show{display:block}
+.grid-title{font-size:.75rem;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.q-grid-scroll{max-height:240px;overflow-y:auto;padding-inline-end:4px}
+.q-grid-group-title{font-size:.75rem;font-weight:700;color:var(--text);margin:8px 0 5px;padding-bottom:3px;border-bottom:1px solid var(--border-card);direction:ltr;text-align:left}
+.q-grid-group-title:first-child{margin-top:0}
+.q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;direction:ltr}
+.grid-btn{width:100%;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:.8rem;font-weight:700;border:1px solid var(--border-card);background:var(--bg-surface);color:var(--text);cursor:pointer;transition:all .15s}
+.grid-btn:hover{border-color:var(--primary);color:var(--primary)}
+.grid-btn.current{border:2px solid var(--primary)!important;font-weight:900}
+.grid-btn.answered-correct{background:var(--success)!important;border-color:var(--success)!important;color:#eceef1!important}
+.grid-btn.answered-wrong{background:var(--danger)!important;border-color:var(--danger)!important;color:#eceef1!important}
+
+.q-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.q-tag{display:inline-block;background:var(--bg-surface);color:var(--text);font-size:.68rem;font-weight:700;padding:3px 12px;border-radius:30px;border:1px solid var(--border-card)}
+.q-en{font-size:1.04rem;font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.65;direction:ltr;text-align:left;word-wrap:break-word}
+.q-ar{font-size:.95rem;color:var(--text);background:var(--bg-surface);border-inline-start:3px solid var(--primary);padding:9px 11px;border-radius:8px;margin-bottom:14px;line-height:1.75;direction:rtl;text-align:right;word-wrap:break-word;font-weight:600}
+
+.options{display:flex;flex-direction:column;gap:8px}
+.option{display:flex;flex-direction:column;align-items:stretch;gap:4px;border:1px solid var(--border-card);border-radius:12px;padding:10px 14px;cursor:pointer;transition:all .15s;background:var(--bg-surface);direction:ltr}
+.option .opt-en{font-weight:700;color:var(--text);font-size:.94rem;direction:ltr;text-align:left}
+.option .opt-ar{color:var(--muted);font-size:.86rem;direction:rtl;text-align:right;font-weight:600}
+.option .mark{display:none}
+.option.selected{border:2px solid var(--primary);background:var(--bg-surface)}
+.option.correct{border:2px solid var(--success);background:rgba(63,110,73,0.14)}
+.option.wrong{border:2px solid var(--danger);background:rgba(154,75,75,0.14)}
+.option.disabled{cursor:default;opacity:.88}
+
+.feedback-box{margin-top:12px;padding:12px;border-radius:12px;font-size:.85rem;line-height:1.6;background:var(--bg-surface);color:var(--text);border:1px solid var(--border-card)}
+.feedback-box.correct{border-inline-start:4px solid var(--success)}
+.feedback-box.wrong{border-inline-start:4px solid var(--danger)}
+.feedback-box .fb-title{font-weight:700;margin-bottom:4px}
+.nav-row{display:flex;gap:8px;margin-top:12px}
+.nav-row .big-btn{flex:1;margin-top:0;margin-bottom:0;font-size:.85rem;padding:10px}
+
+.score-circle{width:120px;height:120px;border-radius:50%;margin:8px auto 14px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:conic-gradient(var(--primary) calc(var(--pct)*1%),var(--border-card) 0);position:relative}
+.score-circle::before{content:"";position:absolute;width:90px;height:90px;background:var(--bg-card);border-radius:50%}
+.score-circle .pct{position:relative;font-size:1.8rem;font-weight:900;color:var(--text)}
+.score-circle .lbl{position:relative;font-size:.7rem;color:var(--muted)}
+.mistake-item{border:1px solid var(--border-card);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--bg-surface)}
+.mistake-item .m-q{font-weight:700;margin-bottom:2px;direction:ltr;text-align:left}
+.mistake-item .m-you{color:var(--danger);font-size:.8rem}
+.mistake-item .m-correct{color:var(--success);font-size:.8rem}
+.mistake-toggle{background:none;border:1px solid var(--border-card);border-radius:8px;padding:4px 12px;cursor:pointer;color:var(--text);font-size:.75rem;margin-top:6px}
+.mistake-detail{margin-top:10px;border:1px solid var(--border-card);border-radius:10px;padding:12px;background:var(--bg-card);direction:ltr;text-align:left}
+.mistake-detail .opt-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border-card)}
+.mistake-detail .opt-row:last-child{border-bottom:none}
+.mistake-detail .opt-label{flex:1}
+.mistake-detail .opt-status{font-size:1rem;margin-left:8px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.7rem;margin-top:20px;margin-bottom:8px;opacity:.75}
+footer .name{color:var(--primary);font-weight:700}
+
+.word-en{display:inline-block;cursor:default;transition:background .15s,transform .1s;padding:1px 2px;border-radius:4px;direction:ltr}
+.word-en:active{background:rgba(108,146,184,0.2);transform:scale(.97)}
+.word-en.speaking{background:rgba(184,156,94,0.25)}
+.speech-hint{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--bg-card);color:var(--text);padding:6px 18px;border-radius:30px;font-size:.8rem;pointer-events:none;opacity:0;transition:opacity .3s;z-index:999;border:1px solid var(--border-card)}
+.speech-hint.show{opacity:1}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,0.22);transform:scale(0);animation:rippleAnim .5s linear;pointer-events:none}
+@keyframes rippleAnim{to{transform:scale(3);opacity:0}}
+.tf-badge{display:inline-block;font-size:.6rem;font-weight:700;padding:1px 8px;border-radius:12px;margin-right:6px;background:rgba(108,146,184,0.18);color:var(--primary)}
+
+.pdf-all-btn{background:var(--bg-surface);border:1px solid var(--border-card);color:var(--danger);border-radius:10px;padding:3px 10px;font-size:.72rem;cursor:pointer;transition:.15s;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.pdf-all-btn:hover{background:var(--danger);color:#eceef1;border-color:var(--danger)}
+.pdf-btn{background:var(--bg-card);border:1px solid var(--border-card);color:var(--danger);cursor:pointer;font-size:.72rem;padding:4px 7px;border-radius:8px;display:inline-flex;align-items:center;gap:3px;font-weight:700;transition:.15s;flex-shrink:0}
+.pdf-btn:hover{background:var(--danger);color:#eceef1;border-color:var(--danger)}
+.pdf-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.62);display:none;align-items:center;justify-content:center;z-index:1000;padding:16px}
+.pdf-modal-backdrop.show{display:flex}
+.pdf-modal{width:100%;max-width:440px;background:var(--bg-card);border:1px solid var(--border-card);border-radius:16px;padding:18px 16px;color:var(--text);box-shadow:var(--shadow)}
+.pdf-modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border-card)}
+.pdf-modal-title{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px;color:var(--text)}
+.pdf-modal-title i{color:var(--danger)}
+.pdf-modal-close{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;padding:4px}
+.pdf-modal-sub{font-size:.82rem;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.pdf-opt-group{margin-bottom:12px}
+.pdf-opt-label{font-size:.78rem;font-weight:700;margin-bottom:6px;display:block;color:var(--text)}
+.pdf-radio-list{display:flex;flex-direction:column;gap:6px}
+.pdf-radio-item,.pdf-check-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border-card);border-radius:10px;cursor:pointer;font-size:.82rem;background:var(--bg-surface);color:var(--text)}
+.pdf-radio-item input,.pdf-check-row input{accent-color:var(--primary);cursor:pointer;width:16px;height:16px}
+.pdf-progress-wrap{display:none;margin:10px 0 12px;padding:10px;border-radius:10px;background:var(--bg-surface);border:1px solid var(--border-card)}
+.pdf-progress-wrap.show{display:block}
+.pdf-progress-text{font-size:.78rem;margin-bottom:6px;font-weight:700;color:var(--primary);text-align:center}
+.pdf-progress-track{height:6px;border-radius:10px;background:var(--border-card);overflow:hidden}
+.pdf-progress-fill{height:100%;width:0%;background:var(--primary);transition:width .2s}
+.pdf-actions{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.pdf-actions .big-btn{margin-bottom:0;padding:11px;font-size:.9rem}
+
+#print-area{display:none;background:#fff;color:#1e293b;direction:rtl;font-family:"Tahoma","Segoe UI","Cairo",sans-serif}
+.pdf-page-box{width:1400px!important;background:#fff;color:#1e293b;padding:16px 22px!important;font-family:"Tahoma","Segoe UI","Cairo",sans-serif;direction:rtl}
+.pdf-doc-header{border:1.5px solid #375470;border-radius:8px;padding:8px 12px;margin-bottom:8px;background:#f1f5f9;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.pdf-doc-header h2{font-size:20px!important;color:#1e293b;margin:0}
+.pdf-doc-header .pdf-meta{font-size:14px!important;color:#475569}
+.pdf-q-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;align-items:start;direction:ltr!important}
+.pdf-part-banner{grid-column:1 / -1;background:#e2e8f0;border-inline-start:4px solid #375470;border-radius:6px;padding:6px 10px;margin:2px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;break-inside:avoid;page-break-inside:avoid}
+.pdf-part-banner .pb-en{direction:ltr;text-align:left;font-size:20px!important;font-weight:800;color:#1e293b}
+.pdf-part-banner .pb-ar{direction:rtl;text-align:right;font-size:16px!important;color:#475569;font-weight:700}
+.pdf-q-card{border:1px solid #cbd5e1;border-radius:8px!important;padding:8px 10px!important;background:#fff;break-inside:avoid;page-break-inside:avoid}
+.pdf-q-en{direction:ltr;text-align:left;unicode-bidi:isolate;font-size:20px!important;font-weight:700;color:#0f172a;line-height:1.32!important;margin-bottom:3px}
+.pdf-q-tag-inline{display:inline-block;font-size:12px!important;font-weight:700;padding:1px 6px;border-radius:5px;background:#e2e8f0;color:#1e293b;margin-inline-start:6px;vertical-align:middle}
+.pdf-q-ar{direction:rtl;text-align:right;unicode-bidi:isolate;font-size:16px!important;color:#334155;line-height:1.38!important;margin-bottom:5px}
+.pdf-opts{display:flex;flex-direction:column;gap:3px}
+.pdf-opts.pdf-opts-tf{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pdf-opt{display:flex;flex-direction:row;direction:ltr;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 8px!important;border:1px solid #e2e8f0;border-radius:5px;background:#f8fafc}
+.pdf-opt.correct{background:#ecfdf5;border-color:#10b981;color:#065f46;font-weight:700}
+.pdf-opt-en{direction:ltr;text-align:left;unicode-bidi:isolate;flex:1;font-size:20px!important;line-height:1.32!important}
+.pdf-opt-ar{direction:rtl;text-align:right;unicode-bidi:isolate;flex:1;color:#475569;font-size:16px!important;line-height:1.38!important}
+.pdf-opt.correct .pdf-opt-ar{color:#065f46}
+.pdf-explain{margin-top:5px!important;padding:5px 8px!important;background:#fffbeb;border:1px solid #fde68a;border-radius:5px;font-size:16px!important;color:#78350f;direction:rtl;text-align:right;line-height:1.38!important}
+.pdf-page-footer{margin-top:8px!important;padding-top:5px!important;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;font-size:13px!important;color:#64748b}
+.pdf-key-title{font-size:18px!important;font-weight:800;color:#1e293b;margin:4px 0 8px;border-bottom:2px solid #375470;padding-bottom:4px}
+.pdf-key-grid{display:grid;grid-template-columns:repeat(6,1fr)!important;gap:6px!important;direction:ltr}
+.pdf-key-item{border:1px solid #cbd5e1;border-radius:5px;padding:5px 6px!important;font-size:16px!important;background:#f8fafc;text-align:center;font-weight:700;color:#0f172a}
+.pdf-print-page{width:1400px;background:#fff}
+
+@media print{
+  @page{size:A4 portrait;margin:5mm}
+  body{background:#fff!important;color:#1e293b!important;padding:0!important;display:block!important}
+  .app,.pdf-modal-backdrop,#speech-hint{display:none!important}
+  #print-area{display:block!important;width:100%}
+  .pdf-print-page{width:1400px!important;zoom:0.53;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid}
+  .pdf-print-page:last-child{break-after:auto;page-break-after:auto}
+}
+@media(max-width:480px){
+  body{padding:8px 6px}.app{max-width:100%}.top-header h1{font-size:1.5rem}.card{padding:12px 10px}
+  .action-icon{padding:4px 8px;min-width:44px}.action-icon .icon{font-size:1.2rem}
+  .q-en{font-size:.95rem}.q-ar{font-size:.86rem}.option{padding:8px 10px}
+  .big-btn{font-size:.85rem;padding:10px}
+  .score-circle{width:100px;height:100px}.score-circle::before{width:75px;height:75px}.score-circle .pct{font-size:1.5rem}
+  .progress-ring{width:56px;height:56px}.progress-ring svg{width:56px;height:56px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top-header">
+    <h1>استعِن باللَّهِ ولا تعجِزْ ♥️</h1>
+    <div class="sub">Pharmacology QBank</div>
+    <div class="creator"><i class="fas fa-user-nurse"></i> Created by <span class="name">MR. YASSIN THARWAT</span></div>
+  </div>
+
+  <div class="theme-toggle-wrap">
+    <div class="theme-toggle" id="themeToggle">
+      <button data-theme="dark" onclick="setTheme('dark')"><i class="fas fa-moon"></i></button>
+      <button class="active" data-theme="light" onclick="setTheme('light')"><i class="fas fa-sun"></i></button>
+    </div>
+  </div>
+
+  <div id="main-screen">
+    <div class="card">
+      <div class="card-title"><i class="fas fa-sliders-h"></i> الإجراءات</div>
+      <div class="action-icons">
+        <div class="action-icon active" data-target="modeOptions" onclick="toggleOptions('modeOptions')"><span class="icon">🎯</span><span class="label">المذاكرة</span></div>
+        <div class="action-icon" data-target="orderOptions" onclick="toggleOptions('orderOptions')"><span class="icon">🔀</span><span class="label">الترتيب</span></div>
+        <div class="action-icon" data-target="langOptions" onclick="toggleOptions('langOptions')"><span class="icon">🌐</span><span class="label">اللغة</span></div>
+        <div class="action-icon" data-target="timerOptions" onclick="toggleOptions('timerOptions')"><span class="icon">⏱️</span><span class="label">المؤقت</span></div>
+      </div>
+      <div id="modeOptions" class="sub-options show"><button class="action-btn active" data-mode="practice" onclick="selectMode('practice')">تدريب</button><button class="action-btn" data-mode="test" onclick="selectMode('test')">اختبار</button></div>
+      <div id="orderOptions" class="sub-options"><button class="action-btn active" data-order="device" onclick="selectOrder('device')">بالترتيب</button><button class="action-btn" data-order="random" onclick="selectOrder('random')">عشوائي</button></div>
+      <div id="langOptions" class="sub-options"><button class="action-btn active" data-translate="yes" onclick="selectTranslate('yes')">ترجمة</button><button class="action-btn" data-translate="no" onclick="selectTranslate('no')">EN</button></div>
+      <div id="timerOptions" class="sub-options"><button class="action-btn active" data-timer="0" onclick="selectTimer(0)">تثبيت</button><button class="action-btn" data-timer="5" onclick="selectTimer(5)">5s</button><button class="action-btn" data-timer="10" onclick="selectTimer(10)">10s</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span><i class="fas fa-layer-group"></i> المحاضرات المختارة</span>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <button class="select-all-btn" id="expandAllBtn" type="button" onclick="toggleExpandAll()">فتح الكل</button>
+          <button class="pdf-all-btn" id="pdfSelectedBtn" type="button" onclick="openPdfModalForSelected()"><i class="fas fa-file-pdf"></i> PDF المحدد</button>
+          <button class="select-all-btn" id="selectAllBtn" type="button" onclick="toggleAllSections()">إلغاء الكل</button>
+        </div>
+      </div>
+      <div id="section-list" class="section-list"></div>
+      <div id="section-explanation">
+        <div class="explain-header">
+          <h3 id="explain-title"></h3>
+          <div class="explain-controls">
+            <button class="lang-btn active" data-lang="ar" onclick="setExplainLang('ar')">🇪🇬 عربي</button>
+            <button class="lang-btn" data-lang="en" onclick="setExplainLang('en')">🇬🇧 English</button>
+            <button class="close-explain" onclick="closeExplanation()"><i class="fas fa-times"></i></button>
+          </div>
+        </div>
+        <div id="explain-text" class="ar"></div>
+      </div>
+    </div>
+
+    <button class="big-btn" onclick="startQuiz()"><i class="fas fa-play"></i> ابدأ المذاكرة</button>
+
+    <div class="card" id="progressCard">
+      <div class="card-title"><i class="fas fa-chart-line"></i> تقدمك</div>
+      <div class="progress-stats">
+        <div class="progress-ring">
+          <svg viewBox="0 0 70 70"><circle class="bg" cx="35" cy="35" r="28"/><circle class="fg" id="progressCircle" cx="35" cy="35" r="28" stroke-dashoffset="176"/></svg>
+          <div class="center-text" id="progressPercent">0<small>%</small></div>
+        </div>
+        <div class="stats-row" style="flex:1;margin:0;">
+          <div class="stat"><div class="num" id="statAttempted">0</div><div class="lbl">تم حله</div></div>
+          <div class="stat"><div class="num" id="statCorrect">0</div><div class="lbl">صح</div></div>
+          <div class="stat"><div class="num" id="statWrong">0</div><div class="lbl">غلط</div></div>
+        </div>
+      </div>
+      <div class="weak-link" id="weakLink" onclick="startWeakSectionQuiz()"><i class="fas fa-lightbulb"></i> أضعف نقطة: <span id="weakSectionName">-</span> (<span id="weakSectionRate">0%</span>)</div>
+      <div class="action-row-bottom">
+        <button class="big-btn warn" onclick="reviewMistakes()"><i class="fas fa-undo-alt"></i> راجع أخطائي</button>
+        <button class="big-btn secondary" onclick="resetProgress()"><i class="fas fa-trash-alt"></i> تصفير</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-quiz">
+    <div class="quiz-meta">
+      <span id="quiz-position"><i class="fas fa-question-circle"></i> 1 / 10</span>
+      <span id="timer-badge" class="hidden"><i class="fas fa-hourglass-half"></i> 30</span>
+      <span id="quiz-score"><i class="fas fa-check-circle" style="color:var(--success);"></i> 0 <i class="fas fa-times-circle" style="color:var(--danger);margin-right:6px;"></i> 0</span>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+    <div id="quiz-part-nav" class="quiz-part-nav hidden">
+      <button type="button" class="part-nav-btn" id="btn-prev-part"><i class="fas fa-chevron-right"></i> اللي قبله</button>
+      <select id="quiz-part-select" class="part-select"></select>
+      <button type="button" class="part-nav-btn" id="btn-next-part">اللي بعده <i class="fas fa-chevron-left"></i></button>
+    </div>
+
+    <div id="questions-grid-container">
+      <div class="grid-title">
+        <span><i class="fas fa-th"></i> انتقل مباشرة لأي سؤال:</span>
+        <span style="font-size:0.65rem; color:var(--muted);"><span style="color:var(--success);">صح</span> | <span style="color:var(--danger);">غلط</span></span>
+      </div>
+      <div class="q-grid-scroll" id="q-grid-buttons"></div>
+    </div>
+
+    <div class="card">
+      <div class="q-header">
+        <div class="q-tag" id="q-section-tag"><i class="fas fa-tag"></i> المحاضرة</div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button class="grid-toggle-btn" id="btn-toggle-trans" onclick="toggleQuizTranslation()"><i class="fas fa-language"></i> ترجمة</button>
+          <button class="grid-toggle-btn" id="btn-toggle-grid" onclick="toggleQuestionsGrid()"><i class="fas fa-th-large"></i> شبكة الأسئلة</button>
+        </div>
+      </div>
+      <div class="q-en" id="q-en"></div>
+      <div class="q-ar" id="q-ar"></div>
+      <div class="options" id="options"></div>
+      <div id="feedback" class="feedback-box hidden"></div>
+      <div class="nav-row">
+        <button class="big-btn secondary" id="btn-quit" onclick="quitQuiz()" style="flex:0 0 60px;"><i class="fas fa-sign-out-alt"></i></button>
+        <button class="big-btn secondary" id="btn-prev" onclick="previousQuestion()" disabled><i class="fas fa-arrow-right"></i></button>
+        <button class="big-btn" id="btn-next" onclick="nextQuestion()" disabled><i class="fas fa-arrow-left"></i> التالي</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-results">
+    <div class="card" style="text-align:center;">
+      <div class="card-title" style="border:none;text-align:center;padding:0;"><i class="fas fa-trophy" style="color:var(--accent);"></i> نتيجتك</div>
+      <div class="score-circle" id="score-circle" style="--pct:0;"><div class="pct" id="result-pct">0%</div><div class="lbl">النسبة</div></div>
+      <div class="stats-row">
+        <div class="stat"><div class="num" id="res-total">0</div><div class="lbl">إجمالي</div></div>
+        <div class="stat"><div class="num" id="res-correct" style="color:var(--success);">0</div><div class="lbl">صح</div></div>
+        <div class="stat"><div class="num" id="res-wrong" style="color:var(--danger);">0</div><div class="lbl">غلط</div></div>
+      </div>
+      <button class="big-btn" onclick="goHome()"><i class="fas fa-home"></i> الرئيسية</button>
+      <button class="big-btn warn hidden" id="btn-show-mistakes" onclick="showMistakesList()"><i class="fas fa-list-ul"></i> الأخطاء</button>
+    </div>
+    <div id="mistakes-list-wrap" class="card hidden">
+      <div class="card-title"><i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i> أخطائك</div>
+      <div id="mistakes-list"></div>
+    </div>
+  </div>
+
+  <div id="speech-hint" class="speech-hint"><i class="fas fa-volume-up"></i> جارٍ النطق...</div>
+  <footer>Created by <span class="name">MR. YASSIN THARWAT</span></footer>
+</div>
+
+<div class="pdf-modal-backdrop" id="pdfModal" onclick="if(event.target===this)closePdfModal()">
+  <div class="pdf-modal">
+    <div class="pdf-modal-header">
+      <div class="pdf-modal-title"><i class="fas fa-file-pdf"></i> تحميل الأسئلة PDF</div>
+      <button class="pdf-modal-close" type="button" onclick="closePdfModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="pdf-modal-sub" id="pdfModalTargetInfo"></div>
+    <div class="pdf-opt-group">
+      <span class="pdf-opt-label">اختر نمط الملف:</span>
+      <div class="pdf-radio-list">
+        <label class="pdf-radio-item"><input type="radio" name="pdfAnswerMode" value="solved" checked /><span>بنك أسئلة محلول (بالإجابات الصح والشرح)</span></label>
+        <label class="pdf-radio-item"><input type="radio" name="pdfAnswerMode" value="exam_key" /><span>ورقة امتحان + مفتاح إجابة في نهاية الملف</span></label>
+        <label class="pdf-radio-item"><input type="radio" name="pdfAnswerMode" value="exam_only" /><span>ورقة امتحان فقط (بدون إجابات)</span></label>
+      </div>
+    </div>
+    <div class="pdf-opt-group">
+      <label class="pdf-check-row"><input type="checkbox" id="pdfIncludeArabic" checked /><span>تضمين الترجمة للأسئلة والاختيارات</span></label>
+    </div>
+    <div class="pdf-progress-wrap" id="pdfProgressWrap">
+      <div class="pdf-progress-text" id="pdfProgressText">جارٍ تجهيز ملف PDF...</div>
+      <div class="pdf-progress-track"><div class="pdf-progress-fill" id="pdfProgressFill"></div></div>
+    </div>
+    <div class="pdf-actions">
+      <button class="big-btn danger" id="btnDirectPdf" type="button" onclick="generateDirectPdf()"><i class="fas fa-download"></i> تحميل ملف PDF مباشر</button>
+      <button class="big-btn secondary" id="btnPrintPdf" type="button" onclick="printAsPdf()"><i class="fas fa-print"></i> حفظ / طباعة عبر المتصفح (نصي)</button>
+      <button class="big-btn warn hidden" id="btnCancelPdf" type="button" onclick="cancelPdfGeneration()"><i class="fas fa-stop-circle"></i> إلغاء التحميل</button>
+    </div>
+  </div>
+</div>
+<div id="print-area"></div>
+
+<script>
+var L_PFX=["A) ","B) ","C) ","D) "];
+var A_PFX=["أ) ","ب) ","ج) ","د) "];
+function M(en,ar,opts,optArs,c,ex){
+  return{
+    en:en,ar:ar,_transDone:true,
+    options:opts.map(function(t,i){return{en:L_PFX[i]+t,ar:A_PFX[i]+(optArs[i]||""),correct:i===c}}),
+    explain_ar:ex
+  };
+}
+function T(en,ar,tr,ex){
+  return{
+    en:en,ar:ar,_transDone:true,
+    options:[{en:"True",ar:"صح",correct:!!tr},{en:"False",ar:"غلط",correct:!tr}],
+    explain_ar:ex||(tr?"صح.":"غلط.")
+  };
+}
+
+// بنك الأسئلة الكامل (132 سؤال) من كل الملفات الأربعة باللهجة المصرية وترتيب MCQ ثم True/False داخل كل جزء
+const RAW_PARTS=[
+  // ========== المحاضرة 1: General Pharmacology ==========
+  {
+    lectureIdx:0, lectureShort:"المحاضرة 1",
+    name:"أساسيات ومفاهيم الفارماكولوجي (صح وغلط)",
+    nameEn:"1. General Pharmacology: Principles & Definitions (T/F)",
+    questions:[
+      T("Drug may improve the quality or quantity of life and used to treat or prevent disease","الدواء ممكن يحسن جودة أو مدة الحياة وبيُستخدم لعلاج أو منع المرض",1,"صح؛ ده الهدف الأساسي من استخدام الأدوية."),
+      T("Pharmacogenetics indicate the biological variability in response to drugs","علم الوراثة الدوائية (Pharmacogenetics) بيشير للاختلاف البيولوجي والوراثي في الاستجابة للأدوية",1,"صح."),
+      T("Drug safety is the most important (Risk: Benefit ratio)","أمان الدواء هو الأهم (مقارنة نسبة الخطر بالفائدة)",1,"صح."),
+      T("Drugs may produce desired effects and side effects","الأدوية ممكن تعمل تأثيرات مطلوبة وتأثيرات جانبية في نفس الوقت",1,"صح."),
+      T("Iatrogenic diseases are those caused by physician by wrong diagnosis or improper selection of drugs","الأمراض العلاجية المنشأ (Iatrogenic) هي اللي بيسببها الطبيب بسبب تشخيص غلط أو اختيار دواء مش مناسب",1,"صح."),
+      T("Pediatric, pregnancy as well as geriatric considerations are important during prescribing drugs","الاعتبارات الخاصة بالأطفال والحوامل وكبار السن مهمة جداً وقت وصف الدواء",1,"صح."),
+      T("Selection of drugs is affected by age, sex, health status as well as route of administration","اختيار الدواء بيتأثر بالعمر والجنس والحالة الصحية وطريقة إعطاء الدواء",1,"صح."),
+      T("Pharmacokinetics study absorption, distribution, metabolism and excretion of drugs","حركية الدواء (Pharmacokinetics) بتدرس الامتصاص والتوزيع والأيض والإخراج",1,"صح؛ اختصارها ADME."),
+      T("Pharmacodynamics study pharmacological and physiological effects of drugs","ديناميكية الدواء (Pharmacodynamics) بتدرس التأثيرات الدوائية والفسيولوجية للأدوية",1,"صح."),
+      T("Drug Agonist has both affinity and efficacy (effect) while drug antagonist has affinity only","المناهض (Agonist) عنده ألفة وفعالية، أما المضاد (Antagonist) فعنده ألفة وبس من غير فعالية",1,"صح."),
+      T("Pharmacodynamic drug interactions include potentiation, summation, synergism and antagonism","التفاعلات الدوائية الديناميكية بتشمل التعزيز والتجميع والتآزر والتضاد",1,"صح."),
+      T("Adverse drug reactions are unwanted undesired harmful effects","التفاعلات الدوائية الضارة هي تأثيرات غير مرغوبة ومضرة",1,"صح."),
+      T("Epinephrine (adrenaline) is a physiological antagonist to histamine and used to treat Anaphylactic Shock","الإبينفرين (الأدرينالين) مضاد فسيولوجي للهستامين وبيُستخدم في علاج صدمة الحساسية المفرطة",1,"صح.")
+    ]
+  },
+  {
+    lectureIdx:0, lectureShort:"المحاضرة 1",
+    name:"حركية الدواء: الامتصاص والتوزيع وطرق الإعطاء",
+    nameEn:"2. Pharmacokinetics: Absorption, Distribution & Routes",
+    questions:[
+      M("Water soluble drugs are absorbed mainly by:",
+        "الأدوية اللي بتدوب في الميه بتمتص أساساً عن طريق:",
+        ["Active transport","Passive diffusion","Filtration","Pinocytosis"],
+        ["النقل النشط","الانتشار السلبي","الترشيح (Filtration)","البلعمة الخلوية (Pinocytosis)"],
+        2,"الأدوية الذائبة في الميه بتمتص عن طريق الترشيح عبر القنوات المائية."),
+      M("Vit B12 is absorbed mainly by:",
+        "فيتامين B12 بيمتص أساساً عن طريق:",
+        ["Active transport","Filtration","Passive diffusion","Pinocytosis"],
+        ["النقل النشط","الترشيح","الانتشار السلبي","البلعمة الخلوية (Pinocytosis)"],
+        3,"حجم جزيئه كبير فبيمتص بالبلعمة الخلوية (Pinocytosis)."),
+      M("The most common mechanism of transfer of drugs:",
+        "أشهر طريقة لانتقال وامتصاص الأدوية هي:",
+        ["Active transport","Filtration","Passive diffusion","Pinocytosis"],
+        ["النقل النشط","الترشيح","الانتشار السلبي (Passive diffusion)","البلعمة الخلوية"],
+        2,"الانتشار السلبي هو الأكثر شيوعاً في انتقال الأدوية."),
+      M("Iron is absorbed mainly by:",
+        "الحديد بيمتص أساساً عن طريق:",
+        ["Active transport","Passive diffusion","Filtration","Pinocytosis"],
+        ["النقل النشط","الانتشار السلبي","الترشيح","البلعمة الخلوية (Pinocytosis)"],
+        3,"الحديد بيمتص بواسطة البلعمة الخلوية (Pinocytosis) وفقاً لبنك أسئلة القسم."),
+      M("Lipid soluble drugs are absorbed mainly by:",
+        "الأدوية اللي بتدوب في الدهون بتمتص أساساً عن طريق:",
+        ["Active transport","Passive diffusion","Filtration","Pinocytosis"],
+        ["النقل النشط","الانتشار السلبي (Passive diffusion)","الترشيح","البلعمة الخلوية"],
+        1,"الذوبان في الدهون بيسهل العبور بالانتشار السلبي خلال الأغشية."),
+      M("Which of the following is not a factor affecting absorption:",
+        "أنهي من دول مش عامل بيأثر على الامتصاص:",
+        ["Lipid solubility","Pinocytosis","First-pass metabolism","Molecular size"],
+        ["الذوبان في الدهون","البلعمة الخلوية (Pinocytosis)","الأيض الأولي","حجم الجزيء"],
+        1,"البلعمة الخلوية آلية امتصاص مش عامل بيأثر على الامتصاص."),
+      M("Characteristics of active transport of drugs include the following:",
+        "من خصائص النقل النشط للأدوية إنه:",
+        ["Need carrier","Non-selective","Non-saturable","Not need energy"],
+        ["محتاج ناقل (Carrier)","غير انتقائي","لا يتشبع","مش محتاج طاقة"],
+        0,"النقل النشط انتقائي وقابل للتشبع ومحتاج طاقة وناقل."),
+      M("Factor that affects both absorption & distribution is:",
+        "العامل اللي بيأثر على الامتصاص والتوزيع مع بعض هو:",
+        ["Presence of food","Plasma protein binding of the drug","First-pass metabolism","Ionization of the drug"],
+        ["وجود الأكل","الارتباط ببروتينات البلازما","الأيض الأولي","تأين الدواء (Ionization)"],
+        3,"تأين الدواء (Ionization) بيأثر على عبوره سواء في الامتصاص أو التوزيع."),
+      M("Iodide has selective accumulation to:",
+        "اليود (Iodide) بيتجمع بشكل انتقائي في:",
+        ["Bone","Liver","Brain","Thyroid gland"],
+        ["العظم","الكبد","المخ","الغدة الدرقية (Thyroid gland)"],
+        3,"اليود بيتراكم انتقائياً في الغدة الدرقية."),
+      M("Absorption is affected by all the following factors EXCEPT:",
+        "الامتصاص بيتأثر بكل العوامل دي ما عدا:",
+        ["Blood supply","Plasma protein binding","Presence of food","Lipid solubility"],
+        ["تدفق الدم","الارتباط ببروتينات البلازما","وجود الأكل","الذوبان في الدهون"],
+        1,"الارتباط ببروتينات البلازما بيأثر على التوزيع والإخراج مش الامتصاص."),
+      M("Distribution is affected by all the following factors EXCEPT:",
+        "التوزيع (Distribution) بيتأثر بكل العوامل دي ما عدا:",
+        ["First-pass metabolism","Lipid solubility of the drug","Plasma protein binding of the drug","Ionization of the drug"],
+        ["الأيض الأولي (First-pass metabolism)","الذوبان في الدهون","الارتباط ببروتينات البلازما","تأين الدواء"],
+        0,"الأيض الأولي بيحصل قبل الوصول للدورة الجهازية فبيأثر على التوافر الحيوي مش التوزيع."),
+      M("The fraction of a given dose that reaches systemic circulation is:",
+        "نسبة الجرعة اللي بتوصل للدورة الدموية الجهازية اسمها:",
+        ["The clearance","The half-life","The bioavailability","Volume of distribution"],
+        ["التصفية (Clearance)","عمر النصف","التوافر الحيوي (Bioavailability)","حجم التوزيع"],
+        2,"Bioavailability هي النسبة اللي بتوصل الدم بحالتها النشطة."),
+      M("Drug with low Vd is:",
+        "الدواء اللي ليه حجم توزيع (Vd) قليل هو:",
+        ["Digoxin","Quinidine","Chloroquine","Aspirin"],
+        ["ديجوكسين","كينيدين","كلوروكين","أسبرين (Aspirin)"],
+        3,"الأسبرين بيرتبط جامد ببروتينات البلازما فبيفضل في الدم وليه Vd قليل."),
+      M("Regarding routes of drug administration one of the following statements is incorrect:",
+        "بخصوص طرق إعطاء الدواء، أنهي جملة من دول غلط:",
+        ["Irritant drug is injected I.V","Oily drugs are used S.C.","Suspensions are injected I.M.","Anticoagulants are used I.V. or I.M"],
+        ["الدواء المهيج بيتاخد وريد (I.V)","الأدوية الزيتية تحت الجلد (S.C.)","المعلقات بتتاخد عضل (I.M.)","مضادات التجلط بتتاخد وريد أو عضل"],
+        3,"مضادات التجلط ممنوع تتاخد عضل عشان بتعمل نزيف وتجمع دموي (Hematoma)."),
+      M("Sublingual drug administration is characterized by all the following except:",
+        "إعطاء الدواء تحت اللسان بيتميز بكل دول ما عدا:",
+        ["Drug diffuses directly to portal circulation.","Drug is protected from first pass metabolism.","Drug can be effective in much lower doses.","Drug produces a rapid effect."],
+        ["الدواء بيروح مباشرة للدورة البابية الكبدية","الدواء محمي من الأيض الأولي","بيكون فعال بجرعات أقل بكتير","بيدي مفعول سريع"],
+        0,"الدواء تحت اللسان بيروح للدورة الجهازية مباشرة ومش بيمر على الدورة البابية.")
+    ]
+  },
+  {
+    lectureIdx:0, lectureShort:"المحاضرة 1",
+    name:"حركية الدواء: الأيض والإخراج والحمل وTDM",
+    nameEn:"3. Pharmacokinetics: Metabolism, Excretion, FDA & TDM",
+    questions:[
+      M("The main organ which is responsible for drug metabolism is:",
+        "العضو الرئيسي المسؤول عن أيض وتكسير الأدوية هو:",
+        ["GIT","Lung","Kidney","Liver"],
+        ["الجهاز الهضمي","الرئة","الكلى","الكبد (Liver)"],
+        3,"الكبد هو المصنع الرئيسي لأيض الأدوية."),
+      M("Enterohepatic circulation occurs with:",
+        "الدورة المعوية الكبدية بتحصل مع:",
+        ["Drugs excreted in bile","Water-soluble drugs","Drugs excreted in urine","All of the above drugs"],
+        ["الأدوية اللي بتُفرز في العصارة الصفراوية","الأدوية اللي بتدوب في الميه","الأدوية اللي بتخرج في البول","كل الأدوية السابقة"],
+        0,"الأدوية اللي بتخرج في الصفراء ممكن ترجع تمتص من الأمعاء تاني."),
+      M("Biotransformation usually leads to:",
+        "التحول الحيوي (الأيض) عادةً بيؤدي إلى:",
+        ["Increase in the lipid solubility of the drug","Decrease in water solubility of the drug","Decrease in the lipid solubility of the drug","Increase in the activity of all drugs"],
+        ["زيادة ذوبان الدواء في الدهون","تقليل ذوبانه في الميه","تقليل ذوبان الدواء في الدهون","زيادة نشاط كل الأدوية"],
+        2,"الأيض بيحول الدواء لمادة بتدوب في الميه ومبتدوبش في الدهون عشان تخرج في البول."),
+      M("One is true regarding drug excretion:",
+        "أنهي جملة صح بخصوص إخراج الأدوية:",
+        ["Vit C increases ionization of morphine, so it increases its excretion","NaHCO3 decreases ionization of atropine, so increase its excretion","Vitamin C increases ionization of aspirin, so increase its excretion","NaHCO3 decreases ionization of aspirin, so increase its excretion"],
+        ["فيتامين C بيزود تأين المورفين فبيزود إخراجه","بيكربونات الصوديوم بتقلل تأين الأتروبين فتزود إخراجه","فيتامين C بيزود تأين الأسبرين فيزود إخراجه","بيكربونات الصوديوم بتقلل تأين الأسبرين فتزود إخراجه"],
+        0,"فيتامين C بيحمض البول فبيزود تأين الأدوية القاعدية زي المورفين ويمنع إعادة امتصاصها."),
+      M("Phase I reaction includes all the following types of reactions except:",
+        "تفاعلات المرحلة الأولى (Phase I) بتشمل كل دول ما عدا:",
+        ["Oxidation","Hydrolysis","Reduction","Conjugation"],
+        ["الأكسدة","التحلل المائي","الاختزال","الاقتران (Conjugation)"],
+        3,"الاقتران (Conjugation) تبع المرحلة الثانية (Phase II)."),
+      M("Slow metabolizers are more liable to:",
+        "الأشخاص بطيئو الأيض بيكونوا أكتر عرضة لـ:",
+        ["Drug accumulation","Therapeutic failure","Failure to reach to the therapeutic effective levels","Renal failure"],
+        ["تراكم الدواء في الجسم (Drug accumulation)","فشل العلاج","عدم الوصول للتركيز الفعال","فشل كلوي"],
+        0,"لما الأيض يكون بطيء، الدواء بيتراكم وممكن يعمل تسمم."),
+      M("The following is an example of a liver microsomal enzyme inducer:",
+        "أنهي من دول مثال على محفز لإنزيمات الكبد الميكروسومية:",
+        ["Ketoconazole","Grapefruit juice","Carbamazepine","Erythromycin"],
+        ["كيتوكونازول","عصير الجريب فروت","كاربامازيبين (Carbamazepine)","إريثروميسين"],
+        2,"كاربامازيبين محفز إنزيمي، والباقي مثبطات."),
+      M("The following is an example of a liver microsomal enzyme inhibitor:",
+        "أنهي من دول مثال على مثبط لإنزيمات الكبد الميكروسومية:",
+        ["Rifampin","Phenobarbital","Carbamazepine","Erythromycin"],
+        ["ريفامبين","فينوباربيتال","كاربامازيبين","إريثروميسين (Erythromycin)"],
+        3,"إريثروميسين مثبط إنزيمي، أما الباقي فمحفزات."),
+      M("In cases of aspirin toxicity:",
+        "في حالات التسمم بالأسبرين بنعمل إيه:",
+        ["Do hemodialysis & give oral and IV Sodium bicarbonate","Do not do hemodialysis & Give oral Ammonium chloride","Do hemodialysis & Give oral Ammonium chloride","Do not do hemodialysis & Give oral and IV Sodium bicarbonate"],
+        ["نعمل غسيل كلوي وندي بيكربونات صوديوم بالفم والوريد","منعملش غسيل كلوي وندي كلوريد أمونيوم","نعمل غسيل كلوي وندي كلوريد أمونيوم","منعملش غسيل كلوي وندي بيكربونات صوديوم"],
+        0,"الأسبرين ليه Vd قليل فبينفع معاه الغسيل الكلوي، وبيكربونات الصوديوم بتقلون البول وتطرده."),
+      M("Hemodialysis is not useful in treatment of toxicity of the following:",
+        "الغسيل الكلوي مبيكونش مفيد في علاج التسمم بـ:",
+        ["Aspirin","Warfarin","Digoxin","Paracetamol"],
+        ["الأسبرين","الوارفارين","الديجوكسين (Digoxin)","الباراسيتامول"],
+        2,"الديجوكسين ليه حجم توزيع كبير جداً ومتركز في الأنسجة مش في الدم."),
+      M("Failure of oral contraceptive pills may occur due to all the following EXCEPT:",
+        "فشل حبوب منع الحمل ممكن يحصل بسبب كل دول ما عدا:",
+        ["The use of broad spectrum antibiotics as ampicillin","The use of phenytoin","The use of cimetidine","Malabsorption"],
+        ["استخدام مضاد حيوي واسع المجال زي الأمبيسيلين","استخدام الفينيتوين","استخدام السيميتيدين (Cimetidine)","سوء الامتصاص"],
+        2,"السيميتيدين مثبط إنزيمي مبيكسرش حبوب منع الحمل، عكس الفينيتوين."),
+      M("A drug has been classified under “X” in FDA pregnancy categories? What would be the consequences of using that drug?",
+        "لو دواء متصنف فئة (X) في الحمل تبع FDA، إيه النتيجة لو استخدمناه؟",
+        ["Fetal risk has been demonstrated, in certain circumstances benefits could outweighs the risk.","Fetal risk has been demonstrated, the risk outweighs any possible benefit to the mother.","No risk to the fetus","Animal studies have demonstrated no adverse effects."],
+        ["فيه خطر على الجنين بس الفايدة ممكن تغلب في ظروف معينة","ثبت وجود خطر على الجنين والخطر أكبر من أي فايدة ممكنة للأم","مفيش خطر على الجنين","دراسات الحيوانات مظهرتش أضرار"],
+        1,"الفئة X ممنوعة تماماً في الحمل لأن ضررها على الجنين أكبر من أي فايدة."),
+      M("A drug has been classified under “D” in FDA pregnancy categories? What would be the consequences of using that drug?",
+        "لو دواء متصنف فئة (D) في الحمل تبع FDA، إيه الوضع لو استخدمناه؟",
+        ["Fetal risk has been demonstrated, in certain circumstances benefits could outweighs the risk.","Fetal risk has been demonstrated, the risk outweighs any possible benefit to the mother.","No risk to the fetus","Animal studies have demonstrated adverse effects."],
+        ["ثبت وجود خطر على الجنين لكن في ظروف معينة الفايدة ممكن تغلب الخطر","الخطر أكبر من أي فايدة ممكنة للأم","مفيش خطر على الجنين","دراسات الحيوانات أظهرت أضرار"],
+        0,"الفئة D فيها خطر مؤكد بس مسموح في الحالات المهددة للحياة لما الفايدة تغلب."),
+      M("TDM is indicated in all the following conditions EXCEPT:",
+        "مراقبة مستوى الدواء العلاجي (TDM) مطلوبة في كل الحالات دي ما عدا:",
+        ["Renal failure","Drugs with low therapeutic index","Multidrug therapy","Drugs used to treat hypertension"],
+        ["الفشل الكلوي","الأدوية اللي ليها معامل علاجي ضيق","العلاج بأدوية متعددة","أدوية علاج ضغط الدم العالي"],
+        3,"أدوية الضغط بيتابع أثرها بقياس الضغط مش بمراقبة تركيز الدواء في الدم."),
+      M("TDM is not indicated in patients using:",
+        "مراقبة مستوى الدواء العلاجي (TDM) مش مطلوبة عند المرضى اللي بياخدوا:",
+        ["Digoxin","Insulin","Carbamazepine","Phenytoin"],
+        ["ديجوكسين","أنسولين (Insulin)","كاربامازيبين","فينيتوين"],
+        1,"الأنسولين بيتابع بقياس مستوى السكر في الدم مش TDM.")
+    ]
+  },
+  {
+    lectureIdx:0, lectureShort:"المحاضرة 1",
+    name:"ديناميكية الدواء (Pharmacodynamics)",
+    nameEn:"4. Pharmacodynamics",
+    questions:[
+      M("Antagonist has:",
+        "المضاد (Antagonist) عنده:",
+        ["High affinity and high intrinsic activity","Low affinity and low intrinsic activity","High affinity and no intrinsic activity","Low affinity and high intrinsic activity"],
+        ["ألفة عالية ونشاط ذاتي عالي","ألفة قليلة ونشاط ذاتي قليل","ألفة عالية ومفيش نشاط ذاتي (No intrinsic activity)","ألفة قليلة ونشاط ذاتي عالي"],
+        2,"المضاد بيمسك في المستقبل كويس بس مبيشغلوش (فعالية = صفر)."),
+      M("All the following hormones act by binding to nuclear receptors except:",
+        "كل الهرمونات دي بتشتغل بالارتباط بالمستقبلات النووية ما عدا:",
+        ["Estrogen","Thyroid hormone","Vitamin C","Cortisone"],
+        ["الإستروجين","هرمون الغدة الدرقية","فيتامين C","الكورتيزون"],
+        2,"فيتامين C مش هرمون ومبيشتغلش على المستقبلات النووية."),
+      M("Receptor up regulation may occur due to:",
+        "زيادة عدد المستقبلات (Up-regulation) ممكن تحصل بسبب:",
+        ["Destruction of the receptors","Relocalization of the receptors","Increase in receptor synthesis","Decrease in receptor synthesis"],
+        ["تدمير المستقبلات","تغيير مكان المستقبلات","زيادة تصنيع المستقبلات","نقص تصنيع المستقبلات"],
+        2,"الجسم بيزود تصنيع المستقبلات لما يتقفلوا لفترة طويلة."),
+      M("Partial agonist has:",
+        "المناهض الجزئي (Partial agonist) عنده:",
+        ["High affinity and high intrinsic activity","Low affinity and low intrinsic activity","Low affinity and high intrinsic activity","High affinity and low intrinsic activity"],
+        ["ألفة عالية ونشاط ذاتي عالي","ألفة قليلة ونشاط ذاتي قليل","ألفة قليلة ونشاط ذاتي عالي","ألفة عالية ونشاط ذاتي قليل"],
+        3,"عنده ألفة عالية للمستقبل بس استجابته أقل من المناهض الكامل."),
+      M("Epinephrine is ………………antagonist to histamine",
+        "الإبينفرين بيُعتبر مضاد ............ للهستامين:",
+        ["Physical","Chemical","Physiological","Pharmacological"],
+        ["فيزيائي","كيميائي","فسيولوجي (Physiological)","دوائي"],
+        2,"بيشتغل على مستقبلات تانية ويدي تأثير عكس الهستامين فسيولوجياً."),
+      M("Pharmacodynamic tolerance is due to:",
+        "التحمل الديناميكي الدوائي (Pharmacodynamic tolerance) بيكون بسبب:",
+        ["Change in the distribution of the drug","Change in drug metabolism","Change in drug excretion","Adaptation of the body cells to the presence of the drug"],
+        ["تغير في توزيع الدواء","تغير في أيض الدواء","تغير في إخراج الدواء","تكيف خلايا الجسم مع وجود الدواء"],
+        3,"الخلايا والمستقبلات بتتعود على وجود الدواء وتقل حساسيتها ليه."),
+      M("Up-regulation is caused by a prolong contact of receptors with:",
+        "زيادة تنظيم المستقبلات (Up-regulation) بتحصل نتيجة تعرض المستقبلات لفترة طويلة لـ:",
+        ["Antagonist","Agonist","Inverse agonist","Partial agonist"],
+        ["مضاد (Antagonist)","مناهض (Agonist)","مناهض عكسي","مناهض جزئي"],
+        0,"قفل المستقبلات بالمضاد لفترة طويلة بيخلي الخلية تزود عددها."),
+      M("Second messengers include all the following EXCEPT:",
+        "الرسل الثانية (Second messengers) بتشمل كل دول ما عدا:",
+        ["cAMP","cGMP","Calcium","Phospholipase C"],
+        ["cAMP","cGMP","الكالسيوم","فوسفوليبيز C (Phospholipase C)"],
+        3,"Phospholipase C ده إنزيم بيصنع رسل تانية مش رسول تاني بنفسه."),
+      M("Right shift of the dose response curve of the agonist is caused by:",
+        "إزاحة منحنى الجرعة والاستجابة لليمين بتحصل بسبب:",
+        ["Any antagonist","Competitive antagonist","Irreversible Antagonist","Partial agonist"],
+        ["أي مضاد","المضاد التنافسي (Competitive antagonist)","المضاد غير العكسي","المناهض الجزئي"],
+        1,"المضاد التنافسي بيقلل فاعلية المناهض فبنحتاج جرعة أكبر (إزاحة لليمين)."),
+      M("Resistant to the action of warfarin is an example for:",
+        "مقاومة الجسم لمفعول الوارفارين مثال على:",
+        ["Toxic reaction","Tolerance","Idiosyncrasy","Hypersensitivity"],
+        ["تفاعل سام","تحمل دوائي","تفاعل فردي شاذ (Idiosyncrasy)","حساسية مفرطة"],
+        2,"اختلاف جيني نادر في استجابة الشخص للدواء."),
+      M("Receptor down regulation may occur due to all the following except:",
+        "نقص عدد المستقبلات (Down-regulation) ممكن يحصل بسبب كل دول ما عدا:",
+        ["Destruction of the receptors","Relocalization of the receptors","Increase in thyroid hormone secretion","Decrease in receptor synthesis"],
+        ["تدمير المستقبلات","تغيير مكان المستقبلات لجوه الخلية","زيادة إفراز هرمون الغدة الدرقية","نقص تصنيع المستقبلات"],
+        2,"هرمون الغدة الدرقية بالعكس بيزود مستقبلات بيتا (Up-regulation)."),
+      M("Pharmacodynamic study include all the followings except",
+        "دراسة ديناميكية الدواء بتشمل كل دول ما عدا:",
+        ["Mechanism of drug action.","Physiological effect of drugs.","Biochemical effect of drugs.","Factors affecting drug absorption."],
+        ["آلية عمل الدواء","التأثير الفسيولوجي للأدوية","التأثير الكيميائي الحيوي للأدوية","العوامل المؤثرة على امتصاص الدواء"],
+        3,"العوامل اللي بتأثر على الامتصاص تبع حركية الدواء (Pharmacokinetics).")
+    ]
+  },
+
+  // ========== المحاضرة 2: Autonomic Nervous System ==========
+  {
+    lectureIdx:1, lectureShort:"المحاضرة 2",
+    name:"أدوية الجهاز الباراسمبثاوي (Parasympathetic)",
+    nameEn:"1. Autonomic Pharmacology: Parasympathetic",
+    questions:[
+      M("All the following drugs are useful in the treatment of organophosphorus poisoning EXCEPT:",
+        "كل الأدوية دي مفيدة في علاج التسمم بالفوسفات العضوي ما عدا:",
+        ["Diazepam","Pralidoxime","D-tubocurarine.","Atropine"],
+        ["ديازيبام","براليدوكسيم","دي-تيوبوكورارين (D-tubocurarine)","أتروبين"],
+        2,"D-tubocurarine مرخي عضلي ملوش دور في علاج التسمم بالمبيدات الفوسفورية."),
+      M("Indicate the location of M2 cholinoreceptor type:",
+        "فين مكان مستقبلات المسكارين من النوع M2:",
+        ["Smooth muscle","Glands","Endothelium","Heart"],
+        ["العضلات الملساء","الغدد","بطانة الأوعية الدموية","القلب (Heart)"],
+        3,"مستقبلات M2 موجودة أساساً في القلب وبتقلل نبضه."),
+      M("Gastric ulcer is treated by:",
+        "قرحة المعدة بتتعالج بـ:",
+        ["Atropine","Pirenzepine","Ipratropium","Homatropine"],
+        ["أتروبين","بايرينزيبين (Pirenzepine)","إبراتروبيوم","هوماتروبين"],
+        1,"Pirenzepine قافل انتقائي لمستقبلات M1 في المعدة فبيقلل الحمض."),
+      M("Parasympathomimetic drugs cause:",
+        "الأدوية المحاكية للباراسمبثاوي بتسبب:",
+        ["Mydriasis","Bradycardia","Constipation","Bronchodilation"],
+        ["اتساع حدقة العين","بطء ضربات القلب (Bradycardia)","إمساك","توسيع الشعب الهوائية"],
+        1,"تنشيط الباراسمبثاوي بيقلل سرعة القلب (Bradycardia)."),
+      M("Which of the following drug can be used in treatment of xerostomia:",
+        "أنهي دواء من دول ينفع لعلاج جفاف الفم (Xerostomia):",
+        ["Bethanechol","Pilocarpine","Cevimeline","All of the above"],
+        ["بيثانيكول","بيلوكاربين","سيفيميلين","كل ما سبق"],
+        3,"التلاتة محفزات مسكارينية بتزود إفراز اللعاب."),
+      M("Following gastrointestinal surgery, your patient remains severely constipated. Bowel sounds are absent. Patient suffer from paralytic ileus. The drug you are most likely to prescribe to treat this problem is:",
+        "بعد جراحة في الجهاز الهضمي المريض جاله شلل معوي وإمساك شديد ومفيش حركة أمعاء. أنهي دواء هتكتبه؟",
+        ["Acetylcholine","Pilocarpine","Bethanechol","Atropine"],
+        ["أسيتيل كولين","بيلوكاربين","بيثانيكول (Bethanechol)","أتروبين"],
+        2,"البيثانيكول بينشط حركة الأمعاء والمثانة بعد العمليات الجراحية."),
+      M("What type of drug is rivastigmine?",
+        "إيه نوع دواء الريفاستيجمين (Rivastigmine)؟",
+        ["Adrenergic agonists","Reversible acetylcholinesterase inhibitors","Muscarinic antagonists","Irreversible acetylcholinesterase inhibitors"],
+        ["محفزات أدرينرجية","مثبطات عكسية لإنزيم الأسيتيل كولين إستيريز","مضادات المسكارين","مثبطات غير عكسية للإنزيم"],
+        1,"ريفاستيجمين مثبط عكسي لإنزيم تكسير الأسيتيل كولين."),
+      M("Which of the following reversible cholinesterase inhibitors is used for Alzheimer disease?",
+        "أنهي مثبط عكسي للكولين إستيريز بيُستخدم لعلاج مرض ألزهايمر؟",
+        ["Neostigmine","Rivastigmine","Endrophonium","Pyridostigmine"],
+        ["نيوستجمين","ريفاستيجمين (Rivastigmine)","إدروفونيوم","بيريدوستجمين"],
+        1,"ريفاستيجمين بيعدي حاجز المخ الدموي (BBB) فبيُستخدم لألزهايمر."),
+      M("In case of organophosphate insecticide poisoning, which of the following drug combination is the most effective treatment?",
+        "في حالة التسمم بالمبيدات الحشرية الفوسفورية، أنهي تركيبة أدوية هي الأكثر فعالية؟",
+        ["Atropine and propranolol","Physostigmine and propranolol","Atropine and pralidoxime","Physostigmine and pralidoxime"],
+        ["أتروبين وبروبرانولول","فيزوستجمين وبروبرانولول","أتروبين وبراليدوكسيم (Atropine + Pralidoxime)","فيزوستجمين وبراليدوكسيم"],
+        2,"الأتروبين بيقفل الأعراض المسكارينية، والبراليدوكسيم بينشط الإنزيم تاني."),
+      M("Which of the following drugs would be most useful in diagnosis of myasthenia gravis?",
+        "أنهي دواء أنسب لتشخيص مرض الوهن العضلي الوبيل (Myasthenia gravis)؟",
+        ["Physostigmine.","Edrophonium.","Pyridostigmine.","Tacrine."],
+        ["فيزوستجمين","إدروفونيوم (Edrophonium)","بيريدوستجمين","تاكرين"],
+        1,"مفعوله سريع جداً وقصير (دقايق) فبيُستخدم في التشخيص."),
+      M("Which of the following drugs would be most useful in treatment of myasthenia gravis?",
+        "أنهي دواء أنسب لعلاج مرض الوهن العضلي الوبيل (Myasthenia gravis)؟",
+        ["Physostigmine.","Edrophonium.","Pyridostigmine.","Tacrine."],
+        ["فيزوستجمين","إدروفونيوم","بيريدوستجمين (Pyridostigmine)","تاكرين"],
+        2,"البيريدوستجمين مفعوله أطول فبيُستخدم في العلاج اليومي للمرض."),
+      M("Which of the following drugs is hepatotoxic?",
+        "أنهي دواء من دول سام للكبد (Hepatotoxic)؟",
+        ["Physostigmine.","Edrophonium.","Pyridostigmine.","Tacrine."],
+        ["فيزوستجمين","إدروفونيوم","بيريدوستجمين","تاكرين (Tacrine)"],
+        3,"التاكرين معروف إنه بيسبب تسمم في الكبد."),
+      M("What type of drugs is scopolamine?",
+        "إيه نوع دواء السكوبولامين (Scopolamine)؟",
+        ["Nicotinic agonists","Nicotinic antagonists","Muscarinic agonists","Muscarinic antagonists"],
+        ["محفزات النيكوتين","مضادات النيكوتين","محفزات المسكارين","مضادات المسكارين (Muscarinic antagonists)"],
+        3,"السكوبولامين من مضادات المسكارين زي الأتروبين."),
+      M("One of the following can produces acetylcholine reversal:",
+        "واحد من دول ممكن يسبب انعكاس مفعول الأسيتيل كولين (Acetylcholine reversal):",
+        ["Large dose Atropine","Propranolol","Neostigmine","Prazosin"],
+        ["جرعة كبيرة من الأتروبين","بروبرانولول","نيوستجمين","برازوسين"],
+        0,"بعد قفل مستقبلات المسكارين بجرعة كبيرة من الأتروبين، الجرعة الكبيرة من ACh ترفع الضغط بتأثيرها النيكوتيني.")
+    ]
+  },
+  {
+    lectureIdx:1, lectureShort:"المحاضرة 2",
+    name:"الجهاز العصبي اللاإرادي (ANS)",
+    nameEn:"2. Autonomic Nervous System (ANS): Adrenergic & Cholinergic",
+    questions:[
+      M("One of the following statements is TRUE regarding adrenergic receptors:",
+        "جملة واحدة من دول صح بخصوص المستقبلات الأدرينرجية:",
+        ["The bronchus contains α1 and β 2","The pancreas contains α1 and β 2","The intestine contains α2 and β 2","The blood vessels contains α1, α2 and β 2"],
+        ["الشعب الهوائية فيها α1 و β2","البنكرياس فيه α1 و β2","الأمعاء فيها α2 و β2","الأوعية الدموية فيها α1 و α2 و β2"],
+        3,"الأوعية الدموية تحتوي على α1 و α2 (قابضين) و β2 (موسع)."),
+      M("Epinephrine is used in the treatment of:",
+        "الإبينفرين بيُستخدم في علاج:",
+        ["Angina pectoris","Heart failure","Hypertension","Cardiac arrest"],
+        ["الذبحة الصدرية","فشل القلب","ارتفاع ضغط الدم","السكتة القلبية (Cardiac arrest)"],
+        3,"الإبينفرين بينشط القلب في حالات توقف القلب المفاجئ."),
+      M("Ritodrine is used in:",
+        "الريتودرين (Ritodrine) بيُستخدم في:",
+        ["Hypotension","Delayed labor","Postpartum hemorrhage","Premature delivery"],
+        ["انخفاض الضغط","تأخر الولادة","نزيف ما بعد الولادة","الولادة المبكرة (Premature delivery)"],
+        3,"منشط β2 بيرخي عضلات الرحم عشان يوقف الولادة المبكرة."),
+      M("Phenylephrine is used in treatment of:",
+        "الفينيليفرين بيُستخدم في علاج:",
+        ["Hypertension","Nasal ischemia","Nasal congestion","Glaucoma"],
+        ["ارتفاع الضغط","نقص تروية الأنف","احتقان الأنف (Nasal congestion)","المياه الزرقاء"],
+        2,"منشط α1 بيضيق أوعية الأنف فبيقلل الاحتقان."),
+      M("Amphetamine is used in:",
+        "الأمفيتامين بيُستخدم في علاج:",
+        ["Narcolepsy","Hypotension","Hypertension","Heart failure"],
+        ["النوم القهري (Narcolepsy)","انخفاض الضغط","ارتفاع الضغط","فشل القلب"],
+        0,"منشط للجهاز العصبي المركزي بيخلي المريض فايق في حالات النوم القهري."),
+      M("Hypertension with pregnancy is treated by:",
+        "ارتفاع ضغط الدم مع الحمل بيتعالج بـ:",
+        ["Clonidine","Furosemide","α-methyldopa","Captopril"],
+        ["كلونيدين","فيوروسيميد","ألفا ميثيل دوبا (α-methyldopa)","كابتوبريل"],
+        2,"ألفا ميثيل دوبا آمن جداً في الحمل لعلاج ارتفاع الضغط."),
+      M("Dobutamine activates:",
+        "الدوبوتامين بينشط مستقبلات:",
+        ["α1 receptors","β1 receptors","α2 receptors","β2 receptors"],
+        ["مستقبلات α1","مستقبلات β1","مستقبلات α2","مستقبلات β2"],
+        1,"منشط انتقائي لمستقبلات β1 في القلب لزيادة قوة الانقباض."),
+      M("……... is preferred in the treatment of benign prostatic hyperplasia:",
+        "دواء ............ مفضل في علاج تضخم البروستاتا الحميد:",
+        ["Prazosin","Tamsulosin","Tolazoline","Phentolamine"],
+        ["برازوسين","تامسولوسين (Tamsulosin)","تولازولين","فينتولامين"],
+        1,"التامسولوسين قافل انتقائي لـ α1A في البروستاتا من غير ما يوطي الضغط."),
+      M("Ergotamine is usually combined with ………. in migraine treatment:",
+        "الإرجوتامين بيتاخد عادةً مع ............ في علاج الصداع النصفي:",
+        ["Paracetamol","Aspirin","Epinephrine","Caffeine"],
+        ["باراسيتامول","أسبرين","إبينفرين","كافيين (Caffeine)"],
+        3,"الكافيين بيزود امتصاص الإرجوتامين وبيساعد في تضييق أوعية المخ."),
+      M("……….is safe to use in cases of bronchial asthma and diabetes mellitus:",
+        "دواء ............ آمن الاستخدام في مرضى الربو الشعبي والسكر:",
+        ["Propranolol","Pindolol","Timolol","Metoprolol"],
+        ["بروبرانولول","بيندولول","تيمولول","ميتوبرولول (Metoprolol)"],
+        3,"ميتوبرولول قافل انتقائي لـ β1 فمبيقفلش الشعب الهوائية ومبيخبيش أعراض هبوط السكر."),
+      M("All of the following are used in treatment of organophosphorus poisoning except:",
+        "كل دول بيُستخدموا في علاج التسمم بالفوسفات العضوي ما عدا:",
+        ["Oximes","Atropine","Diazepam","Edrophonium"],
+        ["أوكسيمات (Oximes)","أتروبين","ديازيبام","إدروفونيوم (Edrophonium)"],
+        3,"الإدروفونيوم بنفسه بيزود الأسيتيل كولين فممنوع في التسمم بالفوسفات العضوي."),
+      M("…………. can be used for prophylaxis against motion sickness:",
+        "دواء ............ ممكن يتاخد للوقاية من دوار الحركة (السفر):",
+        ["Procyclidine","Scopolamine","Telenzepine","Homatropine"],
+        ["بروسايكليدين","سكوبولامين (Scopolamine)","تيلينزيبين","هوماتروبين"],
+        1,"السكوبولامين بيعدي المخ ويهدي مركز التوازن والقئ."),
+      M("………….is preferred in the treatment of peptic ulcer:",
+        "دواء ............ مفضل في علاج قرحة المعدة:",
+        ["Telenzepine","Atropine","Procyclidine","Homatropine"],
+        ["تيلينزيبين (Telenzepine)","أتروبين","بروسايكليدين","هوماتروبين"],
+        0,"قافل انتقائي لمستقبلات M1 في المعدة فبيقلل إفراز الحمض."),
+      M("………can be used in preanesthetic medication to decrease secretions:",
+        "دواء ............ بيُستخدم قبل التخدير لتقليل الإفرازات:",
+        ["Epinephrine","Atropine","Morphine","Procaine"],
+        ["إبينفرين","أتروبين (Atropine)","مورفين","بروكين"],
+        1,"الأتروبين بينشف إفرازات اللعاب والشعب الهوائية قبل العمليات."),
+      M("…….has short duration of action and used during fundus examination:",
+        "دواء ............ مدة مفعوله قصيرة وبيُستخدم أثناء فحص قاع العين:",
+        ["Atropine","Tropicamide","Scopolamine","Pirenzepine"],
+        ["أتروبين","تروبيكاميد (Tropicamide)","سكوبولامين","بايرينزيبين"],
+        1,"تروبيكاميد قطرة سريعة وقصيرة المفعول لفحص قاع العين."),
+      M("All of the following are included in atropine adverse effects except:",
+        "كل دول من الأعراض الجانبية للأتروبين ما عدا:",
+        ["Constipation","Dry mouth","Tachycardia","Cyclospasm"],
+        ["إمساك","نشفان الريق","سرعة ضربات القلب","تشنج عضلة التكيف (Cyclospasm)"],
+        3,"الأتروبين بيعمل شلل لعضلة التكيف (Cycloplegia) مش تشنج (Cyclospasm).")
+    ]
+  },
+
+  // ========== المحاضرة 3: Cardiovascular System (CVS) ==========
+  {
+    lectureIdx:2, lectureShort:"المحاضرة 3",
+    name:"أدوية القلب والأوعية الدموية (CVS)",
+    nameEn:"1. Cardiovascular System (CVS) Pharmacology",
+    questions:[
+      M("The main antianginal effect of organic nitrates is:",
+        "التأثير الأساسي للنترات العضوية في الذبحة الصدرية هو:",
+        ["Reduction of the preload","Reduction of the afterload","Reduction in the force of contraction","Reduction in the heart rate"],
+        ["تقليل الحمل المسبق على القلب (Preload)","تقليل الحمل البعدي","تقليل قوة الانقباض","تقليل نبض القلب"],
+        0,"النترات بتوسع الأوردة فبتقلل الدم الراجع للقلب (Preload) وتريحه."),
+      M("Ca++ channel blockers do NOT cause:",
+        "حاصرات قنوات الكالسيوم مبتسببش:",
+        ["Hypotension","Reflex tachycardia","Diarrhea","Bradycardia"],
+        ["انخفاض الضغط","تسارع ضربات القلب الانعكاسي","إسهال (Diarrhea)","بطء القلب"],
+        2,"حاصرات قنوات الكالسيوم بتعمل إمساك (Constipation) مش إسهال."),
+      M("The drug of choice in treatment of acute pulmonary edema is:",
+        "الدواء المختار لعلاج الارتشاح الرئوي الحاد (الوذمة الرئوية) هو:",
+        ["Furosemide","Indapamide","Spironolactone","Mannitol"],
+        ["فيوروسيميد (Furosemide)","إنداباميد","سبيرونولاكتون","مانيتول"],
+        0,"الفيوروسيميد مدر بول قوي وسريع بيخلص الرئة من الميه المتجمعة."),
+      M("One of the followings is not a manifestation of excessive vasodilation:",
+        "واحد من دول مش من أعراض التوسع الشديد في الأوعية الدموية:",
+        ["Headache","Myalgia","Dizziness","Flushing"],
+        ["صداع","ألم العضلات (Myalgia)","دوخة","احمرار الوجه (Flushing)"],
+        1,"توسيع الأوعية بيعمل صداع ودوخة واحمرار وجه، مش وجع عضلات."),
+      M("Hypertrichosis is caused by:",
+        "نمو الشعر الزائد (Hypertrichosis) بيسببه دواء:",
+        ["Hydralazine","Sodium nitroprusside","Diazoxide","Minoxidil"],
+        ["هيدرالازين","نيتروبروسيد الصوديوم","ديازوكسايد","مينوكسيديل (Minoxidil)"],
+        3,"المينوكسيديل بيسبب نمو الشعر وبيُستخدم موضعياً لعلاج الصلع."),
+      M("Early manifestation of digoxin toxicity is:",
+        "العرض المبكر لتسمم الديجوكسين هو:",
+        ["Nausea and vomiting","Gynecomastia","Bradycardia","Blurring of vision"],
+        ["غثيان وترجيع (Nausea & vomiting)","تثدي","بطء ضربات القلب","زغللة في النظر"],
+        0,"الغثيان وفقدان الشهية والترجيع من أول علامات تسمم الديجوكسين."),
+      M("The first choice in the treatment of heart failure is:",
+        "الخيار الأول في علاج فشل عضلة القلب هو:",
+        ["Digoxin","Captopril + Losartan","Propranolol + Valsartan","Furosemide + Enalapril"],
+        ["ديجوكسين","كابتوبريل + لوسارتان","بروبرانولول + فالسارتان","فيوروسيميد + إنالابريل (Furosemide + Enalapril)"],
+        3,"مدر بول (فيوروسيميد) + مثبط ACE (إنالابريل) هما خط العلاج الأول.")
+    ]
+  },
+
+  // ========== المحاضرة 4: Central Nervous System (CNS) ==========
+  {
+    lectureIdx:3, lectureShort:"المحاضرة 4",
+    name:"أدوية الشلل الرعاش والصرع",
+    nameEn:"1. CNS: Parkinsonism & Epilepsy",
+    questions:[
+      M("All the following drugs are used in the treatment of Parkinsonism EXCEPT:",
+        "كل الأدوية دي بتُستخدم في علاج مرض باركنسون (الشلل الرعاش) ما عدا:",
+        ["Levodopa","Bromocriptine","Chlorpromazine","Amantadine"],
+        ["ليفودوبا","بروموكريبتين","كلوربرومازين (Chlorpromazine)","أمانتادين"],
+        2,"الكلوربرومازين بيقفل الدوبامين وممكن يسبب أعراض شبه باركنسون أصلاً!"),
+      M("One of the followings is not a side effect for Levodopa:",
+        "واحد من دول مش من الأعراض الجانبية لدواء الليفودوبا:",
+        ["On-off phenomenon","Bradykinesia","Dyskinesia","Nausea and vomiting"],
+        ["ظاهرة الـ On-off","بطء الحركة (Bradykinesia)","حركات لا إرادية (Dyskinesia)","غثيان وترجيع"],
+        1,"بطء الحركة ده من أعراض مرض باركنسون نفسه، والليفودوبا بيعالجه."),
+      M("Bromocriptine is used in the treatment of all the following conditions EXCEPT:",
+        "البروموكريبتين بيُستخدم في علاج كل الحالات دي ما عدا:",
+        ["Acromegaly","Epilepsy","Infertility","Parkinsonism"],
+        ["تضخم الأطراف","الصرع (Epilepsy)","العقم وارتفاع البرولاكتين","الشلل الرعاش"],
+        1,"البروموكريبتين ملوش علاقة بعلاج الصرع."),
+      M("The drug of choice in the treatment of petit mal epilepsy is:",
+        "الدواء المختار لعلاج نوبات الصرع الصغرى (Petit mal / Absence) هو:",
+        ["Carbamazepine","Phenytoin","Valproic acid","Ethosuximide"],
+        ["كاربامازيبين","فينيتوين","حمض الفالبرويك","إيثوسوكسيميد (Ethosuximide)"],
+        3,"الإيثوسوكسيميد هو الدواء المختار لنوبات الغيبة (Petit mal)."),
+      M("Gingival hyperplasia is caused by:",
+        "تضخم اللثة (Gingival hyperplasia) بيسببه دواء:",
+        ["Phenytoin","Carbamazepine","Ethosuximide","Valproic acid"],
+        ["فينيتوين (Phenytoin)","كاربامازيبين","إيثوسوكسيميد","حمض الفالبرويك"],
+        0,"الفينيتوين مشهور إنه بيعمل تضخم في اللثة."),
+      M("All the following drugs are used in the treatment of grand mal epilepsy EXCEPT:",
+        "كل الأدوية دي بتُستخدم في العلاج المزمن لصرع Grand mal ما عدا:",
+        ["Diazepam","Carbamazepine","Phenytoin","Valproic acid"],
+        ["ديازيبام (Diazepam)","كاربامازيبين","فينيتوين","حمض الفالبرويك"],
+        0,"الديازيبام للطوارئ (Status epilepticus) مش للعلاج اليومي لـ Grand mal."),
+      M("The drug of choice in the treatment of trigeminal neuralgia is:",
+        "الدواء المختار لعلاج التهاب وألم العصب الخامس هو:",
+        ["Phenytoin","Carbamazepine","Paracetamol","Diazepam"],
+        ["فينيتوين","كاربامازيبين (Carbamazepine)","باراسيتامول","ديازيبام"],
+        1,"الكاربامازيبين هو الخط الأول لألم العصب الخامس."),
+      M("Status epilepticus is treated by:",
+        "الحالة الصرعية المستمرة (Status epilepticus) بتتعالج بـ:",
+        ["Diazepam","Phenytoin","Phenobarbital","All of the above drugs"],
+        ["ديازيبام","فينيتوين","فينوباربيتال","كل الأدوية السابقة"],
+        3,"التلاتة بيُستخدموا بالترتيب وريدياً للسيطرة على الحالة الصرعية.")
+    ]
+  },
+  {
+    lectureIdx:3, lectureShort:"المحاضرة 4",
+    name:"المسكنات الأفيونية ومضادات الالتهاب والأدوية النفسية",
+    nameEn:"2. CNS: Opioids, NSAIDs & Psychotropics",
+    questions:[
+      M("All the following drugs are opioid analgesics EXCEPT:",
+        "كل الأدوية دي مسكنات أفيونية ما عدا:",
+        ["Morphine","Codeine","Ibuprofen","Tramadol"],
+        ["مورفين","كوديين","إيبوبروفين (Ibuprofen)","ترامادول"],
+        2,"الإيبوبروفين مسكن غير أفيوني تبع مضادات الالتهاب غير الستيرويدية (NSAIDs)."),
+      M("Morphine is used in:",
+        "المورفين بيُستخدم في علاج:",
+        ["Severe biliary colic","Undiagnosed acute abdominal pain","Bronchial asthma","Cardiac asthma"],
+        ["المغص المراري الشديد","ألم البطن الحاد غير المشخص","الربو الشعبي","الربو القلبي (Cardiac asthma)"],
+        3,"المورفين بيريح المريض في الربو القلبي وممنوع في التلاتة التانيين."),
+      M("The diagnostic sign (s) of acute morphine poisoning is:",
+        "العلامات التشخيصية لتسمم المورفين الحاد هي:",
+        ["Coma","Respiratory depression","Pin-point pupil","All of the above"],
+        ["غيبوبة (Coma)","تثبيط التنفس","حدقة دبوسية ضيقة (Pin-point pupil)","كل ما سبق"],
+        3,"الثلاثي المشهور: غيبوبة + هبوط تنفس + حدقة دبوسية."),
+      M("To avoid Reye’s syndrome, we use:",
+        "عشان نتجنب متلازمة راي (Reye's syndrome) في الأطفال بنستخدم:",
+        ["Aspirin","Morphine","Paracetamol","Codeine"],
+        ["أسبرين","مورفين","باراسيتامول (Paracetamol)","كوديين"],
+        2,"الباراسيتامول آمن ومبيعملش متلازمة راي عكس الأسبرين."),
+      M("Paracetamol has:",
+        "الباراسيتامول ليه تأثير:",
+        ["Analgesic effect only","Antiinflammatory & analgesic effects","Antipyretic & analgesic effects","Antiplatelet & analgesic effects"],
+        ["مسكن فقط","مضاد التهاب ومسكن","خافض حرارة ومسكن للألم","مضاد صفائح ومسكن"],
+        2,"الباراسيتامول مسكن وخافض حرارة ومالوش تأثير مضاد للالتهاب يُذكر."),
+      M("Aspirin may cause all the following side effects EXCEPT:",
+        "الأسبرين ممكن يسبب كل الأعراض الجانبية دي ما عدا:",
+        ["GIT ulceration","Coronary artery thrombosis","Encephalitis in some children","Hypersensitivity reactions"],
+        ["قرحة المعدة","جلطة الشريان التاجي (Coronary thrombosis)","التهاب المخ في بعض الأطفال (متلازمة راي)","تفاعلات حساسية"],
+        1,"الأسبرين بالعكس بيمنع الجلطات مش بيسببها."),
+      M("One of the following drugs causes irreversible inhibition of COX:",
+        "واحد من الأدوية دي بيعمل تثبيط غير عكسي لإنزيم COX:",
+        ["Paracetamol","Celecoxib","Aspirin","Ketoprofen"],
+        ["باراسيتامول","سيليكوكسيب","أسبرين (Aspirin)","كيتوبروفين"],
+        2,"الأسبرين هو الوحيد في المجموعة اللي بيرتبط بشكل غير عكسي بإنزيم COX."),
+      M("All the following drugs are selective COX-2 inhibitors EXCEPT:",
+        "كل الأدوية دي مثبطات انتقائية لـ COX-2 ما عدا:",
+        ["Rofecoxib","Piroxicam","Meloxicam","Celecoxib"],
+        ["روفيكوكسيب","بيروكسيكام (Piroxicam)","ميلوكسيكام","سيليكوكسيب"],
+        1,"البيروكسيكام مثبط غير انتقائي (Non-selective)."),
+      M("All the followings are contraindications for aspirin EXCEPT:",
+        "كل الحالات دي ممنوع فيها الأسبرين ما عدا:",
+        ["Children with viral infection","Rheumatic fever","Peptic ulcer","Hemophilia"],
+        ["الأطفال المصابين بعدوى فيروسية","الحمى الروماتيزمية (Rheumatic fever)","قرحة المعدة","الهيموفيليا (سيولة الدم)"],
+        1,"الأسبرين أصلاً من الأدوية المستخدمة في علاج الحمى الروماتيزمية."),
+      M("Selective COX-2 inhibitors have the following characters EXCEPT:",
+        "مثبطات COX-2 الانتقائية بتتميز بكل دول ما عدا:",
+        ["They are used mainly as antiinflammatory agents","May cause peptic ulcer","May increase the risk of myocardial infarction","Do not affect the physiological PG"],
+        ["بتُستخدم أساساً كمضادات التهاب","ممكن تسبب قرحة المعدة","ممكن تزود خطر جلطة القلب","مبتأثرش على البروستاجلاندين الفسيولوجي"],
+        1,"معمولة أصلاً عشان تحافظ على COX-1 فمتعملش قرحة معدة زي الباقيين."),
+      M("Benzodiazepines act by:",
+        "البنزوديازيبينات بتشتغل عن طريق:",
+        ["Stimulation of GABA action","Inhibition of GABA action","Stimulation of 5-HT receptors","Inhibition of 5-HT receptors"],
+        ["تنشيط عمل الـ GABA","تثبيط عمل الـ GABA","تنشيط مستقبلات السيروتونين","تثبيط مستقبلات السيروتونين"],
+        0,"بتزود تأثير الناقل المثبط GABA وتفتح قنوات الكلورايد."),
+      M("Antidepressant drugs are used in all the following diseases EXCEPT:",
+        "مضادات الاكتئاب بتُستخدم في كل الأمراض دي ما عدا:",
+        ["Psychosis","Endogenous depression","ADHD","Bulimia nervosa"],
+        ["الذهان (Psychosis)","الاكتئاب الداخلي","فرط الحركة وتشتت الانتباه","الشره المرضي العصبي"],
+        0,"الذهان بيتعالج بمضادات الذهان (Antipsychotics) مش مضادات الاكتئاب."),
+      M("Precautions during the use of morphine include all the followings except:",
+        "الاحتياطات أثناء استخدام المورفين بتشمل كل دول ما عدا:",
+        ["Hypothyroidism","Addison’s disease","Hemorrhage","Pulmonary embolism"],
+        ["قصور الغدة الدرقية","مرض أديسون","النزيف","الانسداد الرئوي (Pulmonary embolism)"],
+        3,"في الانسداد الرئوي الشديد ممكن يتاخد لتخفيف الألم والذعر، عكس الباقيين اللي بيحصل فيهم تسمم سريع.")
+    ]
+  },
+  {
+    lectureIdx:3, lectureShort:"المحاضرة 4",
+    name:"التخدير العام والأفيونات وإساءة استخدام الأدوية",
+    nameEn:"3. CNS: General Anesthetics, Opioids & Drug Abuse",
+    questions:[
+      // MCQs first (8 questions from Doc 4 page 1-2)
+      M("Regarding the blood brain barrier, the following are correct, Except:",
+        "بخصوص الحاجز الدموي الدماغي (BBB)، كل الجمل دي صح ما عدا:",
+        ["It is a complex barrier that depends upon many factors","Impedes entry of positively-charged drugs like quaternary ammonium compounds into the brain","Impedes entry of all water soluble drugs into the brain","Protect CNS from hazardous agents"],
+        ["حاجز معقد بيعتمد على عوامل كتير","بيمنع دخول الأدوية موجبة الشحنة زي مركبات الأمونيوم الرباعية للمخ","بيمنع دخول كل الأدوية اللي بتدوب في الميه للمخ","بيحمي الجهاز العصبي المركزي من المواد الخطرة"],
+        2,"مش بيمنع دخول *كل* المواد الذائبة في الميه، لأن الجلوكوز والأحماض الأمينية والليفودوبا بتعدي بنواقل خاصة."),
+      M("Regarding drug abuse, the following are correct, Except:",
+        "بخصوص إساءة استخدام الأدوية (Drug abuse)، كل الجمل دي صح ما عدا:",
+        ["It is the nonmedical use of drugs","It is the medical use of drugs","May lead to drug dependence","May lead to drug toxicity"],
+        ["هو الاستخدام غير الطبي للأدوية","هو الاستخدام الطبي للأدوية","ممكن يؤدي للاعتماد الدوائي","ممكن يؤدي للتسمم الدوائي"],
+        1,"إساءة الاستخدام هي الاستخدام *غير* الطبي مش الطبي."),
+      M("Adaptation of the CNS to prolonged use of drugs is due to the following, Except:",
+        "تكيف الجهاز العصبي المركزي مع الاستخدام الطويل للأدوية بيحصل بسبب كل دول ما عدا:",
+        ["Receptor down-regulation","Desensitization","Receptor internalization","Receptor up-regulation"],
+        ["نقص عدد المستقبلات (Down-regulation)","فقدان حساسية المستقبلات (Desensitization)","دخول المستقبلات جوه الخلية (Internalization)","زيادة عدد المستقبلات (Up-regulation)"],
+        3,"الاستخدام الطويل للمناهضات بيعمل نقص أو فقدان حساسية، أما Up-regulation فبيحصل مع المضادات."),
+      M("Induction of Anesthesia can be induced by the following, Except:",
+        "بدء التخدير (Induction of Anesthesia) ممكن يتعمل بكل دول ما عدا:",
+        ["Intravenous thiopental","Intravenous injection of both thiopental and propofol","Opioid analgesics","Benzodiazepines"],
+        ["ثيوبينتال بالوريد","حقن الثيوبينتال والبروبوفول الاتنين مع بعض بالوريد","المسكنات الأفيونية","البنزوديازيبينات"],
+        1,"بنستخدم ثيوبينتال *أو* بروبوفول كل واحد لوحده للـ Induction مش الاتنين مع بعض (وده بيأكد سؤال صح وغلط رقم 5)."),
+      M("Maintenance of Anesthesia can be induced by the following, Except:",
+        "الحفاظ على استمرار التخدير (Maintenance of Anesthesia) ممكن يتم بكل دول ما عدا:",
+        ["Inhalational agents","Opioids and Neuromuscular blockers","Opioid plus hypnotic","Pre-anesthetic medication"],
+        ["المخدرات الاستنشاقية","الأفيونات ومرخيات العضلات","أفيون مع منوم","أدوية ما قبل التخدير (Pre-anesthetic medication)"],
+        3,"أدوية ما قبل التخدير بتتاخد قبل بدء التخدير مش للحفاظ عليه أثناء العملية."),
+      M("Intravenous anesthetics share the following characters, Except:",
+        "المخدرات الوريدية بتشترك في كل الصفات دي ما عدا:",
+        ["High lipid solubility, poor water solubility at physiological pH","Part of their activity is mediated by GABA-A receptors","Are safely-used for out-patients","Are myocardial and respiratory depressants"],
+        ["ذوبان عالي في الدهون وقليل في الميه عند pH الجسم","جزء من مفعولها بيتم عن طريق مستقبلات GABA-A","تُستخدم بأمان في العيادات الخارجية (Out-patients)","مثبطة لعضلة القلب والتنفس"],
+        2,"مش كلها آمنة للعيادات الخارجية (زي الثيوبينتال مثلاً، إنما البروبوفول هو اللي مفضل فيها؛ وكمان لإنها مثبطة للقلب والتنفس)."),
+      M("Regarding Postoperative Pain Control, the following agents are used, Except:",
+        "بخصوص التحكم في الألم بعد العمليات الجراحية، بنستخدم الأدوية دي كلها ما عدا:",
+        ["Opioids","Non-Opioids","Local anesthetics","Naloxone"],
+        ["المسكنات الأفيونية","المسكنات غير الأفيونية","المخدرات الموضعية","النالوكسون (Naloxone)"],
+        3,"النالوكسون مضاد للأفيونات (بيوقف تسكينها ويستعمل لعلاج تسممها) مش مسكن للألم بعد العملية!"),
+      M("Anesthetic Adjuvants: (select One False):",
+        "مساعدات التخدير (Anesthetic Adjuvants) — اختر الجملة الغلط:",
+        ["Agents like skeletal muscle relaxants","The use of hypothermic agents in cardiac, brain and plastic surgery","Enhance and facilitate surgical anesthesia","None of the above"],
+        ["مواد زي مرخيات العضلات الهيكلية","استخدام عوامل خفض الحرارة في جراحات القلب والمخ والتجميل","بتعزز وتسهل التخدير الجراحي","ولا حاجة مما سبق (كلهم صح)"],
+        3,"كل الجمل التلاتة الأولى صح ومأخوذة نصاً من تعريف مساعدات التخدير، فالجملة المطلوبة كإجابة (غلط) هي None of the above."),
+
+      // True / False (11 questions from Doc 4 page 1)
+      T("Tolerance and physical dependence are not due to abuse of CNS drugs",
+        "التحمل الدوائي والاعتماد الجسدي مش ناتجين عن إساءة استخدام أدوية الجهاز العصبي المركزي",
+        0,"غلط؛ بالعكس التحمل والاعتماد الجسدي ممكن يحصلوا مع الاستخدام الطبي أو إساءة الاستخدام، وإساءة استخدام أدوية CNS سبب رئيسي ليهم."),
+      T("Morphine present in the exudate of the opium poppy (Papaver somniferum)",
+        "المورفين موجود في عصارة نبات الخشخاش (Papaver somniferum)",
+        1,"صح؛ المورفين قلويد طبيعي مستخرج من نبات الأفيون."),
+      T("Unlike hypnotics, the lethal dose of morphine is flexible and change by increasing the dose",
+        "عكس المنومات، الجرعة القاتلة من المورفين مرنة وبتتغير مع زيادة الجرعة (بسبب التحمل)",
+        1,"صح؛ المورفين بيحصل معاه تحمل شديد، فالمدمن ممكن يتحمل جرعات تقتل الشخص العادي، عكس المنومات."),
+      T("Propofol USED FOR INDUCTION, MAINTENANCE, AND FOR SEDATION IN AND (OUTSIDE OPERATING ROOM) and induce pain upon injection into peripheral veins",
+        "البروبوفول بيُستخدم لبدء التخدير والحفاظ عليه وللتهدئة جوه وبره أوضة العمليات، وبيسبب ألم وقت حقنه في الأوردة الطرفية",
+        1,"صح؛ كل المعلومة دي دقيقة عن البروبوفول."),
+      T("Opiates are compounds that are extracted from the opium poppy, Papaver somniferum (e.g. morphine), while Opioids are natural and semi-synthetic compounds derived from opium as well as entirely synthetic compounds which mimic the actions of morphine (e.g. methadone)",
+        "الأفيونات الطبيعية (Opiates) مستخلصة من الخشخاش زي المورفين، أما الأفيونيات (Opioids) فبتشمل المركبات الطبيعية وشبه الصناعية والصناعية بالكامل اللي بتشبه مفعول المورفين زي الميثادون",
+        1,"صح؛ ده الفرق الدقيق بين Opiates و Opioids."),
+      T("Thiopental and propofol are used together to induce anesthesia",
+        "الثيوبينتال والبروبوفول بيتاخدوا مع بعض لبدء التخدير",
+        0,"غلط؛ بيُستخدم الثيوبينتال *أو* البروبوفول مش الاتنين مع بعض."),
+      T("Mu (μ) receptors are located at supraspinal and spinal sites; responsible for analgesia, respiratory depression, miosis, euphoria, and reduced g.i. motility",
+        "مستقبلات ميو (μ) موجودة في المخ والحبل الشوكي، ومسؤولة عن تسكين الألم وتثبيط التنفس وضيق حدقة العين والنشوة وتقليل حركة الجهاز الهضمي",
+        1,"صح؛ كل دي تأثيرات مستقبلات μ الأفيونية."),
+      T("Pre-anesthetic medication with anti-anxiety and analgesic drugs must be used in all patients.",
+        "أدوية ما قبل التخدير اللي فيها مهدئات القلق والمسكنات لازم تتاخد في كل المرضى",
+        0,"غلط؛ مش لازم لكل المرضى، وبتتحسب حسب حالة كل مريض."),
+      T("I.V. anesthetic agents are myocardial depressants, with an additional hypotensive effect due to vasodilation and cause dose related respiratory depression",
+        "المخدرات الوريدية مثبطة لعضلة القلب، وليها تأثير إضافي موطي للضغط بسبب توسيع الأوعية، وبتثبط التنفس حسب الجرعة",
+        1,"صح."),
+      T("Pure morphine agonist is one that activates receptor function, producing maximal analgesic activity (intrinsic activity = 1)",
+        "مناهض المورفين النقي هو اللي بينشط المستقبل وبيدي أعلى تسكين للألم (النشاط الذاتي = 1)",
+        1,"صح."),
+      T("Morphine affects perception and reaction to pain: decrease pain threshold and modify emotional reaction to pain",
+        "المورفين بيأثر على إدراك الألم ورد الفعل ليه: بيقلل عتبة الألم (Pain threshold) وبيغير رد الفعل العاطفي للألم",
+        0,"غلط؛ المورفين **بيرفع** عتبة الألم (Increases pain threshold) مش بيقللها.")
+    ]
+  }
+];
+
+const LECTURES=[
+  { idx:0, nameEn:"المحاضرة 1 - General Pharmacology (PK & PD)", shortName:"المحاضرة 1", origName:"General Pharmacology", partIndices:[0,1,2,3] },
+  { idx:1, nameEn:"المحاضرة 2 - Autonomic Nervous System (ANS & Parasympathetic)", shortName:"المحاضرة 2", origName:"Autonomic Nervous System", partIndices:[4,5] },
+  { idx:2, nameEn:"المحاضرة 3 - Cardiovascular System (CVS)", shortName:"المحاضرة 3", origName:"Cardiovascular System", partIndices:[6] },
+  { idx:3, nameEn:"المحاضرة 4 - Central Nervous System (CNS & Anesthetics)", shortName:"المحاضرة 4", origName:"Central Nervous System", partIndices:[7,8,9] }
+];
+
+const QUESTION_BANK=RAW_PARTS.map(function(part){
+  return{
+    name:part.name,
+    nameEn:part.nameEn,
+    originalName:part.name,
+    lectureIdx:part.lectureIdx,
+    lectureShort:part.lectureShort,
+    questions:part.questions.map(function(q,idx){return Object.assign({},q,{num:idx+1})})
+  };
+});
+
+LECTURES.forEach(function(lec){
+  lec.totalQuestions=lec.partIndices.reduce(function(sum,pi){return sum+QUESTION_BANK[pi].questions.length;},0);
+});
+
+const EXPLAINS={
+  "General Pharmacology":{
+    text_ar:"تشمل المحاضرة الأولى (55 سؤالاً):\n• أساسيات وتعريفات الفارماكولوجي (13 سؤال صواب وخطأ).\n• حركية الدواء (Pharmacokinetics — 30 سؤال): طرق الامتصاص، العوامل المؤثرة على الامتصاص والتوزيع، الأيض الكبدي (Phase I & II)، محفزات ومثبطات الإنزيمات، الإخراج، فئات الحمل FDA، ومراقبة الدواء TDM.\n• ديناميكية الدواء (Pharmacodynamics — 12 سؤال): المناهض والمضاد، المستقبلات النووية، الرسل الثانية، Up/Down-regulation، التحمل والشذوذ الدوائي.",
+    text_en:"Covers General Pharmacology (55 Questions):\n• Principles & Definitions (13 T/F).\n• Pharmacokinetics (30 MCQs): Absorption mechanisms, distribution, Phase I/II metabolism, enzyme inducers/inhibitors, excretion, FDA pregnancy categories, and TDM.\n• Pharmacodynamics (12 MCQs): Agonists/antagonists, nuclear receptors, second messengers, up/down-regulation, tolerance, and idiosyncrasy."
+  },
+  "Autonomic Nervous System":{
+    text_ar:"تشمل المحاضرة الثانية (30 سؤالاً):\n• الباراسمبثاوي (14 سؤال): مستقبلات M2 في القلب، علاج قرحة المعدة بـ Pirenzepine، جفاف الفم والشلل المعوي، مثبطات الكولين إستيريز (Edrophonium للتشخيص، Pyridostigmine للعلاج، Rivastigmine لألزهايمر، Tacrine سام للكبد)، وعلاج التسمم بالفوسفات العضوي (Atropine + Pralidoxime).\n• الجهاز اللاإرادي ANS (16 سؤال): الإبينفرين، الريتودرين، الفينيليفرين، الأمفيتامين، ألفا ميثيل دوبا للحوامل، الدوبوتامين، التامسولوسين، الميتوبرولول، السكوبولامين، والأتروبين وتروبيكاميد.",
+    text_en:"Covers Autonomic Nervous System (30 Questions):\n• Parasympathetic (14 MCQs): M2 receptors, pirenzepine, xerostomia & paralytic ileus, AChE inhibitors (edrophonium, pyridostigmine, rivastigmine, tacrine), and organophosphate poisoning.\n• ANS Applications (16 MCQs): Epinephrine, ritodrine, phenylephrine, amphetamine, methyldopa, dobutamine, tamsulosin, metoprolol, scopolamine, atropine, and tropicamide."
+  },
+  "Cardiovascular System":{
+    text_ar:"تشمل المحاضرة الثالثة — CVS (7 أسئلة):\n• النترات العضوية وتقليل الـ Preload في الذبحة الصدرية.\n• حاصرات قنوات الكالسيوم.\n• الفيوروسيميد في الوذمة الرئوية الحادة.\n• المينوكسيديل وفرط نمو الشعر، وأعراض تسمم الديجوكسين المبكرة، وعلاج فشل القلب (Furosemide + Enalapril).",
+    text_en:"Covers CVS Pharmacology (7 Questions):\n• Organic nitrates (preload reduction), calcium channel blockers, furosemide in acute pulmonary edema, minoxidil (hypertrichosis), early digoxin toxicity, and heart failure first-line therapy."
+  },
+  "Central Nervous System":{
+    text_ar:"تشمل المحاضرة الرابعة — CNS (40 سؤالاً):\n• الشلل الرعاش والصرع (8 أسئلة): الليفودوبا، البروموكريبتين، الإيثوسوكسيميد للغيبة، الفينيتوين وتضخم اللثة، الكاربامازيبين للعصب الخامس، والحالة الصرعية.\n• المسكنات الأفيونية وNSAIDs والأدوية النفسية (13 سؤال): المورفين وتسممه، الباراسيتامول، الأسبرين وموانعه، COX-2 الانتقائية، البنزوديازيبينات ومضادات الاكتئاب.\n• التخدير العام وإساءة الاستخدام (19 سؤال: 8 MCQ + 11 T/F): الحاجز الدموي الدماغي، التحمل والاعتماد، البروبوفول والثيوبينتال، مستقبلات μ، تسكين ما بعد الجراحة، ومساعدات التخدير.",
+    text_en:"Covers CNS Pharmacology (40 Questions):\n• Parkinsonism & Epilepsy (8 MCQs): Levodopa, bromocriptine, ethosuximide, phenytoin, carbamazepine, status epilepticus.\n• Opioids, NSAIDs & Psychotropics (13 MCQs): Morphine, paracetamol, aspirin, selective COX-2 inhibitors, benzodiazepines, antidepressants.\n• General Anesthetics & Drug Abuse (19 Qs: 8 MCQs + 11 T/F): BBB, drug abuse/tolerance, propofol & thiopental, μ receptors, postoperative pain control, and anesthetic adjuvants."
+  },
+  "أساسيات ومفاهيم الفارماكولوجي (صح وغلط)":{
+    text_ar:"13 سؤال صواب وخطأ حول مفاهيم علم الأدوية: دور الدواء، الوراثة الدوائية، نسبة الخطر للفائدة، الأمراض العلاجية المنشأ (Iatrogenic)، حركية وديناميكية الدواء، المناهض والمضاد، والتفاعلات الدوائية.",
+    text_en:"13 T/F statements covering core pharmacology definitions: pharmacogenetics, risk:benefit ratio, iatrogenic diseases, PK vs. PD, agonists vs. antagonists, and drug interactions."
+  },
+  "حركية الدواء: الامتصاص والتوزيع وطرق الإعطاء":{
+    text_ar:"15 سؤالاً حول آليات الامتصاص (الترشيح، الانتشار السلبي، البلعمة الخلوية، النقل النشط)، العوامل المؤثرة على الامتصاص والتوزيع، التوافر الحيوي، حجم التوزيع Vd، وطرق إعطاء الدواء وتحت اللسان.",
+    text_en:"15 MCQs covering absorption mechanisms, factors affecting absorption & distribution, bioavailability, volume of distribution (Vd), and routes of administration including sublingual."
+  },
+  "حركية الدواء: الأيض والإخراج والحمل وTDM":{
+    text_ar:"15 سؤالاً حول الأيض الكبدي (Phase I و II)، الدورة المعوية الكبدية، المحفزات والمثبطات الإنزيمية، تأين البول وتسمم الأسبرين والديجوكسين، فشل حبوب منع الحمل، فئات الحمل FDA (D و X)، ومراقبة مستوى الدواء TDM.",
+    text_en:"15 MCQs covering hepatic metabolism (Phase I & II), enterohepatic circulation, enzyme inducers/inhibitors, urinary excretion, aspirin/digoxin toxicity, OCP failure, FDA categories D/X, and TDM."
+  },
+  "ديناميكية الدواء (Pharmacodynamics)":{
+    text_ar:"12 سؤالاً حول الألفة والنشاط الذاتي للمضاد والمناهض الجزئي، المستقبلات النووية، الرسل الثانية، Up/Down-regulation، التحمل الديناميكي، المضاد التنافسي والفسيولوجي، والتفاعل الفردي الشاذ (Idiosyncrasy).",
+    text_en:"12 MCQs covering affinity & intrinsic activity, nuclear receptors, second messengers, receptor up/down-regulation, pharmacodynamic tolerance, competitive/physiological antagonism, and idiosyncrasy."
+  },
+  "أدوية الجهاز الباراسمبثاوي (Parasympathetic)":{
+    text_ar:"14 سؤالاً حول مستقبلات M2، محاكيات الباراسمبثاوي، علاج جفاف الفم والشلل المعوي (Bethanechol)، مثبطات الكولين إستيريز (Edrophonium, Pyridostigmine, Rivastigmine, Tacrine)، وعلاج التسمم بالفوسفات العضوي.",
+    text_en:"14 MCQs covering M2 receptors, parasympathomimetics, xerostomia & paralytic ileus, cholinesterase inhibitors, myasthenia gravis, Alzheimer's, and organophosphate poisoning."
+  },
+  "الجهاز العصبي اللاإرادي (ANS)":{
+    text_ar:"16 سؤالاً حول المستقبلات الأدرينرجية، الإبينفرين، الريتودرين، الفينيليفرين، الأمفيتامين، ألفا ميثيل دوبا، الدوبوتامين، التامسولوسين، الميتوبرولول، ومضادات المسكارين (Scopolamine, Telenzepine, Atropine, Tropicamide).",
+    text_en:"16 MCQs covering adrenergic receptors, epinephrine, ritodrine, phenylephrine, amphetamine, methyldopa, dobutamine, tamsulosin, metoprolol, and antimuscarinics."
+  },
+  "أدوية القلب والأوعية الدموية (CVS)":{
+    text_ar:"7 أسئلة حول النترات العضوية في الذبحة الصدرية، حاصرات الكالسيوم، الفيوروسيميد في الوذمة الرئوية، المينوكسيديل، تسمم الديجوكسين المبكر، وعلاج فشل القلب.",
+    text_en:"7 MCQs covering organic nitrates, calcium channel blockers, furosemide in acute pulmonary edema, minoxidil, digoxin toxicity, and heart failure."
+  },
+  "أدوية الشلل الرعاش والصرع":{
+    text_ar:"8 أسئلة حول أدوية الباركنسون (Levodopa, Bromocriptine, Amantadine) وأدوية الصرع (Ethosuximide للغيبة، Phenytoin وتضخم اللثة، Carbamazepine للعصب الخامس، وعلاج الحالة الصرعية).",
+    text_en:"8 MCQs covering Parkinsonism and epilepsy drugs: levodopa, bromocriptine, ethosuximide, phenytoin, carbamazepine, and status epilepticus."
+  },
+  "المسكنات الأفيونية ومضادات الالتهاب والأدوية النفسية":{
+    text_ar:"13 سؤالاً حول المورفين وعلامات تسممه، الباراسيتامول ومتلازمة راي، الأسبرين وموانعه، مثبطات COX-2 الانتقائية، البنزوديازيبينات ومضادات الاكتئاب.",
+    text_en:"13 MCQs covering morphine & opioid toxicity, paracetamol & Reye's syndrome, aspirin, selective COX-2 inhibitors, benzodiazepines, and antidepressants."
+  },
+  "التخدير العام والأفيونات وإساءة استخدام الأدوية":{
+    text_ar:"19 سؤالاً (8 اختياري + 11 صح وغلط) حول الحاجز الدموي الدماغي BBB، إساءة استخدام الأدوية والتحمل، بدء والحفاظ على التخدير، البروبوفول والثيوبينتال، مستقبلات μ، تسكين ما بعد الجراحة، ومساعدات التخدير.",
+    text_en:"19 Questions (8 MCQs + 11 T/F) covering the BBB, drug abuse & CNS adaptation, induction & maintenance of anesthesia, propofol & thiopental, μ receptors, postoperative pain control, and anesthetic adjuvants."
+  }
+};
+
+const LS_KEY='pharma_complete_qbank_v1';
+let state={mode:'practice',order:'device',showTranslation:true,timerSeconds:0,quizQuestions:[],currentIndex:0,correctCount:0,wrongCount:0,answered:false,selectedOptionIdx:null,sessionMistakes:[],timerInterval:null,timeLeft:0,questionStates:[]};
+let maleEnglishVoice=null,currentExplainLang='ar',currentExplainName='';
+
+function safeGetLS(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function safeSetLS(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function safeRemoveLS(k){try{localStorage.removeItem(k)}catch(e){}}
+
+function setTheme(t){
+  document.body.classList.toggle('light',t==='light');
+  document.querySelectorAll('.theme-toggle button').forEach(b=>{b.classList.toggle('active',b.dataset.theme===t)});
+  safeSetLS('pharma_theme',t);
+}
+function loadProgress(){try{const r=safeGetLS(LS_KEY);if(!r)return{attempted:{},mistakes:{}};return JSON.parse(r)}catch(e){return{attempted:{},mistakes:{}}}}
+function saveProgress(p){safeSetLS(LS_KEY,JSON.stringify(p))}
+function qid(s,n){return s+'___'+n}
+
+function isTFQuestion(q){
+  if(q.options&&q.options.length===2){
+    const o0=(q.options[0].en||'').trim().toLowerCase(),o1=(q.options[1].en||'').trim().toLowerCase();
+    return(o0==='true'||o0.startsWith('true'))&&(o1==='false'||o1.startsWith('false'));
+  }
+  return false;
+}
+
+function showExplanation(name){
+  currentExplainName=name;
+  const box=document.getElementById('section-explanation'),title=document.getElementById('explain-title'),textDiv=document.getElementById('explain-text');
+  const d=EXPLAINS[name];
+  title.textContent=name;
+  if(!d){textDiv.textContent=currentExplainLang==='ar'?'لا يوجد شرح':'No explanation.';box.classList.add('show');updateExplainTextClass();return;}
+  textDiv.innerHTML=(currentExplainLang==='ar'?d.text_ar:d.text_en).replace(/\n/g,'<br>');
+  updateExplainTextClass();
+  box.classList.add('show');
+}
+function updateExplainTextClass(){const t=document.getElementById('explain-text');t.classList.remove('ar','en');t.classList.add(currentExplainLang);}
+function closeExplanation(){document.getElementById('section-explanation').classList.remove('show');}
+function setExplainLang(l){currentExplainLang=l;document.querySelectorAll('.explain-controls .lang-btn').forEach(b=>{b.classList.toggle('active',b.dataset.lang===l)});if(currentExplainName)showExplanation(currentExplainName);}
+
+function updateHomeStats(){
+  const p=loadProgress(),keys=Object.keys(p.attempted||{});let c=0,w=0;
+  keys.forEach(k=>{if(p.attempted[k]==='correct')c++;else w++});
+  const total=keys.length,pct=total?Math.round((c/total)*100):0;
+  document.getElementById('statAttempted').textContent=total;
+  document.getElementById('statCorrect').textContent=c;
+  document.getElementById('statWrong').textContent=w;
+  document.getElementById('progressPercent').innerHTML=pct+'<small>%</small>';
+  document.getElementById('progressCircle').style.strokeDashoffset=176-(pct/100)*176;
+  updateWeakSectionSuggestion(p);
+}
+
+function updateWeakSectionSuggestion(p){
+  const att=p.attempted||{};let bestIdx=-1,bestRate=0,bestName='';
+  QUESTION_BANK.forEach((sec,idx)=>{
+    let a=0,w=0;sec.questions.forEach(q=>{const k=qid(sec.name,q.num);if(att[k]!==undefined){a++;if(att[k]==='wrong')w++}});
+    if(a>=2){const rate=w/a;if(rate>bestRate){bestRate=rate;bestIdx=idx;bestName=sec.name}}
+  });
+  const link=document.getElementById('weakLink');
+  if(bestIdx>=0&&bestRate>0){
+    link.style.display='flex';document.getElementById('weakSectionName').textContent=bestName;
+    document.getElementById('weakSectionRate').textContent=Math.round(bestRate*100)+'%';link.dataset.sectionIdx=bestIdx;
+  }else link.style.display='none';
+}
+
+function syncLectureHeaderState(lecIdx){
+  const grp=document.querySelector('.lecture-group[data-lec-idx="'+lecIdx+'"]');
+  if(!grp)return;
+  const header=grp.querySelector('.lecture-header'),icon=header.querySelector('.lec-check i');
+  const items=grp.querySelectorAll('.section-item'),act=grp.querySelectorAll('.section-item.active').length;
+  header.classList.remove('active','partial');
+  if(act===items.length&&items.length>0){header.classList.add('active');icon.className='fas fa-check';}
+  else if(act>0){header.classList.add('partial');icon.className='fas fa-minus';}
+  else{icon.className='';}
+}
+
+function buildSectionList(){
+  const wrap=document.getElementById('section-list');if(!wrap)return;
+  wrap.innerHTML='';
+  LECTURES.forEach(lec=>{
+    const grp=document.createElement('div');
+    grp.className='lecture-group'+(lec.idx===0?' expanded':'');
+    grp.dataset.lecIdx=lec.idx;
+
+    const header=document.createElement('div');
+    header.className='lecture-header active';
+
+    const cw=document.createElement('div');cw.className='lec-check-wrap';
+    const chk=document.createElement('span');chk.className='lec-check';chk.innerHTML='<i class="fas fa-check"></i>';
+    cw.appendChild(chk);
+    cw.onclick=(e)=>{
+      e.stopPropagation();
+      const items=grp.querySelectorAll('.section-item');
+      const allAct=Array.from(items).every(el=>el.classList.contains('active'));
+      items.forEach(el=>el.classList.toggle('active',!allAct));
+      syncLectureHeaderState(lec.idx);
+      updateToggleAllButton();
+    };
+
+    const tw=document.createElement('div');tw.className='lec-title-wrap';
+    tw.innerHTML=`<span class="lec-title">${lec.nameEn}</span><span class="lec-sub-meta">${lec.partIndices.length} أجزاء • ${lec.totalQuestions} سؤال (اضغط لفتح الأجزاء)</span>`;
+
+    const aw=document.createElement('div');aw.className='lec-actions';
+    const pBtn=document.createElement('button');pBtn.className='play-part-btn';pBtn.type='button';pBtn.innerHTML='<i class="fas fa-play"></i> ابدأ';
+    pBtn.onclick=(e)=>{e.stopPropagation();launchParts(lec.partIndices);};
+
+    const pdfBtn=document.createElement('button');pdfBtn.className='pdf-btn';pdfBtn.type='button';pdfBtn.title='تحميل المحاضرة كاملة PDF';
+    pdfBtn.innerHTML='<i class="fas fa-file-pdf"></i>';
+    pdfBtn.onclick=(e)=>{e.stopPropagation();openPdfModal(lec.partIndices);};
+
+    const iBtn=document.createElement('button');iBtn.className='info-btn';iBtn.type='button';iBtn.innerHTML='<i class="fas fa-info-circle"></i>';
+    iBtn.onclick=(e)=>{e.stopPropagation();showExplanation(lec.origName);};
+
+    const cnt=document.createElement('span');cnt.className='cnt';cnt.textContent=lec.totalQuestions;
+    const expIc=document.createElement('i');expIc.className='fas fa-chevron-down lec-expand-icon';
+
+    aw.appendChild(pBtn);aw.appendChild(pdfBtn);aw.appendChild(iBtn);aw.appendChild(cnt);aw.appendChild(expIc);
+    header.appendChild(cw);header.appendChild(tw);header.appendChild(aw);
+    header.onclick=()=>{grp.classList.toggle('expanded');updateExpandAllButton();};
+
+    const partsWrap=document.createElement('div');partsWrap.className='lecture-parts';
+    lec.partIndices.forEach(pIdx=>{
+      const part=QUESTION_BANK[pIdx];
+      const div=document.createElement('div');div.className='section-item active';div.dataset.idx=pIdx;
+
+      const pc=document.createElement('button');pc.className='part-check-btn';pc.type='button';pc.innerHTML='<i class="fas fa-check"></i>';
+      pc.onclick=(e)=>{e.stopPropagation();div.classList.toggle('active');syncLectureHeaderState(lec.idx);updateToggleAllButton();};
+
+      const nd=document.createElement('div');nd.className='sec-title';
+      nd.innerHTML=`<span class="part-ar">${part.name}</span><span class="part-en">${part.nameEn}</span>`;
+      nd.onclick=()=>{div.classList.toggle('active');syncLectureHeaderState(lec.idx);updateToggleAllButton();};
+
+      const pb=document.createElement('div');pb.className='part-btns';
+      const cs=document.createElement('span');cs.className='cnt';cs.textContent=part.questions.length;
+      const sb=document.createElement('button');sb.className='play-part-btn';sb.type='button';sb.innerHTML='<i class="fas fa-play"></i> ابدأ';
+      sb.onclick=(e)=>{e.stopPropagation();launchParts([pIdx]);};
+      const pPdfBtn=document.createElement('button');pPdfBtn.className='pdf-btn';pPdfBtn.type='button';pPdfBtn.title='تحميل الجزء ده PDF';
+      pPdfBtn.innerHTML='<i class="fas fa-file-pdf"></i>';
+      pPdfBtn.onclick=(e)=>{e.stopPropagation();openPdfModal([pIdx]);};
+      const ib=document.createElement('button');ib.className='info-btn';ib.type='button';ib.innerHTML='<i class="fas fa-info-circle"></i>';
+      ib.onclick=(e)=>{e.stopPropagation();showExplanation(part.originalName);};
+
+      pb.appendChild(cs);pb.appendChild(sb);pb.appendChild(pPdfBtn);pb.appendChild(ib);
+      div.appendChild(pc);div.appendChild(nd);div.appendChild(pb);
+      partsWrap.appendChild(div);
+    });
+
+    grp.appendChild(header);grp.appendChild(partsWrap);
+    wrap.appendChild(grp);
+  });
+  updateToggleAllButton();
+  updateExpandAllButton();
+}
+
+function toggleExpandAll(){
+  const grps=document.querySelectorAll('#section-list .lecture-group');
+  const allExp=Array.from(grps).every(g=>g.classList.contains('expanded'));
+  grps.forEach(g=>g.classList.toggle('expanded',!allExp));
+  updateExpandAllButton();
+}
+function updateExpandAllButton(){
+  const grps=document.querySelectorAll('#section-list .lecture-group');
+  const allExp=grps.length>0&&Array.from(grps).every(g=>g.classList.contains('expanded'));
+  const btn=document.getElementById('expandAllBtn');
+  if(btn)btn.textContent=allExp?'قفل الكل':'فتح الكل';
+}
+
+function toggleAllSections(){
+  const items=document.querySelectorAll('#section-list .section-item');
+  const allAct=Array.from(items).every(el=>el.classList.contains('active'));
+  items.forEach(el=>el.classList.toggle('active',!allAct));
+  LECTURES.forEach(l=>syncLectureHeaderState(l.idx));
+  updateToggleAllButton();
+}
+function updateToggleAllButton(){
+  const items=document.querySelectorAll('#section-list .section-item');
+  const activeCount=document.querySelectorAll('#section-list .section-item.active').length;
+  const btn=document.getElementById('selectAllBtn');
+  if(btn)btn.textContent=(activeCount===items.length&&items.length>0)?'إلغاء الكل':'تحديد الكل';
+}
+
+function toggleOptions(t){
+  document.querySelectorAll('.sub-options').forEach(e=>e.classList.remove('show'));
+  const target=document.getElementById(t);if(target)target.classList.add('show');
+  document.querySelectorAll('.action-icon').forEach(e=>e.classList.remove('active'));
+  const activeIcon=document.querySelector(`.action-icon[data-target="${t}"]`);if(activeIcon)activeIcon.classList.add('active');
+}
+function closeAllOptions(){
+  document.querySelectorAll('.sub-options').forEach(e=>e.classList.remove('show'));
+  document.querySelectorAll('.action-icon').forEach(e=>e.classList.remove('active'));
+  const def=document.querySelector('.action-icon[data-target="modeOptions"]');if(def)def.classList.add('active');
+}
+function selectMode(m){state.mode=m;document.querySelectorAll('#modeOptions .action-btn').forEach(e=>{e.classList.toggle('active',e.dataset.mode===m)});closeAllOptions();}
+function selectOrder(o){state.order=o;document.querySelectorAll('#orderOptions .action-btn').forEach(e=>{e.classList.toggle('active',e.dataset.order===o)});closeAllOptions();}
+function selectTranslate(t){state.showTranslation=(t==='yes');document.querySelectorAll('#langOptions .action-btn').forEach(e=>{e.classList.toggle('active',e.dataset.translate===t)});closeAllOptions();}
+function selectTimer(s){state.timerSeconds=s;document.querySelectorAll('#timerOptions .action-btn').forEach(e=>{e.classList.toggle('active',parseInt(e.dataset.timer)===s)});closeAllOptions();}
+function toggleQuizTranslation(){
+  state.showTranslation=!state.showTranslation;
+  document.querySelectorAll('#langOptions .action-btn').forEach(e=>{e.classList.toggle('active',(e.dataset.translate==='yes')===state.showTranslation)});
+  renderQuestion();
+}
+
+function enterApp(){
+  try{
+    document.getElementById('main-screen').style.display='block';
+    buildSectionList();updateHomeStats();
+    setTheme(safeGetLS('pharma_theme')||'light');
+    if(window.speechSynthesis){
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged=()=>{window.speechSynthesis.getVoices();maleEnglishVoice=null;};
+    }
+  }catch(err){
+    const wrap=document.getElementById('section-list');
+    if(wrap)wrap.innerHTML='<div style="color:#ef5350;padding:10px;">خطأ: '+err.message+'</div>';
+  }
+}
+function goHome(){stopTimer();document.getElementById('screen-quiz').classList.remove('active');document.getElementById('screen-results').classList.remove('active');document.getElementById('main-screen').style.display='block';updateHomeStats();}
+function quitQuiz(){if(confirm('متأكد تخرج؟')){stopTimer();goHome();}}
+function resetProgress(){if(confirm('متأكد تصفير التقدم؟')){safeRemoveLS(LS_KEY);updateHomeStats();}}
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;}
+
+function launchParts(idxs){
+  if(!idxs||!idxs.length){alert('اختار جزء واحد على الأقل!');return;}
+  let qs=[];
+  idxs.forEach(idx=>{
+    const sec=QUESTION_BANK[idx];if(!sec)return;
+    sec.questions.forEach(q=>{
+      qs.push(Object.assign({},q,{sectionName:sec.name,options:q.options.map(o=>Object.assign({},o))}));
+    });
+  });
+  if(!qs.length){alert('هذا الجزء لا يحتوي على أسئلة!');return;}
+  if(state.order==='random')qs=shuffleArray(qs);
+  state.quizQuestions=qs;state.currentIndex=0;state.correctCount=0;state.wrongCount=0;state.sessionMistakes=[];
+  state.questionStates=qs.map(()=>({selectedOption:null,answered:false,isCorrect:false,chosenIdxs:[]}));
+  document.getElementById('main-screen').style.display='none';
+  document.getElementById('screen-quiz').classList.add('active');
+  document.getElementById('screen-results').classList.remove('active');
+  const gc=document.getElementById('questions-grid-container');if(gc)gc.classList.remove('show');
+  setupQuizPartNav();
+  renderQuestion();
+}
+
+function startQuiz(){
+  const activeEls=document.querySelectorAll('#section-list .section-item.active');
+  if(!activeEls.length){alert('اختار جزء واحد على الأقل!');return;}
+  launchParts(Array.from(activeEls).map(el=>parseInt(el.dataset.idx)));
+}
+
+function reviewMistakes(){
+  const p=loadProgress(),mistakeKeys=Object.keys(p.mistakes||{});
+  if(!mistakeKeys.length){alert('مفيش أخطاء للمراجعة 🎉');return;}
+  let qs=[];
+  QUESTION_BANK.forEach(sec=>{
+    sec.questions.forEach(q=>{
+      if(mistakeKeys.includes(qid(sec.name,q.num)))
+        qs.push(Object.assign({},q,{sectionName:sec.name,options:q.options.map(o=>Object.assign({},o))}));
+    });
+  });
+  if(!qs.length){alert('مفيش أخطاء للمراجعة 🎉');return;}
+  state.quizQuestions=qs;state.currentIndex=0;state.correctCount=0;state.wrongCount=0;state.sessionMistakes=[];state.mode='practice';
+  state.questionStates=qs.map(()=>({selectedOption:null,answered:false,isCorrect:false,chosenIdxs:[]}));
+  document.getElementById('main-screen').style.display='none';
+  document.getElementById('screen-quiz').classList.add('active');
+  document.getElementById('screen-results').classList.remove('active');
+  const gc=document.getElementById('questions-grid-container');if(gc)gc.classList.remove('show');
+  setupQuizPartNav();
+  renderQuestion();
+}
+
+function startWeakSectionQuiz(){
+  const link=document.getElementById('weakLink'),idx=link.dataset.sectionIdx;
+  if(idx!==undefined)launchParts([parseInt(idx)]);
+}
+
+function getQuizPartsList(){
+  const list=[],seen=new Set();
+  state.quizQuestions.forEach((q,idx)=>{
+    if(!seen.has(q.sectionName)){
+      seen.add(q.sectionName);
+      const sec=QUESTION_BANK.find(s=>s.name===q.sectionName);
+      list.push({
+        key:q.sectionName,
+        label:sec?(sec.lectureShort+' — '+sec.nameEn):q.sectionName,
+        firstIdx:idx,
+        count:state.quizQuestions.filter(x=>x.sectionName===q.sectionName).length
+      });
+    }
+  });
+  return list;
+}
+function jumpAdjPart(delta){
+  const q=state.quizQuestions[state.currentIndex];if(!q)return;
+  const parts=getQuizPartsList();
+  const pIdx=parts.findIndex(p=>p.key===q.sectionName);
+  if(pIdx+delta>=0&&pIdx+delta<parts.length){state.currentIndex=parts[pIdx+delta].firstIdx;renderQuestion();}
+}
+function setupQuizPartNav(){
+  const nav=document.getElementById('quiz-part-nav'),sel=document.getElementById('quiz-part-select');
+  if(!nav||!sel)return;
+  const parts=getQuizPartsList();
+  if(parts.length<=1||state.mode!=='practice'){nav.classList.add('hidden');return;}
+  sel.innerHTML='';
+  parts.forEach(p=>{
+    const opt=document.createElement('option');
+    opt.value=p.key;opt.textContent=p.label+' ('+p.count+')';
+    sel.appendChild(opt);
+  });
+  sel.onchange=()=>{
+    const k=sel.value;
+    const t=state.quizQuestions.findIndex(q=>q.sectionName===k);
+    if(t>=0){state.currentIndex=t;renderQuestion();}
+  };
+  document.getElementById('btn-prev-part').onclick=()=>jumpAdjPart(-1);
+  document.getElementById('btn-next-part').onclick=()=>jumpAdjPart(1);
+  nav.classList.remove('hidden');
+}
+function syncQuizPartNav(){
+  const nav=document.getElementById('quiz-part-nav'),sel=document.getElementById('quiz-part-select');
+  if(!nav||nav.classList.contains('hidden'))return;
+  const q=state.quizQuestions[state.currentIndex];if(!q)return;
+  sel.value=q.sectionName;
+  const parts=getQuizPartsList(),pIdx=parts.findIndex(p=>p.key===q.sectionName);
+  document.getElementById('btn-prev-part').disabled=(pIdx<=0);
+  document.getElementById('btn-next-part').disabled=(pIdx<0||pIdx>=parts.length-1);
+}
+
+function toggleQuestionsGrid(){
+  const gridContainer=document.getElementById('questions-grid-container');if(!gridContainer)return;
+  gridContainer.classList.toggle('show');
+  if(gridContainer.classList.contains('show'))renderGridButtons();
+}
+function renderGridButtons(){
+  const gridDiv=document.getElementById('q-grid-buttons');if(!gridDiv)return;
+  gridDiv.innerHTML='';
+  const groups=[],map=new Map();
+  state.quizQuestions.forEach((q,i)=>{
+    if(!map.has(q.sectionName)){
+      const sec=QUESTION_BANK.find(s=>s.name===q.sectionName);
+      const enTitle=sec?sec.nameEn:q.sectionName;
+      const g={title:enTitle,items:[]};
+      map.set(q.sectionName,g);
+      groups.push(g);
+    }
+    map.get(q.sectionName).items.push({q,i});
+  });
+  groups.forEach(grp=>{
+    const t=document.createElement('div');t.className='q-grid-group-title';t.textContent=grp.title;
+    gridDiv.appendChild(t);
+    const grid=document.createElement('div');grid.className='q-grid';
+    grp.items.forEach(item=>{
+      const q=item.q,i=item.i;
+      const btn=document.createElement('button');btn.className='grid-btn';
+      btn.textContent=(groups.length>1?q.num:i+1);
+      const st=state.questionStates[i];
+      if(i===state.currentIndex)btn.classList.add('current');
+      if(st&&st.answered)btn.classList.add(st.isCorrect?'answered-correct':'answered-wrong');
+      btn.onclick=()=>goToSpecificQuestion(i);
+      grid.appendChild(btn);
+    });
+    gridDiv.appendChild(grid);
+  });
+}
+function goToSpecificQuestion(targetIndex){if(targetIndex>=0&&targetIndex<state.quizQuestions.length){state.currentIndex=targetIndex;renderQuestion();}}
+
+function renderQuestion(){
+  const idx=state.currentIndex,q=state.quizQuestions[idx],st=state.questionStates[idx];
+  state.answered=st.answered;state.selectedOptionIdx=st.selectedOption;
+  const total=state.quizQuestions.length;
+  document.getElementById('quiz-position').innerHTML=`<i class="fas fa-question-circle"></i> ${idx+1} / ${total}`;
+  document.getElementById('quiz-score').innerHTML=`<i class="fas fa-check-circle" style="color:var(--success);"></i> ${state.correctCount} <i class="fas fa-times-circle" style="color:var(--danger);margin-right:4px;"></i> ${state.wrongCount}`;
+  document.getElementById('progress-bar').style.width=(idx/total*100)+'%';
+  const qIsTF=isTFQuestion(q);
+  let tagText=`<i class="fas fa-tag"></i> ${q.sectionName}`;
+  if(qIsTF)tagText+=` <span class="tf-badge">صواب / خطأ</span>`;
+  document.getElementById('q-section-tag').innerHTML=tagText;
+
+  const transBtn=document.getElementById('btn-toggle-trans');
+  if(transBtn)transBtn.innerHTML=state.showTranslation?'<i class="fas fa-language"></i> ترجمة':'<i class="fas fa-language"></i> EN فقط';
+
+  const gridToggleBtn=document.getElementById('btn-toggle-grid'),gridContainer=document.getElementById('questions-grid-container');
+  if(state.mode==='practice'){if(gridToggleBtn)gridToggleBtn.style.display='inline-flex';if(gridContainer&&gridContainer.classList.contains('show'))renderGridButtons();}
+  else{if(gridToggleBtn)gridToggleBtn.style.display='none';if(gridContainer)gridContainer.classList.remove('show');}
+
+  wrapEnglishText(`${q.num}. ${q.en}`,document.getElementById('q-en'));
+  const qAr=document.getElementById('q-ar');
+  if(state.showTranslation&&q.ar){qAr.textContent=q.ar;qAr.style.display='block';}
+  else{qAr.textContent='';qAr.style.display='none';}
+
+  const opts=document.getElementById('options');opts.innerHTML='';
+  q.options.forEach((opt,i)=>{
+    const div=document.createElement('div');div.className='option';div.dataset.idx=i;div.dataset.correct=opt.correct?'true':'false';
+    const enDiv=document.createElement('div');enDiv.className='opt-en';wrapEnglishText(opt.en,enDiv);
+    const arDiv=document.createElement('div');arDiv.className='opt-ar';arDiv.textContent=opt.ar||'';arDiv.style.display=(state.showTranslation&&opt.ar)?'block':'none';
+    const mark=document.createElement('span');mark.className='mark';
+    div.appendChild(enDiv);div.appendChild(arDiv);div.appendChild(mark);
+    div.onclick=()=>onOptionClick(i);
+    opts.appendChild(div);
+  });
+
+  if(st.answered){
+    const chosenIdxs=st.chosenIdxs;
+    document.querySelectorAll('.option').forEach(el=>{
+      const idxOpt=parseInt(el.dataset.idx);el.classList.add('disabled');
+      if(el.dataset.correct==='true'){el.classList.add('correct');}
+      else if(chosenIdxs.includes(idxOpt)){el.classList.add('wrong');}
+      if(st.selectedOption===idxOpt)el.classList.add('selected');
+    });
+    const fb=document.getElementById('feedback');fb.classList.remove('hidden');fb.className='feedback-box '+(st.isCorrect?'correct':'wrong');
+    let correctLabels=qIsTF?((q.options.find(o=>o.correct)||{}).en==='True'?'True (صح)':'False (غلط)'):q.options.map(o=>o.correct?o.en:null).filter(Boolean).join('، ');
+    fb.innerHTML=`<div class="fb-title">${st.isCorrect?'✅ صحيحة!':'❌ غلط'}</div>${!st.isCorrect?`<div><b>الصح:</b> ${correctLabels}</div>`:''}<div class="fb-explain">💡 ${q.explain_ar||''}</div>`;
+  }else{
+    document.getElementById('feedback').classList.add('hidden');document.getElementById('feedback').innerHTML='';
+  }
+
+  const nextBtn=document.getElementById('btn-next'),prevBtn=document.getElementById('btn-prev');
+  prevBtn.disabled=(idx===0);const isLast=idx===total-1;
+  if(state.mode==='test'){
+    nextBtn.disabled=(state.selectedOptionIdx===null);
+    nextBtn.innerHTML=`<i class="fas fa-arrow-left"></i> ${isLast?'إنهاء ✅':'التالي ⬅️'}`;
+    nextBtn.onclick=()=>{
+      if(state.selectedOptionIdx===null)return;
+      if(!state.answered){
+        const q2=state.quizQuestions[state.currentIndex];
+        const isCorrect=isTFQuestion(q2)?((document.querySelector(`.option[data-idx="${state.selectedOptionIdx}"]`)||{}).dataset?.correct==='true'):q2.options[state.selectedOptionIdx].correct;
+        finalizeAnswer(isCorrect,[state.selectedOptionIdx]);
+      }
+      if(state.currentIndex<state.quizQuestions.length-1){state.currentIndex++;renderQuestion();}else{showResults();}
+    };
+  }else{
+    nextBtn.disabled=false;
+    nextBtn.innerHTML=isLast?`<i class="fas fa-flag-checkered"></i> إنهاء`:`<i class="fas fa-arrow-left"></i> التالي`;
+    nextBtn.onclick=()=>{
+      if(!state.answered){alert('يجب اختيار إجابة أولاً!');return;}
+      if(state.currentIndex<state.quizQuestions.length-1){state.currentIndex++;renderQuestion();}else{showResults();}
+    };
+  }
+  syncQuizPartNav();
+  if(!st.answered)startTimer();else stopTimer();
+}
+
+function onOptionClick(i){
+  if(state.answered)return;state.selectedOptionIdx=i;
+  document.querySelectorAll('.option').forEach(el=>el.classList.remove('selected'));
+  document.querySelector(`.option[data-idx="${i}"]`).classList.add('selected');
+  if(state.mode==='test'){document.getElementById('btn-next').disabled=false;}else{submitSingleAnswer(i);}
+}
+function submitSingleAnswer(i){
+  const q=state.quizQuestions[state.currentIndex];
+  const isCorrect=isTFQuestion(q)?(document.querySelector(`.option[data-idx="${i}"]`).dataset.correct==='true'):!!q.options[i].correct;
+  finalizeAnswer(isCorrect,[i]);
+}
+function finalizeAnswer(isCorrect,chosenIdxs){
+  stopTimer();state.answered=true;
+  const idx=state.currentIndex,st=state.questionStates[idx],q=state.quizQuestions[idx];
+  st.selectedOption=state.selectedOptionIdx;st.answered=true;st.isCorrect=isCorrect;st.chosenIdxs=chosenIdxs;
+  if(isCorrect)state.correctCount++;else state.wrongCount++;
+  const p=loadProgress(),key=qid(q.sectionName,q.num);
+  p.attempted=p.attempted||{};p.mistakes=p.mistakes||{};p.attempted[key]=isCorrect?'correct':'wrong';
+  if(isCorrect)delete p.mistakes[key];else p.mistakes[key]=true;
+  saveProgress(p);
+  if(!isCorrect)state.sessionMistakes.push({q,chosenIdxs});
+  renderQuestion();
+}
+function previousQuestion(){if(state.currentIndex>0){state.currentIndex--;renderQuestion();}}
+
+function showResults(){
+  stopTimer();document.getElementById('screen-quiz').classList.remove('active');
+  document.getElementById('screen-results').classList.add('active');document.getElementById('mistakes-list-wrap').classList.add('hidden');
+  const total=state.quizQuestions.length,pct=total?Math.round((state.correctCount/total)*100):0;
+  document.getElementById('result-pct').textContent=pct+'%';document.getElementById('score-circle').style.setProperty('--pct',pct);
+  document.getElementById('res-total').textContent=total;document.getElementById('res-correct').textContent=state.correctCount;document.getElementById('res-wrong').textContent=state.wrongCount;
+  document.getElementById('btn-show-mistakes').classList.toggle('hidden',state.sessionMistakes.length===0);
+}
+
+function showMistakesList(){
+  const wrap=document.getElementById('mistakes-list-wrap'),list=document.getElementById('mistakes-list');list.innerHTML='';
+  state.sessionMistakes.forEach(m=>{
+    const q=m.q;let yourAnswers='',correctAnswers='';
+    if(isTFQuestion(q)){
+      yourAnswers=m.chosenIdxs.length?m.chosenIdxs.map(i=>i===0?'True (صح)':'False (غلط)').join('، '):'لم تُجب (انتهى الوقت)';
+      correctAnswers=(q.options.find(o=>o.correct)||{}).en==='True'?'True (صح)':'False (غلط)';
+    }else{
+      yourAnswers=m.chosenIdxs.length?m.chosenIdxs.map(i=>q.options[i].en).join('، '):'لم تُجب (انتهى الوقت)';
+      correctAnswers=q.options.map(o=>o.correct?o.en:null).filter(Boolean).join('، ');
+    }
+    const div=document.createElement('div');div.className='mistake-item';
+    const toggleBtn=document.createElement('button');toggleBtn.className='mistake-toggle';toggleBtn.innerHTML='<i class="fas fa-eye"></i> عرض السؤال';
+    const detailDiv=document.createElement('div');detailDiv.className='mistake-detail';detailDiv.style.display='none';
+    const qHeader=document.createElement('div');qHeader.style.fontWeight='bold';qHeader.style.marginBottom='8px';qHeader.textContent=`${q.num}. ${q.en}`;detailDiv.appendChild(qHeader);
+    if(q.ar){const qArH=document.createElement('div');qArH.style.color='var(--muted)';qArH.style.marginBottom='8px';qArH.style.direction='rtl';qArH.style.textAlign='right';qArH.textContent=q.ar;detailDiv.appendChild(qArH);}
+    const optsDiv=document.createElement('div');
+    q.options.forEach((opt,i)=>{
+      const row=document.createElement('div');row.className='opt-row';
+      const label=document.createElement('span');label.className='opt-label';label.textContent=opt.en+(opt.ar?' — '+opt.ar:'');
+      const status=document.createElement('span');status.className='opt-status';
+      if(opt.correct){status.textContent='✓';status.style.color='var(--success)';}
+      else if(m.chosenIdxs.includes(i)){status.textContent='✗';status.style.color='var(--danger)';}
+      else{status.textContent='—';status.style.color='var(--muted)';}
+      row.appendChild(label);row.appendChild(status);optsDiv.appendChild(row);
+    });
+    detailDiv.appendChild(optsDiv);
+    const explainDiv=document.createElement('div');explainDiv.style.marginTop='8px';explainDiv.style.fontStyle='italic';explainDiv.style.color='var(--muted)';explainDiv.style.direction='rtl';explainDiv.style.textAlign='right';explainDiv.textContent=`💡 ${q.explain_ar||''}`;detailDiv.appendChild(explainDiv);
+    toggleBtn.onclick=()=>{const vis=detailDiv.style.display!=='none';detailDiv.style.display=vis?'none':'block';toggleBtn.innerHTML=vis?'<i class="fas fa-eye"></i> عرض السؤال':'<i class="fas fa-eye-slash"></i> إخفاء السؤال';};
+    div.innerHTML=`<div class="m-q">${q.num}. ${q.en}</div><div class="m-you">إجابتك: ${yourAnswers}</div><div class="m-correct">الصح: ${correctAnswers}</div>`;
+    div.appendChild(toggleBtn);div.appendChild(detailDiv);list.appendChild(div);
+  });
+  wrap.classList.remove('hidden');wrap.scrollIntoView({behavior:'smooth'});
+}
+
+function stopTimer(){if(state.timerInterval){clearInterval(state.timerInterval);state.timerInterval=null;}const b=document.getElementById('timer-badge');b.classList.add('hidden');b.classList.remove('warn','danger');}
+function startTimer(){stopTimer();if(!state.timerSeconds||state.timerSeconds<=0)return;const badge=document.getElementById('timer-badge');state.timeLeft=state.timerSeconds;badge.classList.remove('hidden','warn','danger');badge.innerHTML=`<i class="fas fa-hourglass-half"></i> ${state.timeLeft}`;state.timerInterval=setInterval(()=>{state.timeLeft--;if(state.timeLeft<=0){badge.innerHTML=`<i class="fas fa-hourglass-end"></i> 0`;stopTimer();onTimeUp();return;}badge.innerHTML=`<i class="fas fa-hourglass-half"></i> ${state.timeLeft}`;badge.classList.toggle('warn',state.timeLeft<=3&&state.timeLeft>1);badge.classList.toggle('danger',state.timeLeft<=1);},1000);}
+function onTimeUp(){if(state.answered)return;finalizeAnswer(false,state.selectedOptionIdx!==null?[state.selectedOptionIdx]:[]);}
+
+function getMaleEnglishVoice(){if(maleEnglishVoice)return maleEnglishVoice;const voices=window.speechSynthesis.getVoices();let v=voices.find(v=>v.lang==='en-US'&&v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang==='en-GB'&&v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang.startsWith('en')&&v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang.startsWith('en'));maleEnglishVoice=v;return v;}
+function speakWord(word){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang='en-US';u.rate=.7;u.pitch=1;u.volume=1;const v=getMaleEnglishVoice();if(v)u.voice=v;window.speechSynthesis.speak(u);}
+
+function wrapEnglishText(text,container){
+  if(!container)return;container.innerHTML='';if(!text)return;
+  const tempDiv=document.createElement('div');tempDiv.innerHTML=text;
+  function processNodes(node,target){
+    node.childNodes.forEach(child=>{
+      if(child.nodeType===Node.TEXT_NODE){
+        const words=child.textContent.split(' ');
+        words.forEach((word,idx)=>{
+          if(word.trim()===''){target.appendChild(document.createTextNode(' '));return;}
+          const span=document.createElement('span');span.className='word-en';span.textContent=word;
+          let pressTimer=null;
+          const startPress=()=>{pressTimer=setTimeout(()=>{speakWord(word.replace(/[^a-zA-Z]/g,''));span.classList.add('speaking');setTimeout(()=>span.classList.remove('speaking'),600);const hint=document.getElementById('speech-hint');hint.textContent=`🔊 ${word}`;hint.classList.add('show');setTimeout(()=>hint.classList.remove('show'),900);},800);};
+          const endPress=()=>{if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}};
+          span.addEventListener('pointerdown',startPress);span.addEventListener('pointerup',endPress);span.addEventListener('pointerleave',endPress);
+          span.addEventListener('touchstart',startPress,{passive:true});span.addEventListener('touchend',endPress,{passive:true});
+          target.appendChild(span);
+          if(idx<words.length-1)target.appendChild(document.createTextNode(' '));
+        });
+      }else if(child.nodeType===Node.ELEMENT_NODE){
+        const clone=child.cloneNode(false);target.appendChild(clone);processNodes(child,clone);
+      }
+    });
+  }
+  processNodes(tempDiv,container);
+}
+
+// === نظام تصدير وطباعة PDF (10 أسئلة لكل صفحة + خط EN 20px و AR 16px) ===
+function loadScriptOnce(src){if(document.querySelector('script[src="'+src+'"]'))return;const s=document.createElement('script');s.src=src;document.head.appendChild(s);}
+loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+
+let pdfTargetSections=[],pdfGenerating=false,pdfCancelRequested=false;
+const QUESTIONS_PER_PAGE=10;
+
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function getMatchedLectureTitle(indices){
+  const groups=document.querySelectorAll('#section-list .lecture-group');
+  for(let g=0;g<groups.length;g++){
+    const gIdxs=Array.from(groups[g].querySelectorAll('.section-item')).map(el=>parseInt(el.dataset.idx));
+    if(gIdxs.length===indices.length&&gIdxs.every((v,i)=>v===indices[i])){
+      const t=groups[g].querySelector('.lec-title');
+      return t?t.textContent:'';
+    }
+  }
+  return '';
+}
+function getPdfSelectionTitle(indices){
+  const lecTitle=getMatchedLectureTitle(indices);
+  if(lecTitle)return lecTitle;
+  if(indices.length===1&&QUESTION_BANK[indices[0]]){
+    const s=QUESTION_BANK[indices[0]];
+    return (s.lectureShort?s.lectureShort+' — ':'')+s.nameEn;
+  }
+  return 'عدد '+indices.length+' أجزاء مختارة';
+}
+function openPdfModalForSelected(){
+  const activeEls=document.querySelectorAll('#section-list .section-item.active');
+  if(!activeEls.length){alert('اختار جزء واحد على الأقل لتحميله!');return;}
+  openPdfModal(Array.from(activeEls).map(el=>parseInt(el.dataset.idx)));
+}
+function openPdfModal(sectionIndices){
+  if(pdfGenerating)return;
+  pdfTargetSections=(sectionIndices||[]).slice();
+  const totalQ=pdfTargetSections.reduce((sum,idx)=>sum+(QUESTION_BANK[idx]?QUESTION_BANK[idx].questions.length:0),0);
+  document.getElementById('pdfModalTargetInfo').innerHTML='<b>المحتوى:</b> '+esc(getPdfSelectionTitle(pdfTargetSections))+'<br><b>إجمالي الأسئلة:</b> '+totalQ+' سؤال';
+  document.getElementById('pdfIncludeArabic').checked=state.showTranslation;
+  document.getElementById('pdfProgressWrap').classList.remove('show');
+  document.getElementById('pdfProgressFill').style.width='0%';
+  document.getElementById('btnDirectPdf').disabled=false;
+  document.getElementById('btnPrintPdf').disabled=false;
+  document.getElementById('btnCancelPdf').classList.add('hidden');
+  document.getElementById('pdfModal').classList.add('show');
+}
+function closePdfModal(){if(pdfGenerating)return;document.getElementById('pdfModal').classList.remove('show');}
+function cancelPdfGeneration(){pdfCancelRequested=true;document.getElementById('pdfProgressText').textContent='جارٍ الإلغاء...';}
+function setPdfBusyUI(busy){
+  pdfGenerating=busy;
+  document.getElementById('btnDirectPdf').disabled=busy;
+  document.getElementById('btnPrintPdf').disabled=busy;
+  document.getElementById('btnCancelPdf').classList.toggle('hidden',!busy);
+  document.getElementById('pdfProgressWrap').classList.toggle('show',busy);
+}
+function getPdfOpts(){
+  const mode=(document.querySelector('input[name="pdfAnswerMode"]:checked')||{}).value||'solved';
+  const includeArabic=document.getElementById('pdfIncludeArabic').checked;
+  return{mode,includeArabic};
+}
+function collectItems(indices){
+  const items=[],multi=indices.length>1;let gNum=1;
+  indices.forEach(sIdx=>{
+    const sec=QUESTION_BANK[sIdx];if(!sec)return;
+    sec.questions.forEach((q,qIdx)=>{
+      items.push({q,num:multi?gNum:q.num,isFirstInPart:(multi&&qIdx===0),part:sec});
+      gNum++;
+    });
+  });
+  return items;
+}
+function buildHeader(title,totalQ,mode){
+  const mLabel=mode==='solved'?'محلول بالشرح':(mode==='exam_key'?'امتحان + مفتاح إجابة':'امتحان فقط');
+  return '<div class="pdf-doc-header"><div><h2>'+esc(title)+'</h2></div><div class="pdf-meta">الأسئلة: '+totalQ+' | '+mLabel+' | MR. YASSIN THARWAT</div></div>';
+}
+function buildPartBanner(part){
+  const titleEn=(part.lectureShort?part.lectureShort+' — ':'')+part.nameEn;
+  return '<div class="pdf-part-banner"><div class="pb-en">'+esc(titleEn)+'</div><div class="pb-ar">'+esc(part.name)+' ('+part.questions.length+')</div></div>';
+}
+function buildQHtml(q,displayNum,opts){
+  const isSolved=(opts.mode==='solved'),qTF=isTFQuestion(q);
+  const tag=qTF?'<span class="pdf-q-tag-inline">T/F</span>':'';
+  let html='<div class="pdf-q-card"><div class="pdf-q-en">'+displayNum+'. '+esc(q.en)+tag+'</div>';
+  if(opts.includeArabic&&q.ar)html+='<div class="pdf-q-ar">'+esc(q.ar)+'</div>';
+  html+='<div class="pdf-opts'+(qTF?' pdf-opts-tf':'')+'">';
+  (q.options||[]).forEach(o=>{
+    const cls=(isSolved&&o.correct)?'pdf-opt correct':'pdf-opt';
+    const mark=(isSolved&&o.correct)?' ✓':'';
+    html+='<div class="'+cls+'"><div class="pdf-opt-en">'+esc(o.en)+mark+'</div>'+((opts.includeArabic&&o.ar)?'<div class="pdf-opt-ar">'+esc(o.ar)+'</div>':'')+'</div>';
+  });
+  html+='</div>';
+  if(isSolved&&q.explain_ar)html+='<div class="pdf-explain">💡 '+esc(q.explain_ar)+'</div>';
+  html+='</div>';
+  return html;
+}
+function shortAns(q){
+  if(isTFQuestion(q)){const t=q.options.find(o=>o.correct);return t&&/^true$/i.test(t.en.trim())?'T':'F';}
+  const idx=(q.options||[]).findIndex(o=>o.correct);
+  return idx<0?'-':(['A','B','C','D'][idx]||String(idx+1));
+}
+function buildTenPerPageHtmlList(indices,opts){
+  const items=collectItems(indices),titleName=getPdfSelectionTitle(indices),pages=[];
+  for(let start=0;start<items.length;start+=QUESTIONS_PER_PAGE){
+    const chunk=items.slice(start,start+QUESTIONS_PER_PAGE);
+    let inner=(start===0?buildHeader(titleName,items.length,opts.mode):'')+'<div class="pdf-q-grid">';
+    chunk.forEach(it=>{
+      if(it.isFirstInPart)inner+=buildPartBanner(it.part);
+      inner+=buildQHtml(it.q,it.num,opts);
+    });
+    inner+='</div>';
+    pages.push(inner);
+  }
+  if(opts.mode==='exam_key'&&items.length>0){
+    let keyHtml='<div class="pdf-key-title">مفتاح الإجابات (Answer Key)</div><div class="pdf-key-grid">';
+    items.forEach(it=>{keyHtml+='<div class="pdf-key-item">'+it.num+': '+esc(shortAns(it.q))+'</div>';});
+    keyHtml+='</div>';
+    pages.push(keyHtml);
+  }
+  return pages;
+}
+function getFileName(indices){
+  const lecTitle=getMatchedLectureTitle(indices);
+  if(lecTitle)return(lecTitle.replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'Pharmacology_QBank')+'.pdf';
+  if(indices.length===1&&QUESTION_BANK[indices[0]]){
+    const slug=QUESTION_BANK[indices[0]].nameEn.replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+    return(slug||'Pharmacology_Part')+'.pdf';
+  }
+  return'Pharmacology_QBank_'+indices.length+'_Parts.pdf';
+}
+async function generateDirectPdf(){
+  if(!pdfTargetSections.length)return;
+  if(typeof html2canvas==='undefined'||!window.jspdf||!window.jspdf.jsPDF){
+    alert('مكتبة إنشاء PDF المباشر غير متاحة بدون نت. هيتم فتح الطباعة والحفظ كـ PDF من المتصفح.');
+    await printAsPdf();return;
+  }
+  const opts=getPdfOpts(),pagesHtml=buildTenPerPageHtmlList(pdfTargetSections,opts);
+  pdfCancelRequested=false;setPdfBusyUI(true);
+  const progText=document.getElementById('pdfProgressText'),progFill=document.getElementById('pdfProgressFill');
+  progText.textContent='جارٍ تجهيز الصفحات (10 أسئلة/صفحة)...';progFill.style.width='15%';
+  const staging=document.createElement('div');
+  staging.style.cssText='position:fixed;left:-12000px;top:0;width:1400px;background:#fff;z-index:-1;';
+  document.body.appendChild(staging);
+  const box=document.createElement('div');box.className='pdf-page-box';staging.appendChild(box);
+  try{
+    const jsPDF=window.jspdf.jsPDF,pdf=new jsPDF({orientation:'p',unit:'mm',format:'a4'}),total=pagesHtml.length;
+    for(let p=0;p<total;p++){
+      if(pdfCancelRequested){setPdfBusyUI(false);return;}
+      progText.textContent='جارٍ إنشاء صفحة '+(p+1)+' من '+total+'...';
+      progFill.style.width=(20+Math.round(((p+1)/total)*75))+'%';
+      box.innerHTML=pagesHtml[p]+'<div class="pdf-page-footer"><span>صفحة '+(p+1)+' من '+total+'</span><span>Created by MR. YASSIN THARWAT</span></div>';
+      await new Promise(r=>setTimeout(r,15));
+      const canvas=await html2canvas(box,{scale:1.5,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:1400});
+      const imgData=canvas.toDataURL('image/jpeg',0.88);
+      let pageW=210,pageH=297,imgW=pageW,imgH=(canvas.height*imgW)/canvas.width,x=0;
+      if(imgH>pageH){const ratio=pageH/imgH;imgH=pageH;imgW=pageW*ratio;x=(pageW-imgW)/2;}
+      if(p>0)pdf.addPage();
+      pdf.addImage(imgData,'JPEG',x,0,imgW,imgH);
+    }
+    progFill.style.width='100%';progText.textContent='تم تجهيز الملف ('+total+' صفحات)!';
+    pdf.save(getFileName(pdfTargetSections));
+    setTimeout(()=>{setPdfBusyUI(false);closePdfModal();},500);
+  }catch(err){
+    setPdfBusyUI(false);await printAsPdf();
+  }finally{
+    if(staging.parentNode)staging.parentNode.removeChild(staging);
+  }
+}
+async function printAsPdf(){
+  if(!pdfTargetSections.length)return;
+  const opts=getPdfOpts(),pagesHtml=buildTenPerPageHtmlList(pdfTargetSections,opts),total=pagesHtml.length;
+  document.getElementById('print-area').innerHTML=pagesHtml.map((pageContent,p)=>
+    '<div class="pdf-print-page"><div class="pdf-page-box">'+pageContent+
+    '<div class="pdf-page-footer"><span>صفحة '+(p+1)+' من '+total+'</span><span>Created by MR. YASSIN THARWAT</span></div>'+
+    '</div></div>'
+  ).join('');
+  document.getElementById('pdfModal').classList.remove('show');
+  setTimeout(()=>{window.print();},150);
+}
+
+document.addEventListener('click',function(e){const btn=e.target.closest('.big-btn');if(!btn)return;const rect=btn.getBoundingClientRect();const ripple=document.createElement('span');ripple.className='ripple';const size=Math.max(rect.width,rect.height);ripple.style.width=ripple.style.height=size+'px';ripple.style.left=(e.clientX-rect.left-size/2)+'px';ripple.style.top=(e.clientY-rect.top-size/2)+'px';btn.appendChild(ripple);setTimeout(()=>ripple.remove(),500);});
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',enterApp);}else{enterApp();}
+</script>
+</body>
+</html>
